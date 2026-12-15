@@ -1,36 +1,58 @@
-<p align="center"><img src="assets/logo.svg" width="96" alt="Lean Design"></p>
+<p align="center"><img src="assets/banner.png" alt="Lean Design: 198 design rules your agent reads before it draws and checks before you see the page. Proven free of contradictions in Lean 4." width="100%"></p>
 
-# Lean Design
+<p align="center">
+<a href="#install">Install</a> ·
+<a href="#how-it-works">How it works</a> ·
+<a href="#whats-inside">What's inside</a> ·
+<a href="#the-proof">The proof</a>
+</p>
 
-One accent. Nothing extra.
+**Lean Design gives your Claude agent taste it can check.** Before it draws a screen, it reads the rules that fit that screen. Before it shows you the page, it walks each rule's test and fixes what fails.
 
-198 design rules for screens. Your agent reads the fitting ones before it draws. It checks the page against them before you see it.
+- **198 rules in 25 subjects:** colour, type, spacing, hierarchy, tables, forms, motion, empty states and more.
+- **Every rule is testable:** each one has an objective test and a threshold, never a vague "make it clean".
+- **Proven consistent:** the rules are written in Lean 4, and the build proves that no two rules contradict.
 
 ## Install
 
-```
+```bash
 git clone https://github.com/achammah/lean-design
 bash lean-design/install.sh --project
 ```
 
-That copies the skill and its rules into `.claude/skills/lean-design/` of the current folder. Use `--home` for `~/.claude/skills/lean-design/`. It refuses to overwrite without `--force`.
+This copies the skill and its rules into `.claude/skills/lean-design/` of the current folder. Use `--home` to install it for every project, in `~/.claude/skills/lean-design/`. The script refuses to overwrite an earlier install without `--force`.
 
-## What is inside
-
-- `rules/`: 25 rule files. Each rule has an objective test and a threshold.
-- `skill/lean-design/SKILL.md`: the skill. Read the fitting files, walk each test, write `<page>.rules.md`.
-- `lean/`: the Lean proofs. The 198 rules are proved consistent in Lean. The `lake build` of this folder is the proof; the claim is only what that build checks.
-- `app/`: the app that browses the rules.
-- `hooks/`: an optional hook. It reminds the agent to run the check after a screen file is written.
+Then ask your agent for any screen. The skill starts on its own.
 
 ## How it works
 
-The agent reads. It draws. It walks each rule's test on the page. It fixes what fails. It writes one line per rule: met, fixed, not on this screen, or the person's own word. The person's word wins.
+1. **Read.** The agent picks the rule files that fit the screen: a pricing page reads hierarchy, colour and copy; a data screen reads tables and money.
+2. **Draw.** It designs the page.
+3. **Check.** It walks each rule's test on the page and fixes what fails.
+4. **Report.** It writes `<page>.rules.md`, one line per rule: met, fixed, not on this screen, or your own word.
+
+Your word always wins over a rule.
+
+## What's inside
+
+| Folder | What it holds |
+|---|---|
+| `rules/` | The 25 rule files, generated from the Lean source |
+| `skill/lean-design/` | The Claude Code skill |
+| `lean/` | The Lean 4 source and its proofs |
+| `app/` | A local app to browse the rules, with one animation per rule |
+| `hooks/` | An optional hook: it reminds the agent to run the check after it writes a screen file |
+
+To browse the rules, serve the app folder and open it: `cd app && python3 -m http.server 8000`, then http://localhost:8000.
+
+## The proof
+
+`cd lean && lake build` checks the whole library. It proves three things, and only these: no two rules give opposite answers for the same case, every threshold has a type and a unit, and every reference points to a real rule. It does not prove that a page following the rules is beautiful. Your eye still judges that.
 
 ## Credits
 
-The rules draw on published design books. They are cited by page. They are not quoted.
+The rules draw on published design books. They are cited by page and never quoted.
 
 ## Licences
 
-Code: MIT, see `LICENSE`. Rule texts under `rules/`: CC BY 4.0, see `LICENSE-RULES`. Copyright Lean Design contributors.
+Code: MIT, see `LICENSE`. Rule texts in `rules/`: CC BY 4.0, see `LICENSE-RULES`.
