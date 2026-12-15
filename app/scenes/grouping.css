@@ -1,0 +1,74 @@
+/* Styles of the scenes of the group Grouping: every selector scoped to .sc-<rule>. */
+
+/* GEST-1: label close to its own field, far from the field above */
+.sc-gest1 .g1l { font-size: var(--fs-xs); font-weight: 500; line-height: 1.1; }
+.sc-gest1 .g1f { height: 1.75rem; border: 1px solid var(--line-strong); border-radius: var(--r-sm); }
+.sc-gest1 .g1l:first-child { margin-top: 0; }
+.is-wrong .sc-gest1 .g1l { margin: .875rem 0 .875rem; } .is-right .sc-gest1 .g1l { margin: 1.5rem 0 .25rem; }
+.is-wrong .sc-gest1 .g1l:first-child, .is-right .sc-gest1 .g1l:first-child { margin-top: 0; }
+
+/* GEST-2: the same role, the same look */
+.sc-gest2 .g2r { display: flex; align-items: center; height: 2.5rem; }
+.sc-gest2 .g2r + .g2r { border-top: 1px solid var(--line); }
+.sc-gest2 .g2t { color: var(--ink); }
+.sc-gest2 .g2b { margin-left: auto; display: inline-flex; align-items: center; height: 1.75rem; padding: 0 var(--s3); border: 1px solid var(--solid); border-radius: var(--r-sm); background: var(--solid); color: #fff; font-size: var(--fs-xs); font-weight: 500; }
+.is-wrong .sc-gest2 .g2x { border-color: transparent; background: transparent; color: var(--ink-muted); font-weight: 400; text-decoration: underline; }
+.is-right .sc-gest2 .g2x { border-color: var(--solid); background: var(--solid); color: #fff; font-weight: 500; text-decoration: none; }
+
+/* GEST-3: a shared tinted region groups the controls */
+.sc-gest3 .g3g { border-radius: var(--r-md); }
+.sc-gest3 .g3h { overflow: hidden; font-size: var(--fs-xs); font-weight: 600; color: var(--ink-muted); }
+.sc-gest3 .g3c { display: flex; align-items: center; height: 1.625rem; }
+.sc-gest3 .g3c span { width: 4rem; color: var(--ink-muted); }
+.sc-gest3 .g3c i { font-style: normal; padding: 0 var(--s2); border: 1px solid var(--line-strong); border-radius: var(--r-sm); background: var(--surface); }
+.is-wrong .sc-gest3 .g3g { padding: 0; margin-bottom: .375rem; background: transparent; }
+.is-wrong .sc-gest3 .g3h { max-height: 0; opacity: 0; }
+.is-right .sc-gest3 .g3g { padding: var(--s2) var(--s3); margin-bottom: var(--s3); background: var(--muted); }
+.is-right .sc-gest3 .g3h { max-height: 1.25rem; opacity: 1; }
+.is-right .sc-gest3 .g3g:last-child { margin-bottom: 0; }
+
+/* GEST-4: the gaze leads to the headline */
+.sc-gest4 { display: flex; gap: var(--s4); align-items: center; }
+.sc-gest4 .g4p { position: relative; flex: none; width: 6rem; height: 7rem; border-radius: var(--r-sm); background: var(--muted); }
+.sc-gest4 .g4h { position: absolute; left: 1.75rem; top: 1.25rem; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--line-strong); }
+.sc-gest4 .g4h u { position: absolute; top: .875rem; width: .375rem; height: .375rem; border-radius: 50%; background: var(--ink); }
+.sc-gest4 .g4a { position: absolute; top: 2.375rem; height: 0; width: 3rem; border-top: 2px dashed currentColor; }
+.sc-gest4 .g4a::after { content: ""; position: absolute; top: -.3125rem; width: .5rem; height: .5rem; border-top: 2px solid currentColor; border-right: 2px solid currentColor; transition: all .6s var(--ease); }
+.is-wrong .sc-gest4 .g4h u { left: .375rem; } .is-right .sc-gest4 .g4h u { left: 1.375rem; }
+.is-wrong .sc-gest4 .g4a { left: -.75rem; color: var(--stop-ink); } .is-right .sc-gest4 .g4a { left: 3.5rem; color: var(--ok-ink); }
+.is-wrong .sc-gest4 .g4a::after { left: 0; transform: rotate(-135deg); } .is-right .sc-gest4 .g4a::after { left: 2.5rem; transform: rotate(45deg); }
+.sc-gest4 .g4t { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: var(--s2); }
+.sc-gest4 .g4x { font-size: var(--fs-card); color: var(--ink); }
+.sc-gest4 .g4l { height: .375rem; width: 100%; border-radius: 1rem; background: var(--line-strong); }
+.sc-gest4 .g4s { width: 70%; }
+.sc-gest4 .g4c { display: inline-flex; align-items: center; height: 1.75rem; padding: 0 var(--s3); border-radius: var(--r-sm); background: var(--solid); color: #fff; font-size: var(--fs-xs); font-weight: 500; }
+
+/* GEST-5: one separating mechanism, not three */
+.sc-gest5 .g5s { height: 1.75rem; display: flex; align-items: center; padding: 0 var(--s3); border: 1px solid transparent; border-radius: var(--r-sm); color: var(--ink-muted); }
+.sc-gest5 .g5p { border: 1px solid transparent; border-radius: var(--r-md); }
+.sc-gest5 .g5r { display: flex; align-items: center; height: 1.75rem; padding: 0 var(--s3); border-top: 1px solid transparent; color: var(--ink); }
+.is-wrong .sc-gest5 .g5s { border-color: var(--ink-faint); background: transparent; margin-bottom: .5rem; }
+.is-wrong .sc-gest5 .g5p { border-color: var(--ink-faint); }
+.is-wrong .sc-gest5 .g5r + .g5r { border-top-color: var(--ink-faint); margin-top: 0; }
+.is-right .sc-gest5 .g5s { border-color: transparent; background: var(--muted); margin-bottom: 1rem; }
+.is-right .sc-gest5 .g5p { border-color: transparent; }
+.is-right .sc-gest5 .g5r + .g5r { border-top-color: transparent; margin-top: .25rem; }
+
+/* GEST-6: a long menu kept whole, cut into titled sections */
+.sc-gest6 .g6i { height: 1.25rem; line-height: 1.25rem; color: var(--ink-body); }
+.sc-gest6 .g6h { overflow: hidden; font-size: var(--fs-xs); font-weight: 600; color: var(--ink-muted); border-top: 1px solid transparent; }
+.is-wrong .sc-gest6 .g6h { max-height: 0; opacity: 0; margin: 0; padding: 0; }
+.is-right .sc-gest6 .g6h { max-height: 1.5rem; opacity: 1; }
+.is-right .sc-gest6 .g6h2 { margin-top: var(--s3); padding-top: var(--s2); border-top-color: var(--line); }
+.is-right .sc-gest6 .g6h1 { margin-top: 0; }
+.is-wrong .sc-gest6 .g6i { padding-left: 0; } .is-right .sc-gest6 .g6i { padding-left: var(--s2); }
+
+/* GEST-7: marks every 30 degrees, finer marks only quiet and short */
+.sc-gest7 { display: grid; place-items: center; }
+.sc-gest7 .g7d { position: relative; box-sizing: border-box; width: 8rem; height: 8rem; border: 1px solid var(--line-strong); border-radius: 50%; }
+.sc-gest7 .g7k { position: absolute; left: calc(50% - 1px); top: 0; width: 2px; height: var(--len, .5rem); border-radius: 1px; transform: rotate(var(--a)); transform-origin: 50% calc(4rem - 1px); background: currentColor; }
+.sc-gest7 .g7x { position: absolute; left: calc(50% - 1px); top: 1.5rem; width: 2px; height: 2.5rem; background: var(--ink); border-radius: 2px; }
+.is-wrong .sc-gest7 .g7k { color: var(--stop-ink); --len: .625rem; } .is-wrong .sc-gest7 .g7n { opacity: 1; }
+.is-right .sc-gest7 .g7m { color: var(--ink); --len: .625rem; } .is-right .sc-gest7 .g7n { color: var(--ink-faint); --len: .3125rem; }
+.is-wrong .sc-gest7 .g7m { opacity: 1; } .is-right .sc-gest7 .g7m { opacity: 1; }
+.is-right .sc-gest7 .g7n { opacity: .6; }

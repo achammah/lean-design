@@ -1,0 +1,8 @@
+/* Scenes of the group Depth (docs/SCENE-SPEC.md). Owned by the lane scenes-depth. */
+Object.assign(window.SCENES = window.SCENES || {}, {
+ "DEPTH-1": {"period": 3200, "sentence": "Light every part from above. A button gets a bright top edge and a small shadow below; a well gets the reverse.", "html": "<div class=\"mini sc-depth1\"><span class=\"bt\">Create account</span><span class=\"wl\">Drag and drop to upload</span></div>"},
+ "DEPTH-2": {"period": 3200, "sentence": "Give each layer its own shadow size. Small for buttons, medium for menus, the largest for dialogs.", "html": "<div class=\"mini sc-depth2\"><span class=\"e e1\">Button</span><span class=\"e e2\">Menu</span><span class=\"e e3\">Dialog</span></div>"},
+ "DEPTH-3": {"period": 3200, "sentence": "No shadows? Still show layers. Make raised cards lighter than the page and sunken panels darker.", "html": "<div class=\"mini sc-depth3\"><div class=\"pg\"><span class=\"cd\">Sign in</span><span class=\"pn\">Need help?</span></div></div>"},
+ "DEPTH-4": {"period": 3000, "sentence": "When you flatten a design, keep a clue for each part. Fill buttons, bold headings, fade what is off.", "html": "<div class=\"mini sc-depth4\"><span class=\"hd\">Export settings</span><span class=\"bt\">Save changes</span><span class=\"ds\">Share link</span></div>"},
+ "DEPTH-5": {"period": 3400, "sentence": "Make anything floating clearly sit on top with the biggest shadow. If it blocks the page, like a dialog, dim the page too.", "html": "<div class=\"mini sc-depth5\"><span class=\"ln l1\">Invoice 1042</span><span class=\"ln l2\">Invoice 1043</span><span class=\"ln l3\">Invoice 1044</span><span class=\"sc\"></span><span class=\"pp\">Mark as paid?<br>Blocks the page</span></div>"}
+});

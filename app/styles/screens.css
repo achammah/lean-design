@@ -1,0 +1,42 @@
+/* Rough screens of the journeys: the picked look (../look/look.css, version C) plus what the two screens add. */
+.rough { display: flex; align-items: center; gap: var(--s4); height: 2.5rem; padding: 0 var(--s4); background: var(--solid); color: #fff; font-size: var(--fs-xs); }
+.rough b { font-weight: 600; } .rough a { color: #C9CDD3; text-decoration: underline; } .rough span { color: #9BA0A8; }
+.rough button { margin-left: auto; height: 1.75rem; padding: 0 var(--s3); border: 1px solid #4A4E57; border-radius: var(--r-sm); background: none; color: #C9CDD3; }
+.side .seenline { padding: 0 1.25rem var(--s3); font-size: var(--fs-xs); color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+.top .seg { margin-left: 0; } .top .seg button { height: 1.5rem; }
+a.btn { text-decoration: none; } .crumbs a { color: var(--ink-muted); text-decoration: none; } .crumbs a:hover { color: var(--ink); }
+.vc .item .seen { margin-left: var(--s3); color: var(--ok-ink); } .vc .item .seen:empty { display: none; }
+.vc .item details.full { margin-top: var(--s3); } .vc .rail .head { gap: var(--s2); } .vc .rail .head .btn { margin-left: 0; } .vc .rail .head .mark { margin-right: auto; }
+.none { padding: var(--s8) var(--s6); color: var(--ink-muted); }
+.np { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 26rem; }
+.np > .l { overflow-y: auto; padding: var(--s6); } .np > .r { display: flex; flex-direction: column; border-left: 1px solid var(--line); min-height: 0; }
+.np .r .head { flex: none; display: flex; align-items: center; height: 3.25rem; padding: 0 var(--s4); border-bottom: 1px solid var(--line); font-weight: 600; color: var(--ink); } .np .r .head .btn { margin-left: auto; }
+.np .r pre { flex: 1; margin: 0; padding: var(--s4); overflow-y: auto; white-space: pre-wrap; font: inherit; font-size: var(--fs-xs); line-height: 1.6; color: var(--ink-body); background: var(--sunken); }
+.np .grp { padding-bottom: var(--s6); margin-bottom: var(--s6); border-bottom: 1px solid var(--line); max-width: 46rem; } .np .grp:last-child { border-bottom: 0; }
+.np .grp h3 { font-size: var(--fs-card); font-weight: 600; color: var(--ink); margin: var(--s1) 0 var(--s3); } .np .grp .gh { display: flex; align-items: center; } .np .grp .gh a { margin-left: auto; color: var(--ink-muted); font-size: var(--fs-xs); }
+.np .note .words { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3); margin: var(--s2) 0; } .np .note .words div { padding: var(--s2) var(--s3); border-radius: var(--r-md); background: var(--muted); }
+.np .note .words .new { background: var(--surface); border: 1px solid var(--line-strong); } .np .note .words label, .np .note label { display: block; font-size: var(--fs-xs); color: var(--ink-muted); } .np .note .words div:not(.new) label { color: var(--ink-body); }
+.np .note textarea { width: 100%; min-height: 4rem; padding: var(--s2) var(--s3); border: 1px solid var(--line-strong); border-radius: var(--r-md); margin: var(--s1) 0 var(--s2); }
+.np .note .k button { margin-left: 0; } .np .note .k .sp { margin-left: auto; }
+
+/* The polished screens: the picked look (../look/look.css), the two screens of ../journeys/rough.css, and what the finished screens add. */
+.vc .list { position: relative; }
+.vc .list > .gh { position: sticky; top: 0; z-index: 2; display: flex; align-items: baseline; gap: var(--s3); margin: 0; padding: var(--s3) var(--s6); background: var(--surface); border-bottom: 1px solid var(--line); font-size: var(--fs-body); font-weight: 600; color: var(--ink); }
+.vc .list > .gh span { font-weight: 400; font-size: var(--fs-xs); color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+.vc .list.first .item { animation: rise .45s var(--ease) backwards; animation-delay: calc(var(--i) * 45ms); }
+.vc .item .compose { animation: openbox .22s var(--ease); } @keyframes openbox { from { opacity: 0; transform: translateY(-.25rem); } to { opacity: 1; transform: none; } }
+.vc .item details.full pre { animation: openbox .22s var(--ease); }
+.stage.ph .verdict { background: var(--selected); color: var(--ink-muted); }
+.phbox { width: 100%; max-width: 11rem; display: grid; gap: var(--s2); } .phbox i { height: .625rem; border-radius: var(--r-sm); background: var(--selected); } .phbox i:nth-child(2) { width: 72%; } .phbox i:nth-child(3) { width: 46%; }
+.skel { display: grid; grid-template-columns: 19rem minmax(0, 1fr); gap: var(--s6); padding: var(--s6); border-bottom: 1px solid var(--line); }
+.skel b, .skel i { display: block; border-radius: var(--r-md); background: var(--muted); animation: pulse 1.2s ease-in-out infinite; } .skel b { height: 12rem; } .skel i { height: .875rem; margin-bottom: var(--s3); } .skel i:nth-child(1) { width: 30%; } .skel i:nth-child(2) { width: 62%; height: 1.125rem; } .skel i:nth-child(3) { width: 88%; } .skel i:nth-child(4) { width: 74%; }
+@keyframes pulse { 50% { opacity: .55; } }
+.err { max-width: 34rem; padding: var(--s12) var(--s6); } .err h2 { font-size: var(--fs-card); font-weight: 600; color: var(--ink); margin-bottom: var(--s2); } .err p { margin-bottom: var(--s4); }
+.vc .rail .warn { margin-bottom: var(--s3); padding: var(--s2) var(--s3); border-radius: var(--r-md); background: var(--muted); color: var(--ink-body); font-size: var(--fs-xs); }
+.np > .l .none { padding: var(--s2) 0 0; }
+.np > .l .orph { margin: 0 0 var(--s3); font-size: var(--fs-body); font-weight: 600; color: var(--ink); max-width: 46rem; }
+.toast { left: auto; right: 19rem; bottom: auto; top: .5rem; width: max-content; max-width: 13.5rem; padding: var(--s1) var(--s3); font-size: var(--fs-xs); line-height: 1.3; transform: translateY(-.5rem); z-index: 5; } .toast.on { transform: none; } .toast.act.on { pointer-events: auto; } .toast button { margin-left: var(--s2); border: 0; background: none; color: #fff; font: inherit; font-weight: 500; text-decoration: underline; padding: 0; }
+@media (max-width: 1200px) { .vc .item { grid-template-columns: minmax(0, 1fr); gap: var(--s3); } .vc .item .stage { max-width: 19rem; } .skel { grid-template-columns: minmax(0, 1fr); } }
+.btn.done { border-color: var(--ok-ink); background: var(--ok-bg); color: var(--ok-ink); }
+
+.app { height: 100vh; }

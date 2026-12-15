@@ -1,0 +1,38 @@
+/* Styles of the scenes of the group Depth: every selector scoped to .sc-<rule>. */
+/* DEPTH-1 */
+.sc-depth1 span { display: block; text-align: center; }
+.sc-depth1 .bt { padding: var(--s3); border-radius: var(--r-sm); background: var(--solid); color: #fff; font-weight: 500; }
+.sc-depth1 .wl { margin-top: var(--s4); padding: var(--s6) var(--s3); border-radius: var(--r-sm); background: var(--muted); color: var(--ink-muted); }
+.is-wrong .sc-depth1 .bt { box-shadow: 0 0 0 0 transparent; }
+.is-right .sc-depth1 .bt { box-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 1px 3px rgba(0,0,0,.3); }
+.is-wrong .sc-depth1 .wl { box-shadow: inset 0 0 0 0 transparent, 0 0 0 0 transparent; }
+.is-right .sc-depth1 .wl { box-shadow: inset 0 2px 3px rgba(0,0,0,.14), 0 1px 0 #fff; }
+/* DEPTH-2 */
+.sc-depth2 { display: flex; flex-direction: column; gap: var(--s4); padding: var(--s4); }
+.sc-depth2 .e { display: block; padding: var(--s2) var(--s3); border-radius: var(--r-sm); background: var(--surface); color: var(--ink); }
+.sc-depth2 .e1 { width: 6rem; } .sc-depth2 .e2 { width: 10rem; padding: var(--s3); } .sc-depth2 .e3 { width: 14rem; padding: var(--s6) var(--s3); }
+.is-wrong .sc-depth2 .e1, .is-wrong .sc-depth2 .e2, .is-wrong .sc-depth2 .e3 { box-shadow: 0 4px 6px rgba(0,0,0,.14); }
+.is-right .sc-depth2 .e1 { box-shadow: 0 1px 3px rgba(0,0,0,.18); }
+.is-right .sc-depth2 .e2 { box-shadow: 0 6px 14px rgba(0,0,0,.14); }
+.is-right .sc-depth2 .e3 { box-shadow: 0 15px 35px rgba(0,0,0,.2); }
+/* DEPTH-3 */
+.sc-depth3 .pg { display: flex; flex-direction: column; gap: var(--s3); padding: var(--s4); border-radius: var(--r-sm); }
+.sc-depth3 .cd, .sc-depth3 .pn { display: block; padding: var(--s4) var(--s3); border-radius: var(--r-sm); color: var(--ink); }
+.is-wrong .sc-depth3 .pg, .is-wrong .sc-depth3 .cd, .is-wrong .sc-depth3 .pn { background: var(--muted); }
+.is-right .sc-depth3 .pg { background: var(--muted); }
+.is-right .sc-depth3 .cd { background: var(--surface); }
+.is-right .sc-depth3 .pn { background: var(--selected); }
+/* DEPTH-4 */
+.sc-depth4 span { display: block; margin: var(--s2) 0; padding: var(--s2) var(--s3); border-radius: var(--r-sm); font-size: .875rem; }
+.is-wrong .sc-depth4 span { color: var(--ink-muted); font-weight: 400; background: transparent; opacity: 1; }
+.is-right .sc-depth4 .hd { color: var(--ink); font-weight: 700; background: transparent; opacity: 1; }
+.is-right .sc-depth4 .bt { color: #fff; font-weight: 500; background: var(--solid); opacity: 1; }
+.is-right .sc-depth4 .ds { color: var(--ink-muted); font-weight: 400; background: transparent; opacity: .4; }
+/* DEPTH-5 */
+.sc-depth5 { position: relative; overflow: hidden; min-height: 9rem; }
+.sc-depth5 .ln { display: block; padding: var(--s2) var(--s3); border: 1px solid var(--line); border-radius: var(--r-sm); margin-bottom: var(--s2); color: var(--ink); background: var(--surface); }
+.sc-depth5 .sc { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: rgba(22,24,29,.45); }
+.sc-depth5 .pp { position: absolute; left: 2.5rem; top: 2.75rem; padding: var(--s2) var(--s3); border-radius: var(--r-sm); background: var(--surface); border: 1px solid var(--line); color: var(--ink); line-height: 1.8; }
+.is-wrong .sc-depth5 .sc { opacity: 0; } .is-right .sc-depth5 .sc { opacity: 1; }
+.is-wrong .sc-depth5 .pp { box-shadow: 0 4px 6px rgba(0,0,0,.1); border-color: var(--line); }
+.is-right .sc-depth5 .pp { box-shadow: 0 15px 35px rgba(0,0,0,.3); border-color: var(--line-strong); }

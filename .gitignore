@@ -1,0 +1,5 @@
+.lake/
+__pycache__/
+*.out
+node_modules/
+.DS_Store

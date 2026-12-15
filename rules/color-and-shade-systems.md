@@ -1,0 +1,245 @@
+# Color & Shade Systems
+
+Pillars: 1, 4.
+
+---
+
+### COLOR-1 — Reason in HSL, not hex
+**Rule.** Express related colors in HSL so hue family and saturation/lightness progression are legible in the values themselves; unrelated hex codes are the tell of an ad-hoc palette.
+**Grounding.**
+- Refactoring UI, p.138 — the mechanism: HSL exposes the *generative relationship* between shades (shared H, tuned S/L), so a palette can be reasoned about and extended rather than eyeballed.
+- Refactoring UI defines the axes, pp.138–139, p.139, p.140.
+- Caveat, same source, pp.140–141 — HSB values pasted from a design tool silently mean something else.
+**Objective test.** For any set of ≥3 related palette colors: can a reviewer identify the shared hue family from the code alone? Hex triplets with no visible generative relationship (e.g. `#03369E / #507DD7 / #9FB9ED`) = the diagnostic failure HSL fixes; converted, the values must show one shared H and a monotonic S/L progression, such that a reviewer can derive a fourth consistent shade by inspection.
+**✗ WRONG.** A donut chart's three blue segments defined as `#03369E`, `#507DD7`, `#9FB9ED` — three codes with no visible mathematical or perceptual relationship to anyone reading the CSS, despite all being "blue."
+**✓ RIGHT.** The same segments as `hsl(220,95%,34%) / hsl(220,65%,61%) / hsl(220,69%,80%)` — shared hue 220 explicit, darkest→lightest progression legible directly in the values, a fourth consistent shade derivable by eye.
+**Crop.** RU-06.
+**Score — grounded ladder (0→10).**
+- **0 — ✗** Related color sets (≥3 colors sharing a visual family) defined in hex/RGB with no perceptible mathematical relationship legible in the values (the `#03369E/#507DD7/#9FB9ED` case) *(source: Refactoring UI p.138)*.
+- **3** — Mixed tokens: some families in HSL, most still raw hex/RGB, no clear system *(source: Refactoring UI pp.138–141)*.
+- **5 — THRESHOLD:** Every related family is defined in HSL in the tokens/CSS (hue/saturation/lightness legible per value) *(source: Refactoring UI p.138)*.
+- **6** — + Within each family the H value is identical (±2°) across all shades, or a deviation is an explained deliberate rotation *(source: Refactoring UI pp.138–139)*.
+- **7** — + L progresses monotonically reading each family's values top-to-bottom *(source: Refactoring UI p.140)*.
+- **8** — + S varies as a recognizable curve rather than scattered values `[derived: Refactoring UI pp.139, 152]`.
+- **9** — + No HSB-pasted values: every token verified as web HSL (an HSB triplet silently means something else) *(source: Refactoring UI pp.140–141)*.
+- **10 — ✓** A fourth consistent shade is derivable by inspection alone — steps regular enough to interpolate, matching the `hsl(220,…)` exemplar *(source: Refactoring UI pp.138–141)*.
+Score = highest rung whose condition AND every rung below it hold. N/A if no instances on the surface.
+**Weight.** low (1) — per Refactoring UI's own weighting: an authoring/tooling practice that doesn't change the rendered pixel but predicts COLOR-2/4/5 quality.
+
+### COLOR-2 — A full color system, not 5 brand swatches
+**Rule.** A real UI needs 8–10 greys, 5–10 shades of 1–2 primaries, and 5–10 shades per semantic family (success/warning/danger + accents), defined up front — preventing the near-identical-ad-hoc-shades drift.
+**Grounding.**
+- Refactoring UI, p.143 — the five-swatch generator palette applied to a real chat product is the book's own garish failure case (p.142): every panel, alert, and hover state forced onto one of five flat values.
+- On greys, p.144
+- On overall scope, p.147 — pre-defining the scale up front is what prevents scattered `lighten()/darken()` calls producing 35 near-identical blues.
+**Objective test.** Token-file audit: distinct grey shades 8–10; shades per primary 5–10; semantic families (success/warning/danger at minimum) present with 5–10 shades each. A flat 5-hex palette with zero tonal variants fails outright; `lighten()/darken()` calls scattered in component code instead of predefined steps = drift flag. On ONE screen the neutrals in use stay few (about four: the ground, a second layer for side bars, tool bars and panels that sits slightly cooler or warmer than the content surface, the line, the ink), all of them steps of the one grey family, tinted toward the brand hue `[derived]`.
+**✗ WRONG.** A team-chat app's entire visual system built from exactly five color-generator hex codes with zero tonal variants — a yellow sidebar beside a red error banner, because those were the only yellow and red available.
+**✓ RIGHT.** The same app on a defined system: grey scale for text/panels/borders, a blue primary scale for nav/active states, dedicated red/yellow/green scales reserved for destructive, warning, and positive states — every UI need (hover, border, tint, alert) draws an appropriately-toned predefined step.
+**Crop.** RU-22.
+**Score — grounded ladder (0→10).**
+- **0 — ✗** A flat ≤5-hex palette with zero tonal variants carries the whole UI ("you can't build anything with five hex codes") *(source: Refactoring UI pp.142–143)*.
+- **3** — A few extra shades exist but only as scattered ad-hoc `lighten()`/`darken()` calls; no defined scale (the 35-near-identical-blues drift) *(source: Refactoring UI p.147)*.
+- **5 — THRESHOLD:** A defined token scale exists: ≥5 distinct grey shades plus a defined shade scale for at least one primary *(source: Refactoring UI pp.143–144)*.
+- **6** — + Grey scale reaches 8–10 distinct shades *(source: Refactoring UI p.144)*.
+- **7** — + Each primary (1–2 hues) has a defined 5–10-step scale *(source: Refactoring UI p.147)*.
+- **8** — + Success, warning, AND danger each present with their own 5–10-step scales (no flat single-value semantic colors) *(source: Refactoring UI p.147)*.
+- **9** — + Zero one-off computed shades in component code: every rendered color resolves to a predefined step *(source: Refactoring UI p.147)*.
+- **10 — ✓** Every UI need (text, panel, border, hover, tint, badge, alert) draws an appropriately-toned predefined step; nothing forced onto a mismatched flat value *(source: Refactoring UI pp.142–147)*.
+Score = highest rung whose condition AND every rung below it hold. N/A if no instances on the surface.
+**Weight.** high (3) — foundational system governing every colored surface (Refactoring UI weight line).
+
+### COLOR-3 — Restrained palette; accents earn attention
+**Rule.** Near-neutral base plus a few high-contrast accents reserved for what matters; broad loud palettes fragment attention. On an app screen the colour strategy is chosen before any colour (restrained is the floor): the accent is spent on the primary action, the current selection, the one mark of data that asks for an act (DATA-11) and the focus ring (FEED-7), a state colour on state marks only (COLOR-7 keeps the two apart), and the brand colour may own ONE region of the shell (a rail or a header) as its one job `[derived]`. A state colour marks the exception `[derived]`: the state that asks for an act takes the colour, the normal state of a line stays ink and grey, a state that most lines share is said once above the list, and each item carries one coloured mark at most. One accent hue; a second hue only when two things must be told apart at a glance `[derived]`.
+**Grounding.**
+- About Face, Ch17, p.423 — the mechanism: visual efficiency means the eye finds what matters fast; broad palettes fragment attention across low-value elements. Too many colors is one of the book's named noise forms (p.423).
+- Universal Principles: color similarity gives the strongest grouping effect when colours are few (p.226) — every added accent dilutes the grouping/emphasis power of all the others.
+**Objective test.** Count distinct saturated accent colors doing emphasis work on one screen: a small fixed set (≤~3), each with a stable meaning, reserved for genuinely important information; any accent applied to a decorative element = fail. App screens `[derived]`: the accent sits on the primary action, the current selection, the one mark of data that asks for an act and the focus ring (FEED-7) only, and a state colour on state marks only: an accent on every action, chip, date or keyword = fail; a state mark in colour on every line of a list, or on a line whose state asks for no act = fail; a heavy or fully saturated colour on an inactive item = fail (a selected item may carry the accent on its icon and its label); a second accent hue where no two things must be told apart at a glance = fail, and a third accent hue = fail; the interface stays 70 to 95 percent neutral by area; in one window the texts in the accent or a state colour stay under about 5 percent of its texts, and the accent and the state colours together under 10 percent of its area, counted outside the one shell region in the brand colour; a logo, a photograph and an avatar are content, not counted and never recoloured to fit the count (CRAFT-9); a shell region in the brand colour counts as ONE accent role, named in the look; a surface that one colour carries beyond these bounds exists only where the design lock names it for that screen `[derived]`; no more than two colours inside one component. A screen that is grey with one accent and nothing else chosen has met this count and is still judged for plainness under CRAFT-7. On an app screen the counts of accent colors in this test and in the rungs below are counts of accent hues (one, or two where two things must be told apart at a glance; a third accent hue fails, so a bound of three in a rung reads as two at most), the state colours apart (COLOR-7), and the rungs read "one meaning" of the accent as the uses of the brand's own colour that this test names (the primary action, the current selection, the one mark of data that asks for an act, the focus ring, the one shell region) `[derived]`.
+**✗ WRONG.** Five saturated KPI-card accents with no shared meaning; the same accent color reused decoratively on dividers and illustrations. Blue links, green chips, orange tiles and violet badges on one screen with no brand behind them; the accent on every chip, date and keyword. A list in which every line carries a green state mark.
+**✓ RIGHT.** Neutral grey/white base; exactly one accent (e.g., red) meaning exactly "needs attention" (over budget, error), used nowhere else. On a branded app screen: one brand, each colour with one job: the brand colour on the rail and on the one filled button, red only for a fault. A list whose healthy lines stay in ink and grey: the colour stands on the few lines that are late, and one sentence above the list says that the rest are on time.
+**Crop.** none.
+**Score — grounded ladder (0→10).**
+- **0 — ✗** ≥6 distinct saturated accent colors doing emphasis work, no shared/traceable meaning *(source: Universal Principles p.226; About Face Ch17 p.423)*.
+- **3** — 4–5 accent colors, meanings inconsistent or mixed across appearances *(source: Universal Principles p.226)*.
+- **5 — THRESHOLD:** ≤3 accent colors, each with a traceable meaning; a near-neutral base is present *(source: About Face Ch17 p.423)*.
+- **6** — + every accent maps to exactly one consistent meaning wherever it appears on the screen *(source: About Face Ch17 p.423)*.
+- **7** — + zero saturated accents applied to decorative elements (dividers, illustrations, inert icons), and none spread over every action, chip, date or keyword *(source: About Face Ch17 p.423)* `[derived: the spread clause]`.
+- **8** — + page base (backgrounds, panels, body text) is fully neutral/near-neutral; no large saturated field carries no meaning (a shell region in the brand colour carries the brand: it is one accent role, counted in the rungs above) *(source: About Face Ch17 p.423)*.
+- **9** — + accent count is down to 1–2, maximizing the grouping/emphasis effect *(source: Universal Principles p.226)*.
+- **10 — ✓** Exactly one accent with exactly one meaning, used nowhere else; base pure neutral *(source: About Face Ch17 p.423; Universal Principles p.226)*.
+Score = highest rung whose condition AND every rung below it hold. N/A if no instances on the surface. On an app screen, a screen that breaks a `[derived]` check of the objective test that has a count, a measure or a clear yes or no scores under 5 `[derived]`.
+**Weight.** high (3) — About Face's visual-efficiency weighting: directly gates scannability, a top-line craft signal.
+
+### COLOR-4 — Shade math: saturation compensates lightness; hue carries brightness
+**Rule.** Raise saturation as lightness departs 50% or extreme shades wash out; hues carry inherent perceived brightness, so rotate ≤20–30° toward/away from yellow/cyan/magenta to lighten/darken feel while preserving intensity.
+**Grounding.**
+- Refactoring UI, p.152
+- On perceived brightness, pp.153–154 — rotating hue toward a maximum lightens the *felt* brightness without draining intensity the way pure lightness adjustment does.
+- On the rotation bound, p.157 The book's own failure case: its yellow scale darkened by lightness alone goes muddy olive; rotated toward orange with rising saturation it goes rich brown (p.156).
+**Objective test.** Plot S vs L across a 5–9-step shade scale of one hue: flat/constant S while L sweeps ~10–90% = washed-out extremes; S must visibly rise at both ends relative to the middle step. Hue-rotation lightening/darkening: |ΔH| between base and variant ≤30° (beyond that it reads as a different hue, not a shade).
+**✗ WRONG.** A yellow→dark scale built by dropping lightness only, saturation held constant — the dark steps read as dull, muddy olive-green.
+**✓ RIGHT.** The same scale rotating hue toward orange as lightness decreases while saturating at the dark end — warm, rich brown/amber darks that keep their intensity.
+**Crop.** RU-07.
+**Score — grounded ladder (0→10).**
+- **0 — ✗** S flat/constant while L sweeps across the scale; both extremes read washed out *(source: Refactoring UI p.152)*.
+- **3** — S rises at only one end of the scale; the other extreme still washes out *(source: Refactoring UI p.152)*.
+- **5 — THRESHOLD:** S visibly rises at BOTH extreme steps relative to the mid step; no washed-out extreme in side-by-side comparison *(source: Refactoring UI p.152)*.
+- **6** — + every hue-rotation lighten/darken variant stays within |ΔH| ≤30° of base where rotation is used *(source: Refactoring UI p.157)*.
+- **7** — + rotation direction is correct: toward a perceived-brightness maximum (yellow/cyan/magenta) to lighten, away to darken *(source: Refactoring UI pp.153–154, 157)*.
+- **8** — + no muddy-extreme symptom anywhere — wherever lightness-only darkening risked going muddy, rotation was used instead *(source: Refactoring UI p.156)*.
+- **9** — + the S-vs-L curve reads as a deliberate shape across the whole scale, not scattered ad-hoc values `[derived: Refactoring UI pp.139, 152]`.
+- **10 — ✓** Matches the book's exemplar: rich, intensity-preserving darks/lights via combined S-compensation and bounded hue rotation *(source: Refactoring UI pp.152–157)*.
+Score = highest rung whose condition AND every rung below it hold. N/A if no instances on the surface.
+**Weight.** med (2) — a refinement on top of COLOR-2; matters once a full scale exists (Refactoring UI weight line).
+
+### COLOR-5 — Greys are rarely neutral
+**Rule.** Tint greys slightly warm or cool for deliberate temperature; 0%-saturation grey reads lifeless, and grey scales need the same extreme-end saturation correction.
+**Grounding.**
+- Refactoring UI, p.158 — temperature is a deliberate personality decision, not an accident of the token file.
+- Same source, on keeping it consistent, p.160 Book worked values: cool ≈ hue 208, warm ≈ hue 40, S 12–21%.
+**Objective test.** Inspect the grey token scale's HSL values: every step at S:0% on a product wanting a cool/warm feel = flag; tinted scales carry small non-zero S (book range 12–21% at hue ~208 cool or ~40 warm) with S rising — not flat — toward the lightest/darkest ends. Text `[derived]`: the ink is a near-black step of the same family, never pure `#000`; secondary text is a step of that family or of the surface hue, never a neutral grey laid on a coloured ground; text that is read never sits under 60 percent opacity. Text has three tiers at most `[derived]`: the ink and two greys; the second sits at about 70 percent of the ink and the third never under the floor above; on a ground that is not white each tier is measured (COLOR-6).
+**✗ WRONG.** An invoicing dashboard's grey ramp built at flat 0% saturation throughout — personality-free, and the extreme shades visibly duller than the mid-tones.
+**✓ RIGHT.** The same ramp rebuilt with a consistent slight blue tint (hue ~208, S 12–21%, rising at the ends) — a deliberate cool temperature, no washout at the extremes.
+**Crop.** RU-23.
+**Score — grounded ladder (0→10).**
+- **0 — ✗** Every grey step at flat 0% saturation — personality-free and no temperature *(source: Refactoring UI p.158)*.
+- **3** — Mixed: some steps at 0% saturation, some tinted; incoherent, no defined temperature *(source: Refactoring UI p.158)*.
+- **5 — THRESHOLD:** Every grey step carries non-zero saturation, drawn from one hue family *(source: Refactoring UI p.158)*.
+- **6** — + hue is consistent across the whole ramp (cool ≈208 or warm ≈40; no mixing of warm and cool steps) *(source: Refactoring UI pp.158, 160)*.
+- **7** — + saturation rises at the lightest/darkest steps relative to the mid step (book band 12–21% at mid) *(source: Refactoring UI p.160)*.
+- **8** — + no washout: extreme shades hold the same temperature read as mid-tones in side-by-side comparison *(source: Refactoring UI p.160)*.
+- **9** — + saturation values sit within the book-verified range for the chosen temperature (≈12–21% at hue ~208 cool or ~40 warm) `[derived: Refactoring UI p.160]`.
+- **10 — ✓** A deliberate, consistent temperature scale with zero washout anywhere, matching the book's exemplar *(source: Refactoring UI pp.158–160)*.
+Score = highest rung whose condition AND every rung below it hold. N/A if no instances on the surface. On an app screen, a screen that breaks a `[derived]` check of the objective test that has a count, a measure or a clear yes or no scores under 5 `[derived]`.
+**Weight.** low (1) — Refactoring UI marks this low-med (polish-level, visible on close inspection); recorded low, single-expert call noted.
+
+### COLOR-6 — Accessible contrast without ugliness
+**Rule.** Meet 4.5:1 (3:1 large/bold text): flip the contrast — dark same-hue text on a light tint instead of white-on-saturated (which also sheds unearned visual weight) — or, for a colour with no fixed meaning, rotate the text hue brighter instead of washing toward white (a brand colour or a state colour keeps its hue `[derived]`). A label of state has no fill by default `[derived]`: the state is ink text with an icon or a small mark; a soft label (a pale tint with dark text of the same hue) stands only on a line whose state asks for an act (COLOR-3); never a solid saturated label.
+**Grounding.**
+- Laws of UX states the WCAG floor, p.101, citing WCAG SC 1.4.3.
+- Refactoring UI, p.162 Its status-pill example: white-on-saturated measured 2.25:1 / 1.56:1 / 3.14:1 — all failing — flipped to dark-on-tint they hit 5.34–9.78:1 AND stop dominating the row (pp.163–164): the flip fixes accessibility and hierarchy in one move.
+- Refactoring UI, dark panels, p.165 — its example moves `hsl(240,44%,89%)` → `hsl(188,100%,85%)`, 8.37:1 → 8.71:1, both AAA but the rotated one stays colorful.
+- Universal Principles adds a reading-performance threshold, p.148, and warns that passing numbers can still fail, p.148, note 4.
+**Objective test.** Compute contrast for every text/background pair against the size-appropriate floor: ≥4.5:1 normal text (<18px), ≥3:1 for ≥18pt or ≥14pt bold (AAA: 7:1 / 4.5:1); reading-heavy surfaces additionally ≥70% contrast. Any failing colored pill/badge: try dark-on-light-tint of the same hue BEFORE white/black; failing colored-on-colored text: try a ≤30° rotation toward cyan/magenta/yellow (60°/180°/300°) before lightening; a brand colour or a state colour keeps its hue, and its contrast is fixed by lightness first: the rotation is for a colour with no fixed meaning `[derived]`. Inverse body text at small sizes or on textured grounds = flag even when the ratio passes. Secondary text `[derived]`: pale grey text is the first fault to look for: text that goes when you squint is too light (grey `#6B7280` on white holds 4.83:1). The common status colours fail as TEXT on white (green `#10B981` 2.54:1, `#22C55E` 2.28:1; amber `#F59E0B` 2.15:1; red `#EF4444` 3.76:1; blue `#3B82F6` 3.68:1): use a darker step of the hue for the text, and white text only on a fill that holds 4.5:1; on an app screen a label of state as a solid saturated fill = fail, whatever its contrast `[derived]`. Marks that carry meaning without text (control outlines, icons, status marks, data marks) hold 3:1 against their ground.
+**✗ WRONG.** White text on saturated green/yellow/red status pills — 2.25:1, 1.56:1, 3.14:1, all failing AA — and the saturated pills out-shout their rows, becoming the focal point.
+**✓ RIGHT.** Dark-green-on-pale-green, dark-amber-on-pale-amber pills — 5.34–9.78:1 (AA/AAA), and the softer pills sit correctly in the row's hierarchy. In a list the soft pill stands only on the lines that ask for an act; the other lines say their state in ink with a small mark.
+**Crop.** RU-24.
+**Score — grounded ladder (0→10).**
+- **0 — ✗** ≥2 failing text/background pairs, or any failing pair on primary content *(source: Laws of UX p.101; Refactoring UI p.162)*.
+- **3** — Exactly one failing pair, confined to a non-primary surface *(source: Laws of UX p.101)*.
+- **5 — THRESHOLD:** Every text/background pair meets the size-appropriate WCAG floor (≥4.5:1 normal <18px; ≥3:1 at ≥18pt or ≥14pt bold) *(source: Laws of UX p.101; Refactoring UI p.162)*.
+- **6** — + wherever a fix was needed, it uses a hue-preserving technique (dark-on-same-hue-tint flip, a change of lightness for a brand colour or a state colour `[derived]`, or ≤30° rotation for a colour with no fixed meaning) rather than crude white/black *(source: Refactoring UI pp.163–165)*.
+- **7** — + no saturated pill/badge/status element out-shouts its row after the fix *(source: Refactoring UI pp.163–164)*; every meaning-carrying icon, control outline, status mark and data mark holds ≥3:1 against its ground `[derived: the 3:1 clause]`.
+- **8** — + reading-heavy surfaces exceed 70% contrast *(source: Universal Principles p.148)*.
+- **9** — + no small-size inverse or high-contrast text visually bleeds into its background even where the ratio passes *(source: Universal Principles p.148, note 4)*.
+- **10 — ✓** AAA-level contrast (≥7:1 / ≥4.5:1) achieved via hue-preserving technique everywhere, no bleed, correct row hierarchy *(source: Refactoring UI pp.162–165; Universal Principles p.148)*.
+Score = highest rung whose condition AND every rung below it hold. N/A if no instances on the surface. On an app screen, a screen that breaks a `[derived]` check of the objective test that has a count, a measure or a clear yes or no scores under 5 `[derived]`.
+**Weight.** high (3) — unanimous: Refactoring UI, Laws of UX, and Universal Principles all mark this a hard accessibility floor with legal/inclusion stakes.
+
+### COLOR-7 — Never encode meaning in color alone
+**Rule.** Every color-carried state/severity/category gets a second channel (icon, label, shape, weight); multi-category encodings prefer lightness steps of ONE hue over many hues.
+**Grounding.**
+- Refactoring UI, p.168 Its chart fix, pp.167–168 — hence the donut rebuilt as a single-hue lightness progression.
+- Laws of UX, p.101.
+- Designing Interfaces: A fourth variable can ride on marker shape, which here repeats the colour hue and helps tell the three groups apart (Fig 9-6, p.438) — redundant shape+hue survives grayscale/print.
+- Universal Principles ("Redundancy"), p.204; its Signal-to-Noise guidance says to "increase signal via redundant coding and highlighting" (p.224).
+**Objective test.** Grayscale/deuteranopia-protanopia simulation: every state pair must remain distinguishable. Trend indicators: an icon/arrow present inside the colored element, still distinguishable under the same simulation. Charts with ≥3 categorical series: count independent channels per series — color alone = 1 = fail; ≥2 channels (hue + shape/line-style) = pass, or switch to one-hue lightness steps. If ≥2 series/segments merge under simulation, the encoding fails. A status hue stands at least 15° from the accent hue, so that a status colour is never taken for the accent; only the status colours a screen shows are defined `[derived]`. With a blue brand, "info" takes no blue of its own: it is ink with an icon, or it is left out `[derived]`. This rule judges the second channel of a colour that stands `[derived]`: whether a state, a trend or a figure takes a colour at all is decided by COLOR-3 and DATA-11.
+**✗ WRONG.** Green vs red trend pills with no arrows — identical under red-green simulation; a blue/green/orange donut whose green and orange merge under blue-yellow simulation.
+**✓ RIGHT.** ↑/↓ arrows inside the pills so direction survives the loss of hue; the donut as light/medium/dark of one blue — the lightness contrast stays legible.
+**Crop.** RU-25.
+**Score — grounded ladder (0→10).**
+- **0 — ✗** ≥2 state/severity/category pairs merge under grayscale or colorblind simulation, and no second channel exists anywhere *(source: Refactoring UI pp.167–168; Laws of UX p.101)*.
+- **3** — Exactly one pair merges under simulation, or some states carry a second channel while others rely on color alone *(source: Laws of UX p.101; Universal Principles p.204)*.
+- **5 — THRESHOLD:** Every state/severity/category pair remains distinguishable under grayscale AND deuteranopia/protanopia simulation *(source: Refactoring UI pp.167–168)*.
+- **6** — + every color-carried state also carries a second channel (icon/label/shape/weight) *(source: Laws of UX p.101; Universal Principles p.204)*.
+- **7** — + charts with ≥3 categorical series use ≥2 independent channels per series, or single-hue lightness steps *(source: Refactoring UI pp.167–168; Designing Interfaces Fig 9-6 p.438)*.
+- **8** — + the second channel is applied consistently across every series, not just some *(source: Designing Interfaces p.438)*.
+- **9** — + each secondary cue is legible at its actual rendered size (distinct, high-contrast, not vestigial) *(source: Universal Principles p.224)*.
+- **10 — ✓** Full redundant encoding everywhere, survives grayscale and both colorblind simulations, legible at rendered size *(source: Refactoring UI pp.167–168; Laws of UX p.101; Designing Interfaces p.438; Universal Principles pp.204, 224)*.
+Score = highest rung whose condition AND every rung below it hold. N/A if no instances on the surface. On an app screen, a screen that breaks a `[derived]` check of the objective test that has a count, a measure or a clear yes or no scores under 5 `[derived]`.
+**Weight.** high (3) — unanimous: Refactoring UI, Laws of UX, Designing Interfaces, and Universal Principles (Redundancy) all weight this high (accessibility floor).
+
+### COLOR-8 — Color similarity is a grouping claim
+**Rule.** Reusing one color across functionally unrelated elements asserts a relationship that doesn't exist; color is the strongest similarity signal and must be spent semantically.
+**Grounding.**
+- Universal Principles, p.226 Guideline, p.226 — because color grouping is involuntary, a shared color IS a claim of relatedness whether intended or not.
+- Designing Interfaces, p.218 — the inverse binds too: identical treatment on non-alternatives claims a false equivalence, and different treatment on the same role implies (wrongly) different behavior.
+**Objective test.** Map each accent color to its semantic role: one color → one role. A hue appearing on interactive AND decorative AND status elements = fail. >~6–7 hues encoding one categorical dimension = grouping degraded (UP's count threshold). Same-role controls across the app must share the same {color, shape, radius, size} tuple; any outlier not explained by a documented state = fail. A state colour is never used against its meaning `[derived]`: the danger colour on an action that destroys nothing = fail. On an app screen the places that COLOR-3 names for the accent count as its one role `[derived]`.
+**✗ WRONG.** Brand blue on links, inert icons, a status chip, and a decorative divider — four unrelated roles claiming kinship.
+**✓ RIGHT.** Blue = interactive, amber = warning, grey = inert — each color one job, each job one color.
+**Crop.** none.
+**Score — grounded ladder (0→10).**
+- **0 — ✗** Some hue spans interactive AND decorative AND status roles at once — false kinship across unrelated roles *(source: Universal Principles p.226; Designing Interfaces p.218)*.
+- **3** — One hue spans two roles, or >7 hues encode a single categorical dimension *(source: Universal Principles p.226)*.
+- **5 — THRESHOLD:** Every accent hue maps to exactly one semantic role; ≤7 hues encode any single categorical dimension *(source: Universal Principles p.226)*.
+- **6** — + same-role controls across the surface share the same {color, shape, radius, size} tuple, with at most one unexplained outlier *(source: Designing Interfaces p.218)*.
+- **7** — + no identical distinctive treatment is shared by functionally non-equivalent elements *(source: Designing Interfaces p.218)*.
+- **8** — + hue count per categorical dimension is down to ≤6 (fewest colors for strongest grouping) *(source: Universal Principles p.226)*.
+- **9** — + zero same-role outliers anywhere across the surface *(source: Designing Interfaces p.218)*.
+- **10 — ✓** One color, one role, one job everywhere; minimal hue count; no false kinship anywhere *(source: Universal Principles p.226; Designing Interfaces p.218)*.
+Score = highest rung whose condition AND every rung below it hold. N/A if no instances on the surface. On an app screen, a screen that breaks a `[derived]` check of the objective test that has a count, a measure or a clear yes or no scores under 5 `[derived]`.
+**Weight.** med (2) — Universal Principles weights Similarity med; sole expert weight line for this principle.
+
+### COLOR-9 — Text over imagery needs contrast normalization
+**Rule.** A busy photo spans light and dark regions; no single text color survives — reduce the image's dynamics: overlay tint, lowered contrast + raised brightness, desaturate + multiply brand color, or a zero-offset large-blur text glow.
+**Grounding.**
+- Refactoring UI, pp.202–203 — fix the background's luminance range, not the text.
+- Same source, the four worked techniques: semi-transparent overlay `background-color: hsla(0,0%,0%,.55)` (p.203); "Brightness: +40%, Contrast: -70%" (p.204, p.205); text-shadow-as-glow `text-shadow: 0 0 50px hsla(0,0%,0%,.4)` to preserve more of the photo's dynamics (p.206).
+**Objective test.** Sample pixel luminance directly behind the headline across its full width: a span crossing both very-light and very-dark regions with no correction = fail. Post-fix, re-sample: the luminance range behind the text must be narrow enough that ONE text color holds WCAG-legible contrast (size-appropriate floor per COLOR-6) end-to-end.
+**✗ WRONG.** A white hero headline over an untreated office photo — legible where it crosses a dark jacket, invisible where it crosses a bright window.
+**✓ RIGHT.** A 55%-black overlay (`hsla(0,0%,0%,.55)`) applied over the whole photo first — every part of the headline sits on a uniformly darkened ground, legible along its entire length.
+**Crop.** RU-27.
+**Score — grounded ladder (0→10).**
+- **0 — ✗** Text is illegible over a whole region; no correction applied where text crosses mixed light/dark regions *(source: Refactoring UI pp.202–203)*.
+- **3** — A correction exists but the sampled luminance range still stays too wide for consistent legibility *(source: Refactoring UI pp.203–206)*.
+- **5 — THRESHOLD:** Post-fix, the luminance range behind the text is narrow enough that ONE text color holds the size-appropriate WCAG floor (per COLOR-6) end-to-end *(source: Refactoring UI pp.202–203)*.
+- **6** — + the fix is one of the book's named techniques: overlay tint, lowered contrast + raised brightness, desaturate + multiply, or a zero-offset large-blur glow *(source: Refactoring UI pp.203–206)*.
+- **7** — + the fix holds along the text's entire width, with no more than one narrow crossing that was ever even at risk *(source: Refactoring UI pp.202–203)*.
+- **8** — + the technique flattens no more than needed for legibility, retaining photo detail where the aesthetic calls for it *(source: Refactoring UI p.206)*.
+- **9** — + no crossing anywhere on the surface is left unaddressed where text sits over mixed light/dark image regions *(source: Refactoring UI pp.202–203)*.
+- **10 — ✓** Matches the book's exemplar: uniform legibility end-to-end achieved with minimal flattening (technique choice fits the aesthetic, e.g. glow over blanket overlay) *(source: Refactoring UI pp.202–206)*.
+Score = highest rung whose condition AND every rung below it hold. N/A if no instances on the surface.
+**Weight.** med (2) — Refactoring UI: matters specifically for hero/marketing photography sections, not control-dense app UIs.
+
+### COLOR-10 — The ground is white or a true neutral unless the look chose otherwise [derived]
+**Rule.** The page ground of a working screen is white or the lightest step of the one grey family; a cream, beige or warm-paper ground is a look somebody picked and the design lock names, never a default.
+**Grounding.** Derived — no book states it; owner feedback named it, and two sources entail it:
+- Refactoring UI, quoted under COLOR-5, p.158 Mechanism: temperature is a deliberate personality decision, not an accident of the token file; a warm ground nobody chose is that accident at the size of the whole page.
+- About Face, quoted under COLOR-3: a restricted palette of mostly neutral colours with a few high-contrast accents (Ch17, p.423). Mechanism: the ground is the largest field on the screen; a tinted ground spends colour on the one element that carries no information.
+- Convergence: a warm paper ground under white cards is one of the default looks of generated design; it reads as nobody's choice, and it weakens every accent set on it.
+**Objective test.** Read the page ground's HSL: it equals white or the lightest step of the grey scale (COLOR-5). A ground warmer than that step (cream, beige, paper: e.g. `#FAF7F2`, hsl(38, 44%, 96%)) passes ONLY when the design lock names that ground as part of the picked look; it is then scored BY-DESIGN. White cards on a cream page with no such line = fail.
+**✗ WRONG.** A dashboard on `#FAF7F2` with white cards, because the default page tint of the generator was never questioned.
+**✓ RIGHT.** A pure white ground with neutral grey panels; or a warm ground that the owner picked on a rendered direction, recorded in the lock, with every grey step tinted to match.
+**Crop.** none.
+**Score — grounded ladder (0→10).**
+- **0 — ✗** A cream, beige or warm-paper page ground that no lock names, with white cards set on it `[derived]`.
+- **3** — The ground is neutral, but panels or cards carry a warm tint that no lock names (two temperatures on one screen) *(source: Refactoring UI pp.158, 160)* `[derived]`.
+- **5 — THRESHOLD:** The page ground is white or the lightest step of the grey family, or the design lock names its colour *(source: Refactoring UI p.158)* `[derived]`.
+- **6** — + panels, cards and bars on that ground are steps of the same family (one temperature) *(source: Refactoring UI p.160)* `[derived]`.
+- **7** — + no second ground tone appears on the screen without a stated job (COLOR-8) `[derived]`.
+- **8** — + secondary text and lines on that ground hold their contrast floors (COLOR-6) `[derived]`.
+- **9** — + the same ground on every screen of the app (XCON-1) `[derived]`.
+- **10 — ✓** Ground, panels and ink read as one chosen family across all screens side by side; nothing on the page is tinted by accident `[derived]`.
+Score = highest rung whose condition AND every rung below it hold. N/A if no instances on the surface.
+**Weight.** med (2) — derived principle with no direct expert weight line; seeded by COLOR-3 (high) and COLOR-5 (low).
+
+### COLOR-11 — The default hues of generated design need a reason [derived]
+**Rule.** Indigo or violet as the main colour and a purple-to-blue gradient are the hues a generator reaches for unasked; the main colour comes from the brand or from the picked look, and a default hue stays only with that reason.
+**Grounding.** Derived — no book states it; owner feedback named it, and two sources entail it:
+- Universal Principles, quoted under COLOR-8, p.226 Mechanism: a main colour is a claim of identity; the same indigo on every generated product claims a kinship between products that share none.
+- About Face, quoted under COLOR-3: accents exist to "emphasize important information" (Ch17, p.423). Mechanism: a gradient from purple to blue spends two hues on decoration and tells the reader nothing.
+- Convergence: a main colour that could be guessed before the brand was read is nobody's choice; the reader sees the tool that made the screen, not the product.
+**Objective test.** Read the hue of the main action colour and of the largest coloured field: a hue in the indigo to violet band (about 235° to 280°, e.g. `#6366F1` at 239° or `#8B5CF6` at 258°) passes ONLY when the brand record or the design lock names that colour. A two-stop gradient between purple and blue = fail unless the lock names it (a showcase page; on an app screen CRAFT-5 keeps panels, buttons and text flat `[derived]`). When the brand's colours are known, the main colour IS one of them. The accent is the brand's own colour at the brand's value `[derived]`; a second fully saturated colour beside it = fail: state colours and every other colour are muted (CRAFT-7). The one filled button takes the brand colour `[derived]` (the confirmation of a destructive act takes the danger colour: AFFORD-10); when white text does not hold 4.5:1 on it, the fill takes the next darker step of the brand's scale and the brand value stays for marks (COLOR-6).
+**✗ WRONG.** `#6366F1` buttons on a lavender gradient, for a product whose brand is green.
+**✓ RIGHT.** The brand's own colour on the one filled button, flat; or violet because the brand record says violet.
+**Crop.** none.
+**Score — grounded ladder (0→10).**
+- **0 — ✗** Indigo or violet as the main colour AND a purple-to-blue gradient, with no brand record or lock naming either `[derived]`.
+- **3** — One of the two, unexplained: a main colour of the default band, or a purple-to-blue gradient `[derived]`.
+- **5 — THRESHOLD:** The main colour is one of the brand's colours, or the design lock names it; no unexplained purple-to-blue gradient *(source: Universal Principles p.226)* `[derived]`.
+- **6** — + every other accent on the screen is a brand colour or a status colour with one job (COLOR-8) *(source: Universal Principles p.226)* `[derived]`.
+- **7** — + fills are flat: no gradient carries the main colour on a panel, a button or text of an app screen (CRAFT-5) `[derived]`.
+- **8** — + tints and hover steps are steps of the brand's own scales (COLOR-2), none borrowed from a default palette `[derived]`.
+- **9** — + the same main colour on every screen of the app (XCON-1) `[derived]`.
+- **10 — ✓** With the name hidden, the colours alone point to this brand and to no generator `[derived]`.
+Score = highest rung whose condition AND every rung below it hold. N/A if no instances on the surface. On an app screen, a screen that breaks a `[derived]` check of the objective test that has a count, a measure or a clear yes or no scores under 5 `[derived]`.
+**Weight.** med (2) — derived principle with no direct expert weight line; seeded by COLOR-3 (high) and COLOR-8 (med).

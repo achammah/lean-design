@@ -1,0 +1,5 @@
+name = "DesignRules"
+defaultTargets = ["DesignRules"]
+
+[[lean_lib]]
+name = "DesignRules"

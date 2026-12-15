@@ -1,0 +1,201 @@
+/* Styles of the scenes of the group Review method: every selector scoped to .sc-<rule>. */
+.sc-meth9 .t2 { transform: translateX(7.375rem); }
+.is-right .sc-meth9 .t1 { transform: translateX(0); } .is-right .sc-meth9 .t3 { transform: translateX(14.75rem); }
+.is-wrong .sc-meth9 .t1 { transform: translateX(14.75rem); } .is-wrong .sc-meth9 .t3 { transform: translateX(0); }
+/* METH-1 */
+.sc-meth1 * { transition: opacity .6s var(--ease), color .6s var(--ease), border-color .6s var(--ease), background-color .6s var(--ease); }
+.sc-meth1 .q { position: absolute; top: 0; left: 0; right: 0; height: 2.5rem; border: 1px solid var(--line-strong); border-radius: var(--r-md); background: var(--surface); }
+.sc-meth1 .q span { position: absolute; inset: 0; display: flex; align-items: center; padding: 0 var(--s3); line-height: 1.3; }
+.sc-meth1 .mchip { position: absolute; top: 3rem; height: 1.5rem; width: 6.5rem; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--muted); color: var(--ink-body); }
+.sc-meth1 .mchip span { position: absolute; inset: 0; display: grid; place-items: center; white-space: nowrap; }
+.sc-meth1 .c1 { left: 0; } .sc-meth1 .c2 { left: 7.25rem; } .sc-meth1 .c3 { left: 14.5rem; }
+.sc-meth1 .bdg { position: absolute; top: 5.4rem; left: 0; height: 1.5rem; width: 14rem; border-radius: var(--r-sm); font-weight: 500; }
+.sc-meth1 .bdg span { position: absolute; inset: 0; display: flex; align-items: center; padding: 0 var(--s2); border-radius: var(--r-sm); }
+.sc-meth1 .k { text-decoration: line-through; }
+.is-wrong .sc-meth1 .w, .is-right .sc-meth1 .r { opacity: 1; }
+.is-wrong .sc-meth1 .r, .is-right .sc-meth1 .w { opacity: 0; }
+.is-wrong .sc-meth1 .bdg .w { background: var(--stop-bg); color: var(--stop-ink); }
+.is-right .sc-meth1 .bdg .r { background: var(--ok-bg); color: var(--ok-ink); }
+.is-wrong .sc-meth1 .q { border-color: var(--line-strong); }
+.is-right .sc-meth1 .q { border-color: var(--ink-muted); }
+.is-wrong .sc-meth1 .only { opacity: 0; }
+.is-right .sc-meth1 .only { opacity: 1; }
+.is-wrong .sc-meth1 .cut { opacity: 1; }
+.is-right .sc-meth1 .cut { opacity: .45; }
+.is-right .sc-meth1 .cut span { text-decoration: line-through; }
+
+/* METH-2 */
+.sc-meth2 * { transition: opacity .6s var(--ease), color .6s var(--ease), border-color .6s var(--ease), background-color .6s var(--ease); }
+.sc-meth2 .q { position: absolute; top: 0; left: 0; right: 0; height: 2.5rem; border: 1px solid var(--line-strong); border-radius: var(--r-md); background: var(--surface); }
+.sc-meth2 .q span { position: absolute; inset: 0; display: flex; align-items: center; padding: 0 var(--s3); line-height: 1.3; }
+.sc-meth2 .mchip { position: absolute; top: 3rem; height: 1.5rem; width: 6.5rem; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--muted); color: var(--ink-body); }
+.sc-meth2 .mchip span { position: absolute; inset: 0; display: grid; place-items: center; white-space: nowrap; }
+.sc-meth2 .c1 { left: 0; } .sc-meth2 .c2 { left: 7.25rem; } .sc-meth2 .c3 { left: 14.5rem; }
+.sc-meth2 .bdg { position: absolute; top: 5.4rem; left: 0; height: 1.5rem; width: 14rem; border-radius: var(--r-sm); font-weight: 500; }
+.sc-meth2 .bdg span { position: absolute; inset: 0; display: flex; align-items: center; padding: 0 var(--s2); border-radius: var(--r-sm); }
+.sc-meth2 .k { text-decoration: line-through; }
+.is-wrong .sc-meth2 .w, .is-right .sc-meth2 .r { opacity: 1; }
+.is-wrong .sc-meth2 .r, .is-right .sc-meth2 .w { opacity: 0; }
+.is-wrong .sc-meth2 .bdg .w { background: var(--stop-bg); color: var(--stop-ink); }
+.is-right .sc-meth2 .bdg .r { background: var(--ok-bg); color: var(--ok-ink); }
+.is-wrong .sc-meth2 .q { border-color: var(--line-strong); }
+.is-right .sc-meth2 .q { border-color: var(--ink-muted); }
+.is-wrong .sc-meth2 .only { opacity: 0; }
+.is-right .sc-meth2 .only { opacity: 1; }
+.is-wrong .sc-meth2 .cut { opacity: 1; }
+.is-right .sc-meth2 .cut { opacity: .45; }
+.is-right .sc-meth2 .cut span { text-decoration: line-through; }
+
+/* METH-3 */
+.sc-meth3 * { transition: opacity .6s var(--ease), color .6s var(--ease), border-color .6s var(--ease), background-color .6s var(--ease); }
+.sc-meth3 .q { position: absolute; top: 0; left: 0; right: 0; height: 2.5rem; border: 1px solid var(--line-strong); border-radius: var(--r-md); background: var(--surface); }
+.sc-meth3 .q span { position: absolute; inset: 0; display: flex; align-items: center; padding: 0 var(--s3); line-height: 1.3; }
+.sc-meth3 .mchip { position: absolute; top: 3rem; height: 1.5rem; width: 6.5rem; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--muted); color: var(--ink-body); }
+.sc-meth3 .mchip span { position: absolute; inset: 0; display: grid; place-items: center; white-space: nowrap; }
+.sc-meth3 .c1 { left: 0; } .sc-meth3 .c2 { left: 7.25rem; } .sc-meth3 .c3 { left: 14.5rem; }
+.sc-meth3 .bdg { position: absolute; top: 5.4rem; left: 0; height: 1.5rem; width: 14rem; border-radius: var(--r-sm); font-weight: 500; }
+.sc-meth3 .bdg span { position: absolute; inset: 0; display: flex; align-items: center; padding: 0 var(--s2); border-radius: var(--r-sm); }
+.sc-meth3 .k { text-decoration: line-through; }
+.is-wrong .sc-meth3 .w, .is-right .sc-meth3 .r { opacity: 1; }
+.is-wrong .sc-meth3 .r, .is-right .sc-meth3 .w { opacity: 0; }
+.is-wrong .sc-meth3 .bdg .w { background: var(--stop-bg); color: var(--stop-ink); }
+.is-right .sc-meth3 .bdg .r { background: var(--ok-bg); color: var(--ok-ink); }
+.is-wrong .sc-meth3 .q { border-color: var(--line-strong); }
+.is-right .sc-meth3 .q { border-color: var(--ink-muted); }
+.is-wrong .sc-meth3 .only { opacity: 0; }
+.is-right .sc-meth3 .only { opacity: 1; }
+.is-wrong .sc-meth3 .cut { opacity: 1; }
+.is-right .sc-meth3 .cut { opacity: .45; }
+.is-right .sc-meth3 .cut span { text-decoration: line-through; }
+
+/* METH-4 */
+.sc-meth4 * { transition: opacity .6s var(--ease), color .6s var(--ease), border-color .6s var(--ease), background-color .6s var(--ease); }
+.sc-meth4 .q { position: absolute; top: 0; left: 0; right: 0; height: 2.5rem; border: 1px solid var(--line-strong); border-radius: var(--r-md); background: var(--surface); }
+.sc-meth4 .q span { position: absolute; inset: 0; display: flex; align-items: center; padding: 0 var(--s3); line-height: 1.3; }
+.sc-meth4 .mchip { position: absolute; top: 3rem; height: 1.5rem; width: 6.5rem; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--muted); color: var(--ink-body); }
+.sc-meth4 .mchip span { position: absolute; inset: 0; display: grid; place-items: center; white-space: nowrap; }
+.sc-meth4 .c1 { left: 0; } .sc-meth4 .c2 { left: 7.25rem; } .sc-meth4 .c3 { left: 14.5rem; }
+.sc-meth4 .bdg { position: absolute; top: 5.4rem; left: 0; height: 1.5rem; width: 14rem; border-radius: var(--r-sm); font-weight: 500; }
+.sc-meth4 .bdg span { position: absolute; inset: 0; display: flex; align-items: center; padding: 0 var(--s2); border-radius: var(--r-sm); }
+.sc-meth4 .k { text-decoration: line-through; }
+.is-wrong .sc-meth4 .w, .is-right .sc-meth4 .r { opacity: 1; }
+.is-wrong .sc-meth4 .r, .is-right .sc-meth4 .w { opacity: 0; }
+.is-wrong .sc-meth4 .bdg .w { background: var(--stop-bg); color: var(--stop-ink); }
+.is-right .sc-meth4 .bdg .r { background: var(--ok-bg); color: var(--ok-ink); }
+.is-wrong .sc-meth4 .q { border-color: var(--line-strong); }
+.is-right .sc-meth4 .q { border-color: var(--ink-muted); }
+.is-wrong .sc-meth4 .only { opacity: 0; }
+.is-right .sc-meth4 .only { opacity: 1; }
+.is-wrong .sc-meth4 .cut { opacity: 1; }
+.is-right .sc-meth4 .cut { opacity: .45; }
+.is-right .sc-meth4 .cut span { text-decoration: line-through; }
+
+/* METH-5 */
+.sc-meth5 * { transition: opacity .6s var(--ease), color .6s var(--ease), border-color .6s var(--ease), background-color .6s var(--ease); }
+.sc-meth5 .q { position: absolute; top: 0; left: 0; right: 0; height: 2.5rem; border: 1px solid var(--line-strong); border-radius: var(--r-md); background: var(--surface); }
+.sc-meth5 .q span { position: absolute; inset: 0; display: flex; align-items: center; padding: 0 var(--s3); line-height: 1.3; }
+.sc-meth5 .mchip { position: absolute; top: 3rem; height: 1.5rem; width: 6.5rem; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--muted); color: var(--ink-body); }
+.sc-meth5 .mchip span { position: absolute; inset: 0; display: grid; place-items: center; white-space: nowrap; }
+.sc-meth5 .c1 { left: 0; } .sc-meth5 .c2 { left: 7.25rem; } .sc-meth5 .c3 { left: 14.5rem; }
+.sc-meth5 .bdg { position: absolute; top: 5.4rem; left: 0; height: 1.5rem; width: 14rem; border-radius: var(--r-sm); font-weight: 500; }
+.sc-meth5 .bdg span { position: absolute; inset: 0; display: flex; align-items: center; padding: 0 var(--s2); border-radius: var(--r-sm); }
+.sc-meth5 .k { text-decoration: line-through; }
+.is-wrong .sc-meth5 .w, .is-right .sc-meth5 .r { opacity: 1; }
+.is-wrong .sc-meth5 .r, .is-right .sc-meth5 .w { opacity: 0; }
+.is-wrong .sc-meth5 .bdg .w { background: var(--stop-bg); color: var(--stop-ink); }
+.is-right .sc-meth5 .bdg .r { background: var(--ok-bg); color: var(--ok-ink); }
+.is-wrong .sc-meth5 .q { border-color: var(--line-strong); }
+.is-right .sc-meth5 .q { border-color: var(--ink-muted); }
+.is-wrong .sc-meth5 .only { opacity: 0; }
+.is-right .sc-meth5 .only { opacity: 1; }
+.is-wrong .sc-meth5 .cut { opacity: 1; }
+.is-right .sc-meth5 .cut { opacity: .45; }
+.is-right .sc-meth5 .cut span { text-decoration: line-through; }
+
+/* METH-6 */
+.sc-meth6 * { transition: opacity .6s var(--ease), color .6s var(--ease), border-color .6s var(--ease), background-color .6s var(--ease); }
+.sc-meth6 .q { position: absolute; top: 0; left: 0; right: 0; height: 2.5rem; border: 1px solid var(--line-strong); border-radius: var(--r-md); background: var(--surface); }
+.sc-meth6 .q span { position: absolute; inset: 0; display: flex; align-items: center; padding: 0 var(--s3); line-height: 1.3; }
+.sc-meth6 .mchip { position: absolute; top: 3rem; height: 1.5rem; width: 6.5rem; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--muted); color: var(--ink-body); }
+.sc-meth6 .mchip span { position: absolute; inset: 0; display: grid; place-items: center; white-space: nowrap; }
+.sc-meth6 .c1 { left: 0; } .sc-meth6 .c2 { left: 7.25rem; } .sc-meth6 .c3 { left: 14.5rem; }
+.sc-meth6 .bdg { position: absolute; top: 5.4rem; left: 0; height: 1.5rem; width: 14rem; border-radius: var(--r-sm); font-weight: 500; }
+.sc-meth6 .bdg span { position: absolute; inset: 0; display: flex; align-items: center; padding: 0 var(--s2); border-radius: var(--r-sm); }
+.sc-meth6 .k { text-decoration: line-through; }
+.is-wrong .sc-meth6 .w, .is-right .sc-meth6 .r { opacity: 1; }
+.is-wrong .sc-meth6 .r, .is-right .sc-meth6 .w { opacity: 0; }
+.is-wrong .sc-meth6 .bdg .w { background: var(--stop-bg); color: var(--stop-ink); }
+.is-right .sc-meth6 .bdg .r { background: var(--ok-bg); color: var(--ok-ink); }
+.is-wrong .sc-meth6 .q { border-color: var(--line-strong); }
+.is-right .sc-meth6 .q { border-color: var(--ink-muted); }
+.is-wrong .sc-meth6 .only { opacity: 0; }
+.is-right .sc-meth6 .only { opacity: 1; }
+.is-wrong .sc-meth6 .cut { opacity: 1; }
+.is-right .sc-meth6 .cut { opacity: .45; }
+.is-right .sc-meth6 .cut span { text-decoration: line-through; }
+
+/* METH-7 */
+.sc-meth7 * { transition: opacity .6s var(--ease), color .6s var(--ease), border-color .6s var(--ease), background-color .6s var(--ease); }
+.sc-meth7 .q { position: absolute; top: 0; left: 0; right: 0; height: 2.5rem; border: 1px solid var(--line-strong); border-radius: var(--r-md); background: var(--surface); }
+.sc-meth7 .q span { position: absolute; inset: 0; display: flex; align-items: center; padding: 0 var(--s3); line-height: 1.3; }
+.sc-meth7 .mchip { position: absolute; top: 3rem; height: 1.5rem; width: 6.5rem; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--muted); color: var(--ink-body); }
+.sc-meth7 .mchip span { position: absolute; inset: 0; display: grid; place-items: center; white-space: nowrap; }
+.sc-meth7 .c1 { left: 0; } .sc-meth7 .c2 { left: 7.25rem; } .sc-meth7 .c3 { left: 14.5rem; }
+.sc-meth7 .bdg { position: absolute; top: 5.4rem; left: 0; height: 1.5rem; width: 14rem; border-radius: var(--r-sm); font-weight: 500; }
+.sc-meth7 .bdg span { position: absolute; inset: 0; display: flex; align-items: center; padding: 0 var(--s2); border-radius: var(--r-sm); }
+.sc-meth7 .k { text-decoration: line-through; }
+.is-wrong .sc-meth7 .w, .is-right .sc-meth7 .r { opacity: 1; }
+.is-wrong .sc-meth7 .r, .is-right .sc-meth7 .w { opacity: 0; }
+.is-wrong .sc-meth7 .bdg .w { background: var(--stop-bg); color: var(--stop-ink); }
+.is-right .sc-meth7 .bdg .r { background: var(--ok-bg); color: var(--ok-ink); }
+.is-wrong .sc-meth7 .q { border-color: var(--line-strong); }
+.is-right .sc-meth7 .q { border-color: var(--ink-muted); }
+.is-wrong .sc-meth7 .only { opacity: 0; }
+.is-right .sc-meth7 .only { opacity: 1; }
+.is-wrong .sc-meth7 .cut { opacity: 1; }
+.is-right .sc-meth7 .cut { opacity: .45; }
+.is-right .sc-meth7 .cut span { text-decoration: line-through; }
+
+/* METH-8 */
+.sc-meth8 * { transition: opacity .6s var(--ease), color .6s var(--ease), border-color .6s var(--ease), background-color .6s var(--ease); }
+.sc-meth8 .q { position: absolute; top: 0; left: 0; right: 0; height: 2.5rem; border: 1px solid var(--line-strong); border-radius: var(--r-md); background: var(--surface); }
+.sc-meth8 .q span { position: absolute; inset: 0; display: flex; align-items: center; padding: 0 var(--s3); line-height: 1.3; }
+.sc-meth8 .mchip { position: absolute; top: 3rem; height: 1.5rem; width: 6.5rem; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--muted); color: var(--ink-body); }
+.sc-meth8 .mchip span { position: absolute; inset: 0; display: grid; place-items: center; white-space: nowrap; }
+.sc-meth8 .c1 { left: 0; } .sc-meth8 .c2 { left: 7.25rem; } .sc-meth8 .c3 { left: 14.5rem; }
+.sc-meth8 .bdg { position: absolute; top: 5.4rem; left: 0; height: 1.5rem; width: 14rem; border-radius: var(--r-sm); font-weight: 500; }
+.sc-meth8 .bdg span { position: absolute; inset: 0; display: flex; align-items: center; padding: 0 var(--s2); border-radius: var(--r-sm); }
+.sc-meth8 .k { text-decoration: line-through; }
+.is-wrong .sc-meth8 .w, .is-right .sc-meth8 .r { opacity: 1; }
+.is-wrong .sc-meth8 .r, .is-right .sc-meth8 .w { opacity: 0; }
+.is-wrong .sc-meth8 .bdg .w { background: var(--stop-bg); color: var(--stop-ink); }
+.is-right .sc-meth8 .bdg .r { background: var(--ok-bg); color: var(--ok-ink); }
+.is-wrong .sc-meth8 .q { border-color: var(--line-strong); }
+.is-right .sc-meth8 .q { border-color: var(--ink-muted); }
+.is-wrong .sc-meth8 .only { opacity: 0; }
+.is-right .sc-meth8 .only { opacity: 1; }
+.is-wrong .sc-meth8 .cut { opacity: 1; }
+.is-right .sc-meth8 .cut { opacity: .45; }
+.is-right .sc-meth8 .cut span { text-decoration: line-through; }
+
+/* METH-10 */
+.sc-meth10 * { transition: opacity .6s var(--ease), color .6s var(--ease), border-color .6s var(--ease), background-color .6s var(--ease); }
+.sc-meth10 .q { position: absolute; top: 0; left: 0; right: 0; height: 2.5rem; border: 1px solid var(--line-strong); border-radius: var(--r-md); background: var(--surface); }
+.sc-meth10 .q span { position: absolute; inset: 0; display: flex; align-items: center; padding: 0 var(--s3); line-height: 1.3; }
+.sc-meth10 .mchip { position: absolute; top: 3rem; height: 1.5rem; width: 6.5rem; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--muted); color: var(--ink-body); }
+.sc-meth10 .mchip span { position: absolute; inset: 0; display: grid; place-items: center; white-space: nowrap; }
+.sc-meth10 .c1 { left: 0; } .sc-meth10 .c2 { left: 7.25rem; } .sc-meth10 .c3 { left: 14.5rem; }
+.sc-meth10 .bdg { position: absolute; top: 5.4rem; left: 0; height: 1.5rem; width: 14rem; border-radius: var(--r-sm); font-weight: 500; }
+.sc-meth10 .bdg span { position: absolute; inset: 0; display: flex; align-items: center; padding: 0 var(--s2); border-radius: var(--r-sm); }
+.sc-meth10 .k { text-decoration: line-through; }
+.is-wrong .sc-meth10 .w, .is-right .sc-meth10 .r { opacity: 1; }
+.is-wrong .sc-meth10 .r, .is-right .sc-meth10 .w { opacity: 0; }
+.is-wrong .sc-meth10 .bdg .w { background: var(--stop-bg); color: var(--stop-ink); }
+.is-right .sc-meth10 .bdg .r { background: var(--ok-bg); color: var(--ok-ink); }
+.is-wrong .sc-meth10 .q { border-color: var(--line-strong); }
+.is-right .sc-meth10 .q { border-color: var(--ink-muted); }
+.is-wrong .sc-meth10 .only { opacity: 0; }
+.is-right .sc-meth10 .only { opacity: 1; }
+.is-wrong .sc-meth10 .cut { opacity: 1; }
+.is-right .sc-meth10 .cut { opacity: .45; }
+.is-right .sc-meth10 .cut span { text-decoration: line-through; }

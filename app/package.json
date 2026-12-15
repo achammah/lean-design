@@ -1,0 +1,14 @@
+{
+  "name": "design-rules-app",
+  "private": true,
+  "description": "The design rules, one wrong/right animation each, with notes kept in this browser.",
+  "scripts": {
+    "build": "python3 -I scripts/rules_data.py app",
+    "serve": "python3 -m http.server 8485",
+    "journeys": "sh tests/journeys/run.sh",
+    "fixes": "sh tests/fixes/run.sh"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.49.0"
+  }
+}

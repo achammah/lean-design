@@ -1,0 +1,50 @@
+/* Styles of the scenes of the group Spacing: every selector scoped to .sc-<rule>. */
+.sc-space4 label { display: block; font-size: var(--fs-xs); font-weight: 500; }
+.sc-space4 .fi { height: 1.75rem; border: 1px solid var(--line-strong); border-radius: var(--r-sm); }
+.is-wrong .sc-space4 label { margin: 1rem 0 1rem; } .is-right .sc-space4 label { margin: 1.25rem 0 .375rem; }
+.sc-space4 label:first-child { margin-top: 0; }
+
+/* SPACE-1: more room than feels needed */
+.sc-space1 .s1h { font-weight: 600; }
+.sc-space1 .s1b { height: .5rem; border-radius: .25rem; background: var(--muted); }
+.sc-space1 .s1b i { display: block; height: 100%; border-radius: .25rem; background: var(--ink-faint); }
+.sc-space1 .s1c { display: inline-block; padding: .25rem .75rem; border-radius: var(--r-sm); background: var(--solid); color: #fff; font-size: var(--fs-xs); font-weight: 500; }
+.is-wrong .sc-space1 { padding: .375rem; } .is-right .sc-space1 { padding: 1.75rem; }
+.is-wrong .sc-space1 .s1b { margin-top: .25rem; } .is-right .sc-space1 .s1b { margin-top: .75rem; }
+.is-wrong .sc-space1 .s1c { margin-top: .375rem; } .is-right .sc-space1 .s1c { margin-top: 1.75rem; }
+
+/* SPACE-2: steps clearly different */
+.sc-space2 .s2r { height: 1.25rem; margin-bottom: .25rem; }
+.sc-space2 .s2r b { display: block; height: 100%; border-radius: .125rem; background: var(--ink-faint); }
+.is-wrong .sc-space2 .s2a { width: 7.5rem; } .is-right .sc-space2 .s2a { width: 1rem; }
+.is-wrong .sc-space2 .s2b { width: 7.75rem; } .is-right .sc-space2 .s2b { width: 2rem; }
+.is-wrong .sc-space2 .s2c { width: 7.25rem; } .is-right .sc-space2 .s2c { width: 4rem; }
+.is-wrong .sc-space2 .s2d { width: 7.6rem; } .is-right .sc-space2 .s2d { width: 8rem; }
+.is-wrong .sc-space2 .s2e { width: 7.9rem; } .is-right .sc-space2 .s2e { width: 12rem; }
+
+/* SPACE-3: same padding everywhere */
+.sc-space3 .s3c { display: block; margin-bottom: .5rem; border: 1px solid var(--line-strong); border-radius: var(--r-sm); }
+.sc-space3 .s3c b, .sc-space3 .s3c span { display: block; }
+.sc-space3 .s3c span { color: var(--ink-muted); font-size: var(--fs-xs); }
+.is-wrong .sc-space3 .s3a { padding: .75rem .625rem; } .is-right .sc-space3 .s3a { padding: .75rem 1rem; }
+.is-wrong .sc-space3 .s3b { padding: .75rem 1rem; } .is-right .sc-space3 .s3b { padding: .75rem 1rem; }
+.is-wrong .sc-space3 .s3d { padding: .75rem 1.375rem; } .is-right .sc-space3 .s3d { padding: .75rem 1rem; }
+
+/* SPACE-5: space groups before reading */
+.sc-space5 .s5q { font-size: var(--fs-xs); font-weight: 500; line-height: 1.1; }
+.sc-space5 .s5f { padding: .3rem .5rem; border: 1px solid var(--line-strong); border-radius: var(--r-sm); }
+.is-wrong .sc-space5 .s5q { margin: 1.25rem 0 .25rem; } .is-right .sc-space5 .s5q { margin: 1.5rem 0 .25rem; }
+.is-wrong .sc-space5 .s5q:first-child, .is-right .sc-space5 .s5q:first-child { margin-top: 0; }
+.is-wrong .sc-space5 .s5f { margin-bottom: 0; } .is-right .sc-space5 .s5f { margin-bottom: 0; }
+.is-wrong .sc-space5 .s5q + .s5f + .s5q { margin-top: 1rem; } .is-right .sc-space5 .s5q + .s5f + .s5q { margin-top: 1.5rem; }
+.is-wrong .sc-space5 .s5q { margin-bottom: 1.25rem; } .is-right .sc-space5 .s5q { margin-bottom: .25rem; }
+
+/* SPACE-6: big targets, apart, different look */
+.sc-space6 .s6t { margin-bottom: .75rem; font-weight: 500; }
+.sc-space6 .s6r { display: flex; align-items: center; }
+.sc-space6 .s6r span { display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--line-strong); border-radius: 50%; }
+.is-wrong .sc-space6 .s6r span { width: 1.125rem; height: 1.125rem; margin-right: .25rem; font-size: .5rem; background: var(--muted); color: var(--ink-muted); }
+.is-right .sc-space6 .s6r span { width: 2.75rem; height: 2.75rem; font-size: 1rem; }
+.is-wrong .sc-space6 .s6k { background: var(--muted); border-color: var(--line-strong); color: var(--ink-muted); }
+.is-right .sc-space6 .s6x { margin-right: 1.25rem; background: var(--surface); color: var(--ink-muted); }
+.is-right .sc-space6 .s6k { background: var(--solid); border-color: var(--solid); color: #fff; }
