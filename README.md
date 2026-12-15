@@ -42,6 +42,7 @@ Your word always wins over a rule.
 | `lean/` | The Lean 4 source and its proofs |
 | `app/` | A local app to browse the rules, with one animation per rule |
 | `hooks/` | An optional hook: it reminds the agent to run the check after it writes a screen file |
+| `assets/banner/` | The banner animation: `motion.html?play` plays it live; `make-gif.mjs` renders it to `assets/banner.gif` |
 
 To browse the rules, serve the app folder and open it: `cd app && python3 -m http.server 8000`, then http://localhost:8000.
 

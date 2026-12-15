@@ -1,0 +1,136 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=block" rel="stylesheet">
+<style>
+*{margin:0;box-sizing:border-box}
+html,body{width:1280px;height:440px;background:#11141A;overflow:hidden}
+.b{position:relative;width:1280px;height:440px;font-family:'Space Grotesk',sans-serif;color:#F4F5F7;font-feature-settings:"tnum" 1;overflow:hidden}
+h1{font-size:64px;line-height:1;font-weight:700;letter-spacing:-.03em}
+.lede{margin-top:18px;font-size:19px;line-height:1.5;color:#9AA0AA;max-width:520px}
+#pane{position:absolute;left:820px;top:52px;width:290px;height:336px;border-radius:14px;overflow:hidden;border:1px solid #6E45F0}
+#pane .bg1{position:absolute;inset:0;background:linear-gradient(155deg,#5B2BD9,#2A0F7A 70%)}
+#pane .bg2{position:absolute;inset:0;background:#181C24}
+.e{position:absolute;white-space:nowrap}
+#card{border-radius:12px}
+.chip{border-radius:10px;font-size:10px;color:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.bar{border-radius:8px 8px 3px 3px;background:linear-gradient(#C9A2FF,#7B4DFF)}
+.row{left:16px;width:258px;height:46px;border-top:1px solid #262B35;display:flex;align-items:center;justify-content:space-between;font-size:13px}
+.row .n{display:flex;align-items:center;gap:10px}
+.av{width:24px;height:24px;border-radius:50%;background:#262B35;color:#C9CDD4;font-size:10px;font-weight:500;display:flex;align-items:center;justify-content:center}
+.late{color:#E36B4A}.due{color:#9AA0AA}
+.caret{display:inline-block;width:1.5px;height:1em;background:#F4F5F7;vertical-align:-2px;margin-left:1px}
+#marks{position:absolute;inset:0;pointer-events:none}
+.band{position:absolute;border-top:1px solid;border-bottom:1px solid}
+.pill{position:absolute;font-size:10px;font-weight:500;padding:2px 6px;border-radius:99px;transform:translate(-100%,-50%)}
+.vl{position:absolute;border-left:1px dashed}
+#sel{position:absolute;border:1px solid #F4F5F7;pointer-events:none}
+#sel i{position:absolute;width:5px;height:5px;background:#11141A;border:1px solid #F4F5F7}
+#cur{position:absolute;width:18px;height:18px;pointer-events:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
+#steps{position:absolute;left:1150px;top:96px;width:120px;font-size:15px}
+.st{color:#4A505C;margin-bottom:16px;font-weight:500}.st.on{color:#F4F5F7}
+.st.on::before{content:"";display:inline-block;width:6px;height:6px;border-radius:3px;background:#E36B4A;margin-right:8px;vertical-align:middle}
+#det{margin-top:22px;font-size:12px;line-height:1.5;color:#9AA0AA;width:118px}
+</style></head><body>
+<div class="b">
+ <svg style="position:absolute;left:56px;top:56px;width:150px;height:150px" viewBox="0 0 512 512">
+  <path d="m383.7 263.7c-15.01 0-29.44 5.527-39.74 14.84-51.32 36.13-108.9 61.27-148.9 61.27-46.66 0-76.97-33.4-76.97-94.95 0-60.22 22.05-125.3 46.6-171.8-50.97 61.96-93.15 143.7-93.15 213.9 0 96.81 70.34 138.4 158.7 138.4 58.65 0 129.3-19.96 173.6-41.77 24.84-8.32 42.18-31.13 42.18-58.76 0-34.04-28.16-61.15-62.25-61.15z" fill="#fff"/>
+  <circle cx="383.7" cy="324.9" r="48.97" fill="#D95D3C"/>
+  <path d="m410.4 284.1c5.702 7.389 9.135 16.23 9.135 26.41 0 27.81-23.45 49.63-50.15 49.63-9.658 0-18.56-2.851-25.54-7.505 8.727 13.27 23.97 21.88 39.91 21.88 27.35 0 49.86-21.99 49.86-49.63 0-18.09-8.727-32.7-23.21-40.79z" fill="#722A19" opacity=".15"/>
+  <path d="m315.2 325.2c-40.9 20.89-83.55 32.64-114.4 32.64-54.75 0-92.92-36.31-92.92-101.8 0-61.91 27.75-132.4 56.84-183-46.37 64.23-81.05 144.8-81.050 207.7 0 88.15 63.01 125.1 137.8 125.1 40.67 0 89.31-11.69 122.2-25.08-17.51-12.92-28.86-33.69-28.51-55.68z" fill="#D95D3C"/>
+ </svg>
+ <div style="position:absolute;left:72px;top:230px"><h1>Lean Design</h1><p class="lede">198 design rules your agent reads before it draws, and checks before you see the page.</p></div>
+
+ <div id="pane"><div class="bg1"></div><div class="bg2"></div>
+  <div class="e" id="card"></div>
+  <div class="e" id="head"></div>
+  <div class="e" id="lab"></div>
+  <div class="e" id="val">€48,210<span id="cents" style="color:#9AA0AA;font-weight:500">.40</span></div>
+  <div class="e" id="delta" style="font-size:11px;color:#7CFFB2">🔥 +12%!!</div>
+  <div id="segs"></div><div id="chips"></div><div id="bars"></div><div id="rows"></div>
+ </div>
+ <div id="marks"></div>
+ <div id="sel"><i style="left:-3px;top:-3px"></i><i style="right:-3px;top:-3px"></i><i style="left:-3px;bottom:-3px"></i><i style="right:-3px;bottom:-3px"></i></div>
+ <svg id="cur" viewBox="0 0 18 18"><path d="M2 1 L2 15 L6 11 L9 17 L11.5 16 L8.6 10 L14 10 Z" fill="#F4F5F7" stroke="#11141A" stroke-width="1"/></svg>
+ <div id="steps"><div class="st">Draw</div><div class="st">Check</div><div class="st">Fix</div><div class="st">Pass</div><div id="det"></div></div>
+</div>
+<script>
+const $=id=>document.getElementById(id), pane=$('pane'), B=document.querySelector('.b');
+const L=(a,b,k)=>a+(b-a)*k, C=(x)=>Math.max(0,Math.min(1,x));
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const seg=(t,a,b)=>ease(C((t-a)/(b-a)));
+const mix=(c1,c2,k)=>{const p=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));const a=p(c1),b=p(c2);return 'rgb('+a.map((v,i)=>Math.round(L(v,b[i],k))).join(',')+')'};
+function box(el,x,y,w,h){el.style.left=x+'px';el.style.top=y+'px';if(w!=null)el.style.width=w+'px';if(h!=null)el.style.height=h+'px'}
+function type(from,to,p){ if(p<=0)return from; if(p>=1)return to; const n1=[...from],n2=[...to];
+  if(p<.5){const k=Math.round(n1.length*(1-p*2));return n1.slice(0,k).join('')+'<span class="caret"></span>'}
+  const k=Math.round(n2.length*((p-.5)*2));return n2.slice(0,k).join('')+'<span class="caret"></span>'}
+// build parts
+const chipDef=[[20,46,'#FF4FA3','3 late'],[72,56,'#00C2A8','New ✨'],[134,36,'#FFB020','Pro']];
+chipDef.forEach(c=>{const d=document.createElement('div');d.className='e chip';d.innerHTML='<span>'+c[3]+'</span>';pane.appendChild(d)});
+const chips=[...pane.querySelectorAll('.chip')];
+const SW=(258-13*3)/14, segEls=[];
+for(let i=0;i<14;i++){const d=document.createElement('div');d.className='e';d.style.borderRadius='3px';d.style.background=i<3?'#E36B4A':'#2F3541';pane.appendChild(d);segEls.push(d)}
+const barH=[36,64,50,86,56,42], bars=barH.map(()=>{const d=document.createElement('div');d.className='e bar';pane.appendChild(d);return d});
+const rowDef=[['GL','Garage Lenoir','31 days late','late'],['CA','Cabinet Alpha','19 days late','late'],['SQ','Studio Quartz','2 days late','late'],['AB','Atelier Brun','Due 20 Dec','due']];
+const rows=rowDef.map(r=>{const d=document.createElement('div');d.className='e row';d.innerHTML=`<span class="n"><span class="av">${r[0]}</span>${r[1]}</span><span class="${r[3]}">${r[2]}</span>`;pane.appendChild(d);return d});
+const R=e=>{const q=e.getBoundingClientRect(),b=B.getBoundingClientRect();return{l:q.left-b.left,t:q.top-b.top,r:q.right-b.left,b:q.bottom-b.top,w:q.width,h:q.height}};
+// timeline (seconds)
+const T={check:[1.0,1.6],bg:[2.0,2.7],head:[2.9,4.1],card:[4.3,5.2],lab:[4.4,5.3],val:[4.8,5.5],chips:[5.7,6.5],segs:[6.4,7.0],bars:[7.2,7.7],rows:[7.6,8.5],pass:[8.9,9.4]};
+const targets=[[1.6,null],[2.0,'pane'],[2.9,'head'],[4.3,'card'],[5.7,'chips'],[7.2,'bars'],[8.6,null]];
+const DET={draw:'A first draft of the screen.',check:'Gaps of 26, 13, 21 and 9 px. Three left edges. Five colours, emoji, a greeting.',
+ bg:'One ground, no gradient.',head:'A title, not a greeting.',card:'No glow. The amount, its cents small.',chips:'One colour, on what is late.',bars:'Who is late, not a chart.',pass:'Every rule checked: met or fixed.'};
+window.render=function(t){
+ const kb=seg(t,...T.bg),kh=seg(t,...T.head),kc=seg(t,...T.card),kl=C((t-T.lab[0])/(T.lab[1]-T.lab[0])),kv=seg(t,...T.val),kch=seg(t,...T.chips),ks=T.segs,kba=seg(t,...T.bars);
+ pane.querySelector('.bg2').style.opacity=kb; pane.style.borderColor=mix('#6E45F0','#262B35',kb);
+ // heading
+ const h=$('head'); const ph=C((t-T.head[0])/(T.head[1]-T.head[0]));
+ h.innerHTML=type('Welcome back, Sarah! 🚀','Open invoices',ph); h.style.whiteSpace='normal';
+ box(h,L(16,16,kh),L(26,16,kh),L(200,258,kh)); h.style.fontSize=L(21,14,kh)+'px'; h.style.fontWeight=Math.round(L(700,500,kh)); h.style.lineHeight=L(1.1,1.3,kh); h.style.color='#fff';
+ // card
+ const c=$('card'); box(c,L(14,16,kc),L(85,50,kc),L(262,258,kc),L(92,48,kc)); c.style.background=`rgba(255,255,255,${.12*(1-kc)})`; c.style.boxShadow=`0 0 22px rgba(180,120,255,${.6*(1-kc)})`;
+ const lb=$('lab'); lb.innerHTML=type('💰 OPEN INVOICES','Open, 14 invoices, 3 late',kl); box(lb,L(28,16,kc),L(99,50,kc)); lb.style.fontSize=L(10,12,kc)+'px'; lb.style.letterSpacing=L(.12,0,kc)+'em'; lb.style.color=mix('#D9CCFF','#9AA0AA',kc);
+ const v=$('val'); box(v,L(28,16,kv),L(115,70,kv)); v.style.lineHeight=1; v.style.fontSize=L(22,28,kv)+'px'; v.style.fontWeight=700; v.style.letterSpacing=L(0,-.02,kv)+'em';
+ $('cents').style.fontSize=L(0,16,kv)+'px'; $('cents').style.opacity=kv;
+ const d=$('delta'); box(d,28,L(148,140,kc)); d.style.opacity=1-seg(t,4.6,5.0);
+ // chips to segments
+ chips.forEach((e,i)=>{const k=seg(t,T.chips[0]+i*.12,T.chips[1]+i*.12); const c0=chipDef[i];
+  box(e,L(c0[0],16+i*(SW+3),k),L(198,114,k),L(c0[1],SW,k),L(20,6,k)); e.style.borderRadius=L(10,3,k)+'px'; e.style.background=mix(c0[2],'#E36B4A',k); e.firstChild.style.opacity=1-C(k*3)});
+ segEls.forEach((e,i)=>{ if(i<3){e.style.opacity=0;return} const k=seg(t,ks[0]+(i-3)*.04,ks[0]+(i-3)*.04+.3); box(e,16+i*(SW+3),114,SW*k,6); e.style.opacity=k>0?1:0});
+ bars.forEach((e,i)=>{const k=seg(t,T.bars[0]+i*.05,T.bars[1]+i*.05); const hh=L(barH[i],0,k); box(e,16+i*44,313-hh,32,hh); e.style.opacity=1-k});
+ rows.forEach((e,i)=>{const k=seg(t,T.rows[0]+i*.12,T.rows[0]+i*.12+.45); box(e,16,136+i*46+L(14,0,k)); e.style.opacity=k});
+ // live measured marks
+ const M=$('marks'); M.innerHTML=''; const P=R(pane);
+ const kcheck=seg(t,...T.check), kpass=1-seg(t,...T.pass), vis=kcheck*kpass;
+ if(vis>0){ const hr=R(h), cr=R(c), chr=R(chips[0]);
+  const barTop=Math.min(...bars.map(R).map(r=>r.h>1?r.t:1e9)), rowTop=R(rows[0]).t;
+  const lowTop= kba<1 && barTop<1e9 ? L(barTop,rowTop,seg(t,T.rows[0],T.rows[0]+.45)) : rowTop;
+  const cardB = L(cr.b, R(v).b, kv);
+  const gaps=[[P.t+1,hr.t],[hr.b,cr.t],[cardB,chr.t],[chr.b,lowTop]];
+  gaps.forEach(([a,b2])=>{ const g=Math.round(b2-a); const ok=Math.abs(g-16)<=0.6; const col=ok?'#F4F5F7':'#F25555';
+   const band=document.createElement('div');band.className='band';Object.assign(band.style,{left:P.l+'px',width:P.w+'px',top:a+'px',height:Math.max(0,b2-a)+'px',background:ok?'rgba(255,255,255,.06)':'rgba(255,80,80,.2)',borderColor:ok?'rgba(255,255,255,.35)':'rgba(255,90,90,.7)',opacity:vis});M.appendChild(band);
+   const p=document.createElement('div');p.className='pill';p.textContent=g+'px';Object.assign(p.style,{left:(P.l-6)+'px',top:((a+b2)/2)+'px',background:col,color:ok?'#11141A':'#fff',opacity:vis});M.appendChild(p)});
+  const xs=[...new Set([R(h).l,R(lb).l,R(chips[0]).l].map(x=>Math.round(x)))];
+  xs.forEach(x=>{const ln=document.createElement('div');ln.className='vl';const ok=xs.length===1;Object.assign(ln.style,{left:x+'px',top:P.t+'px',height:P.h+'px',borderColor:ok?'rgba(255,255,255,.5)':'rgba(255,90,90,.8)',opacity:vis});M.appendChild(ln)});
+ }
+ // cursor and selection
+ let cur=null,next=null; for(let i=0;i<targets.length;i++){if(t>=targets[i][0])cur=i}
+ const tgtRect=id=>{ if(id==null) return null; if(id==='chips'){const a=R(chips[0]),z=R(chips[2]);return{l:a.l,t:a.t,r:z.r,b:Math.max(a.b,z.b)}}
+  if(id==='bars'){const rs=bars.map(R).filter(r=>r.h>1); if(!rs.length) return R(rows[0]); return{l:Math.min(...rs.map(r=>r.l)),t:Math.min(...rs.map(r=>r.t)),r:Math.max(...rs.map(r=>r.r)),b:Math.max(...rs.map(r=>r.b))}}
+  if(id==='card'){const a=R(c);return a} return R($(id)) };
+ const sel=$('sel'), cu=$('cur');
+ const cRect=cur!=null?tgtRect(targets[cur][1]):null;
+ const rest={x:1200,y:400}; let px=rest.x,py=rest.y;
+ if(cur!=null){ const prev=cur>0?tgtRect(targets[cur-1][1]):null; const a=prev?{x:prev.r-14,y:prev.b-10}:rest; const b=cRect?{x:cRect.r-14,y:cRect.b-10}:rest; const k=seg(t,targets[cur][0]-.45,targets[cur][0]); px=L(a.x,b.x,k); py=L(a.y,b.y,k);}
+ else{px=rest.x;py=rest.y}
+ cu.style.left=px+'px'; cu.style.top=py+'px'; cu.style.opacity=(t>1.2&&t<9.2)?1:0;
+ if(cRect && targets[cur][1]!=='pane'){ Object.assign(sel.style,{left:cRect.l-3+'px',top:cRect.t-3+'px',width:(cRect.r-cRect.l+6)+'px',height:(cRect.b-cRect.t+6)+'px',opacity:C((t-targets[cur][0])*4)}) }
+ else if(cRect){Object.assign(sel.style,{left:P.l+'px',top:P.t+'px',width:P.w+'px',height:P.h+'px',opacity:C((t-targets[cur][0])*4)})}
+ else sel.style.opacity=0;
+ // steps
+ const step=t<T.check[0]?0:t<T.bg[0]-.2?1:t<T.pass[0]?2:3; document.querySelectorAll('.st').forEach((e,i)=>e.classList.toggle('on',i===step));
+ const key=step===0?'draw':step===1?'check':step===3?'pass':(t<T.head[0]?'bg':t<T.card[0]?'head':t<T.chips[0]?'card':t<T.bars[0]?'chips':'bars');
+ $('det').textContent=DET[key];
+};
+window.render(0);
+if(location.search.includes('play')){const D=10.2,H=1.0,R=D/2,P=.6,TOT=D+H+R+P;const t0=performance.now();
+ (function loop(now){let x=((now-t0)/1000)%TOT;let t=x<D?x:x<D+H?D:x<D+H+R?Math.min(9.6,D-(x-D-H)*2):0;render(t);requestAnimationFrame(loop)})(t0);}
+</script></body></html>
