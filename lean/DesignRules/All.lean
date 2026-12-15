@@ -24,6 +24,9 @@ import DesignRules.Lib.ReviewMethodAndCalibration
 import DesignRules.Lib.SpacingSystems
 import DesignRules.Lib.TablesAndLists
 import DesignRules.Lib.TypographySystems
+import DesignRules.Lib.AccessibilityAndSemantics
+import DesignRules.Lib.LanguageAndLocale
+import DesignRules.Lib.ShowcasePages
 
 namespace DesignRules
 
@@ -53,7 +56,10 @@ def docs : List Doc := [
   Lib.ReviewMethodAndCalibration.doc,
   Lib.SpacingSystems.doc,
   Lib.TablesAndLists.doc,
-  Lib.TypographySystems.doc
+  Lib.TypographySystems.doc,
+  Lib.AccessibilityAndSemantics.doc,
+  Lib.LanguageAndLocale.doc,
+  Lib.ShowcasePages.doc
 ]
 
 /-- Every rule of the library, in the order of the files. -/

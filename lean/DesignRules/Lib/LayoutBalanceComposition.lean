@@ -26,7 +26,7 @@ def LAY_1 : Rule := {
       .bullet [.text "Designing Interfaces' critique of a real weather page makes imbalance reviewable, p.223, on Weather Underground's \"jumbled visual hierarchy\". Mechanism: competing/lopsided focal weight dilutes every focal point."],
       .bullet [.text "Universal Principles \"Symmetry\", p.234. Mechanism: balance is processed pre-verbally as figure-simplicity — uncompensated asymmetric mass is why \"unbalanced\" registers before the viewer can say why."] ] },
     { kind := .test, label := "Objective test.",
-      head := [.text " Split the screen into its major regions; score each for content density and salience (rough ink/area). A region carrying ", .val .layRegionWeightRatioMax 0 [.sep ">~", .num 0, .sep "×"], .text " a similar-sized sibling's weight with no framing intent (no deliberate negative space around a focal point) = fail. Mirror-line overlay (UP p.", .num .source "234", .text "): every heavy element on one side needs an equivalent-weight counterpart or a deliberate counterpoint element per the Rule-of-Thirds counterpoint technique (UP p.", .num .source "208", .text "). Count strong focal points: ", .val .layFocalPointsMax 0 [.sep ">", .num 0], .text " simultaneous high-contrast focal points outside the intended reading path = flow defect (DI p.", .num .source "221–222", .text ")."] },
+      head := [.text " Split the screen into its major regions; score each for content density and salience (rough ink/area). A region carrying ", .val .layRegionWeightRatioMax 0 [.sep ">~", .num 0, .sep "×"], .text " a similar-sized sibling's weight with no framing intent (no deliberate negative space around a focal point) = fail. Mirror-line overlay (UP p.", .num .source "234", .text "): every heavy element on one side needs an equivalent-weight counterpart or a deliberate counterpoint element per the Rule-of-Thirds counterpoint technique (UP p.", .num .source "208", .text "). Count strong focal points: ", .val .layFocalPointsMax 0 [.sep ">", .num 0], .text " simultaneous high-contrast focal points outside the intended reading path = flow defect (DI p.", .num .source "221–222", .text "). `[derived]` In a row of tiles, the emptiest tile holds about ", .val .layTileFillMin 0 [.num 0, .sep "%"], .text " or more of the content of the fullest one."] },
     { kind := .wrong, label := "✗ WRONG.",
       head := [.text " All content and controls piled into the left half of a work screen; the right rail holds two lonely chips; nothing about the composition intends the emptiness — the mirror-line overlay shows one side at several times the other's ink with no counterweight."] },
     { kind := .right, label := "✓ RIGHT.",
@@ -128,17 +128,17 @@ def LAY_4 : Rule := {
   title := "Don't fill the width just because you have it"
   sections := [
     { kind := .rule, label := "Rule.",
-      head := [.text " If a component's natural width is ", .val .layNaturalWidth 0 [.num 0, .sep "–", .num 1, .sep "px"], .text ", use that with a max-width; stretching to viewport width makes content harder to interpret, and no section is obliged to match a full-bleed sibling's width."] },
+      head := [.text " If a component's natural width is ", .val .layNaturalWidth 0 [.num 0, .sep "–", .num 1, .sep "px"], .text ", use that with a max-width; stretching to viewport width makes content harder to interpret, and no section is obliged to match a full-bleed sibling's width. The app shell is no such component: it fills the window up to ", .val .layShellWidth 0 [.num 0, .sep " to ", .num 1, .sep "px"], .text ", while each component inside it keeps its natural width."] },
     { kind := .grounding, label := "Grounding.",
       lines := [
       .bullet [.text "Refactoring UI, p.76 Mechanism: width beyond the content's natural measure adds scanning distance and visual looseness without adding information."],
       .bullet [.text "On matching siblings, p.78 Mechanism: consistency of width is not a design goal; per-element fitness is."] ] },
     { kind := .test, label := "Objective test.",
-      head := [.text " Measure the component's content width vs. its container width: content complete and legible at ", .val .layNaturalWidth 0 [.num 0, .sep "–", .num 1, .sep "px"], .text " while the container stretches past ", .val .layStretchViewport 0 [.sep "~", .num 0, .sep "px"], .text " viewport width = over-widened; apply a max-width equal to the content's natural comfortable width. Line length stays in the ", .val .layLineLength 0 [.num 0, .sep "–", .num 1], .text "-character band (", .ref .TYPE_4, .text "). A card/form inside a full-width-nav page need not match the nav's width."] },
+      head := [.text " Measure the component's content width vs. its container width: content complete and legible at ", .val .layNaturalWidth 0 [.num 0, .sep "–", .num 1, .sep "px"], .text " while the container stretches past ", .val .layStretchViewport 0 [.sep "~", .num 0, .sep "px"], .text " viewport width = over-widened; apply a max-width equal to the content's natural comfortable width. Line length stays in the ", .val .layLineLength 0 [.num 0, .sep "–", .num 1], .text "-character band (", .ref .TYPE_4, .text "). A card/form inside a full-width-nav page need not match the nav's width. `[derived]` The stretch test above reads a component, never the app shell. At ", .val .layWideCheckViewports 0 [.num 0, .sep " and ", .num 1, .sep "px"], .text ", a shell narrower than ", .val .layShellWidth 1 [.num 0, .sep "px"], .text " with an empty band on both sides = flag. A dashboard shows more columns at ", .val .layWideCheckViewports 1 [.num 0, .sep "px"], .text " than at ", .val .layShellWidth 1 [.num 0, .sep "px"], .text ". A settings page or a form page caps near ", .val .layFormPageCap 0 [.num 0, .sep "px"], .text "."] },
     { kind := .wrong, label := "✗ WRONG.",
-      head := [.text " A checkout summary (\"chair — $429.00, Subtotal, Taxes, Total\") stretched across a 1200px+ viewport, a narrow column of right-aligned numbers and one input floating in vast empty gutters; a login card widened to match the nav."] },
+      head := [.text " A checkout summary (\"chair — $429.00, Subtotal, Taxes, Total\") stretched across a 1200px+ viewport, a narrow column of right-aligned numbers and one input floating in vast empty gutters; a login card widened to match the nav. An app column of 1100px between two empty bands on an ultrawide screen."] },
     { kind := .right, label := "✓ RIGHT.",
-      head := [.text " The summary capped at ~600px max-width with intentional margin; the login card a fixed, appropriately-sized card centered on the page background regardless of nav width."] },
+      head := [.text " The summary capped at ~600px max-width with intentional margin; the login card a fixed, appropriately-sized card centered on the page background regardless of nav width. The app shell fills the window; at 2560px the dashboard adds a column, and the form keeps 640px."] },
     { kind := .crop, label := "Crop.",
       head := [.text " RU-18 (pp.76–77 — checkout panel full-width ✗ vs capped ✓; login-card-not-matching-nav example)."] },
     { kind := .score, label := "Score — grounded ladder (0→10).",
@@ -170,11 +170,11 @@ def LAY_5 : Rule := {
       .bullet [.text "Designing Interfaces, p.216, p.217. Mechanism: a small repeated coordinate set is cheaper to parse than many one-off alignments."],
       .bullet [.text "Refactoring UI, p.90 The failure mode is explicit, p.86 Mechanism: percentage math ties a fixed-purpose element's size to an unrelated variable (viewport), and can even render a card WIDER at a medium breakpoint than a large one."] ] },
     { kind := .test, label := "Objective test.",
-      head := [.text " (a) Count distinct x-coordinates of major block edges across the page: a gridded page uses a small repeated set (", .val .layGridEdgeValues 0 [.sep "~≤", .num 0, .sep "–", .num 1], .text " distinct edge x-values); edges scattered at many one-off x-values = gridless. (b) For any %-width fixed-purpose element, resize the viewport across the full supported range and measure rendered width at both extremes: swing exceeding the element's comfortable min/max bounds (e.g. a sidebar going ", .num .example "200px", .text "→", .num .example "500px", .text ", or a card wider at medium than large) = switch to fixed width, with the sibling content area flexing. (c) `[derived]` Inside one column: no three unrelated leading edges; the cards of one row share one padding; no label that wraps; no lone item in the last row of a grid; fixed bars (top and bottom together) stay well under a third of the height; the content width does not change between two screens of one app without a reason."] },
+      head := [.text " (a) Count distinct x-coordinates of major block edges across the page: a gridded page uses a small repeated set (", .val .layGridEdgeValues 0 [.sep "~≤", .num 0, .sep "–", .num 1], .text " distinct edge x-values); edges scattered at many one-off x-values = gridless. (b) For any %-width fixed-purpose element, resize the viewport across the full supported range and measure rendered width at both extremes: swing exceeding the element's comfortable min/max bounds (e.g. a sidebar going ", .num .example "200px", .text "→", .num .example "500px", .text ", or a card wider at medium than large) = switch to fixed width, with the sibling content area flexing. (c) `[derived]` Inside one column: no three unrelated leading edges; the cards of one row share one padding; no label that wraps; in a list or a navigation every icon sits in a box of one width, so the left edges of the labels across ", .val .layLabelEdgeRows 0 [.num 0], .text " rows spread ", .val .layLabelEdgeSpread 0 [.sep "≤", .num 0, .sep "px"], .text ", and the gap from icon to label is one value; no lone item in the last row of a grid, and a grid of N items holds N cells, with no empty cell in its middle or at its end; a row of tiles holds ", .val .layTilesPerRow 0 [.num 0, .sep " or ", .num 1], .text " tiles at desktop width (more = flag), of one height within ", .val .layTileHeightSpread 0 [.num 0, .sep "px"], .text ", with their titles on one baseline; it steps its columns ", .val .layTileColumnSteps 0 [.num 0, .sep ", ", .num 1], .text ", then the tile count, at ", .val .layTileStepWidths 0 [.num 0, .sep ", ", .num 1, .sep " and ", .num 2, .sep "px"], .text "; tiles that select a chart sit in one card, parted by hairlines, and that card takes the edge the card edge setting picks (", .ref .DEPTH_3, .text "); fixed bars (top and bottom together) stay well under a third of the height; the content width does not change between two screens of one app without a reason."] },
     { kind := .wrong, label := "✗ WRONG.",
-      head := [.text " Cards at 12/18/15/22px left margins placed by eye; a `width: 25%` sidebar 200px on a laptop (labels wrap/truncate) and 500px on an ultrawide (wasted column)."] },
+      head := [.text " Cards at 12/18/15/22px left margins placed by eye; a `width: 25%` sidebar 200px on a laptop (labels wrap/truncate) and 500px on an ultrawide (wasted column). Navigation labels starting at three x-positions because the icons differ in width; six floating tiles of three heights, one half empty, and an empty last cell."] },
     { kind := .right, label := "✓ RIGHT.",
-      head := [.text " All edges land on the 8px-grid gutter positions (3–4 shared x-coordinates); the sidebar fixed at 240px, main content flexing on its own internal grid; the login card at `max-width: 500px`."] },
+      head := [.text " All edges land on the 8px-grid gutter positions (3–4 shared x-coordinates); the sidebar fixed at 240px, main content flexing on its own internal grid; the login card at `max-width: 500px`. A 20px icon box in every navigation row, the labels on one edge; four tiles of one height in one card, parted by hairlines."] },
     { kind := .crop, label := "Crop.",
       head := [.text " DI-06 (Fig. 4-8 gridless vs gridded; Fig. 4-10/4-11 margins/gutters, pp.216–217), RU-04 (pp.85–90 sidebar and login-card sequences)."] },
     { kind := .score, label := "Score — grounded ladder (0→10).",
@@ -200,18 +200,18 @@ def LAY_6 : Rule := {
   title := "Proportions don't scale linearly"
   sections := [
     { kind := .rule, label := "Rule.",
-      head := [.text " Elements large at large sizes must shrink FASTER than small ones across breakpoints; em-derived headline ratios and linearly-scaled paddings produce components that feel \"zoomed\", not sized. On an app screen `[derived]` this holds between two layouts (desktop and phone); inside one layout every size follows the window by one factor (", .ref .TYPE_1, .text ")."] },
+      head := [.text " Elements large at large sizes must shrink FASTER than small ones across breakpoints; em-derived headline ratios and linearly-scaled paddings produce components that feel \"zoomed\", not sized. On an app screen `[derived]` this holds between two layouts (desktop and phone); inside one layout every size follows the window by one factor (", .ref .TYPE_1, .text "). A phone layout is redrawn, not shrunk: it shows dense content in fewer rows and columns, and its breakpoints sit where the content breaks."] },
     { kind := .grounding, label := "Grounding.",
       lines := [
       .bullet [.text "Refactoring UI, p.94 Mechanism: perceptual \"right size\" is context-dependent, not ratio-dependent — a ratio correct at one body size has no claim at another."],
       .bullet [.text "On em-relative sizing, p.92"],
       .bullet [.text "Applied to component internals, p.95 — button families need disproportionate padding to genuinely feel larger/smaller."] ] },
     { kind := .test, label := "Objective test.",
-      head := [.text " Compute the headline:body px ratio at desktop and at mobile: a constant ratio (e.g. always exactly ", .num .example "2.5×", .text ") across breakpoints = proportional-scaling flag (between two layouts, such as desktop and phone; inside one layout the sizes follow the window by one factor: ", .ref .TYPE_1, .text " `[derived]`); the ratio should compress at small sizes (from ", .val .layHeadlineRatioDesktop 0 [.sep "~", .num 0, .sep ".", .num 1, .sep "×"], .text " desktop toward ", .val .layHeadlineRatioMobile 0 [.sep "~", .num 0, .sep ".", .num 1, .sep "–", .num 2, .sep ".", .num 3, .sep "×"], .text " mobile). Button-size families: padding growth must exceed font-size growth at the large end and shrink faster at the small end (e.g. ", .num .example "28px", .text "-font button at ", .num .example "15px/30px", .text " padding vs ", .num .example "12px", .text "-font button at ", .num .example "6px/8px", .text "). The rungs below read \"per breakpoint\" on an app screen as per layout (desktop, phone) `[derived]`: inside one layout no size is hand-set per window width."] },
+      head := [.text " Compute the headline:body px ratio at desktop and at mobile: a constant ratio (e.g. always exactly ", .num .example "2.5×", .text ") across breakpoints = proportional-scaling flag (between two layouts, such as desktop and phone; inside one layout the sizes follow the window by one factor: ", .ref .TYPE_1, .text " `[derived]`); the ratio should compress at small sizes (from ", .val .layHeadlineRatioDesktop 0 [.sep "~", .num 0, .sep ".", .num 1, .sep "×"], .text " desktop toward ", .val .layHeadlineRatioMobile 0 [.sep "~", .num 0, .sep ".", .num 1, .sep "–", .num 2, .sep ".", .num 3, .sep "×"], .text " mobile). Button-size families: padding growth must exceed font-size growth at the large end and shrink faster at the small end (e.g. ", .num .example "28px", .text "-font button at ", .num .example "15px/30px", .text " padding vs ", .num .example "12px", .text "-font button at ", .num .example "6px/8px", .text "). The rungs below read \"per breakpoint\" on an app screen as per layout (desktop, phone) `[derived]`: inside one layout no size is hand-set per window width. `[derived]` A preview or a table set on a phone with `transform: scale` under ", .val .layPhoneScaleMin 0 [.num 0], .text " = fail. A breakpoint with no change of content at it, or a desktop-first cascade of `max-width` queries, = flag."] },
     { kind := .wrong, label := "✗ WRONG.",
-      head := [.text " A `2.5em` headline against an 18px desktop body renders 35px over the deliberately-reduced 14px mobile body — oversized; four button sizes at pure `em` padding (`0.75em 1em`) reading as one button zoomed."] },
+      head := [.text " A `2.5em` headline against an 18px desktop body renders 35px over the deliberately-reduced 14px mobile body — oversized; four button sizes at pure `em` padding (`0.75em 1em`) reading as one button zoomed. A dashboard preview zoomed down to 40% on a phone."] },
     { kind := .right, label := "✓ RIGHT.",
-      head := [.text " The mobile headline hand-set to 20–24px (≈1.5–1.7× the 14px body, independent of the desktop ratio); the large button given disproportionately more padding, the small disproportionately less, so each size genuinely feels its scale."] },
+      head := [.text " The mobile headline hand-set to 20–24px (≈1.5–1.7× the 14px body, independent of the desktop ratio); the large button given disproportionately more padding, the small disproportionately less, so each size genuinely feels its scale. The phone shows two tiles and one chart, redrawn for its width."] },
     { kind := .crop, label := "Crop.",
       head := [.text " RU-19 (pp.92–95 — CoffeeKit headline pair; four-button linear vs disproportionate-padding strip)."] },
     { kind := .score, label := "Score — grounded ladder (0→10).",
@@ -309,18 +309,18 @@ def LAY_9 : Rule := {
   title := "Content resiliency: design for the distribution, not the modal case"
   sections := [
     { kind := .rule, label := "Rule.",
-      head := [.text " Layouts must survive real variance — ", .val .layTextExpansion 0 [.num 0, .sep "×"], .text " text expansion, RTL, user font scaling, extreme values — by reflowing/reprioritizing gracefully; review at the distribution's edges (", .val .layPercentileBand 0 [.num 0, .sep "st–", .num 1, .sep "th"], .text " percentile), never just the average."] },
+      head := [.text " Layouts must survive real variance — ", .val .layTextExpansion 0 [.num 0, .sep "×"], .text " text expansion, RTL, user font scaling, extreme values — by reflowing/reprioritizing gracefully; review at the distribution's edges (", .val .layPercentileBand 0 [.num 0, .sep "st–", .num 1, .sep "th"], .text " percentile), never just the average. At every width and in every state, nothing overlaps, nothing hides text and nothing runs past the screen."] },
     { kind := .grounding, label := "Grounding.",
       lines := [
       .bullet [.text "Laws of UX, p.61 — with the concrete 1:3 example \"Views\" vs \"Visualizzazioni\" (Fig. 5-5, p.62). Mechanism: any container sized to exact English strings is sized to one point of a wide distribution."],
       .bullet [.text "Laws of UX on font scaling, the ✓ case: Amazon allows for a minimum font size by ordering the quick links by importance and removing the least important as the font grows (p.62) — priority-based degradation, not breakage."],
       .bullet [.text "Universal Principles \"Normal Distribution\", p.166 And the guideline, p.166 Mechanism: variance between the average and the rest of the population IS the variance the design must accommodate — the average is not the preferred design parameter just because it is the most common."] ] },
     { kind := .test, label := "Objective test.",
-      head := [.text " (a) Inject a string ", .val .layTextExpansion 0 [.num 0, .sep "×"], .text " the current English length into any container: no clipping, no sibling overlap, no page horizontal scroll. (b) Simulate max OS/browser text size: lower-priority items reflow, wrap, or hide — never overlap higher-priority content. (c) The test-fixture set explicitly includes ", .val .layPercentileBand 0 [.num 0, .sep "st- and ", .num 1, .sep "th"], .text "-percentile lengths/values (very short and very long names, minimum and maximum realistic amounts, empty and maximal record counts) — a median-only fixture set has validated ", .num .example "~7%", .text " of reality on just ", .num .example "2", .text " dimensions (UP p.", .num .source "166", .text ")."] },
+      head := [.text " (a) Inject a string ", .val .layTextExpansion 0 [.num 0, .sep "×"], .text " the current English length into any container: no clipping, no sibling overlap, no page horizontal scroll. (b) Simulate max OS/browser text size: lower-priority items reflow, wrap, or hide — never overlap higher-priority content. (c) The test-fixture set explicitly includes ", .val .layPercentileBand 0 [.num 0, .sep "st- and ", .num 1, .sep "th"], .text "-percentile lengths/values (very short and very long names, minimum and maximum realistic amounts, empty and maximal record counts) — a median-only fixture set has validated ", .num .example "~7%", .text " of reality on just ", .num .example "2", .text " dimensions (UP p.", .num .source "166", .text "). (d) `[derived]` At ", .val .layNarrowViewports 0 [.num 0, .sep " and ", .num 1, .sep "px"], .text ", in each state, hit-test the centre of every text box: another opaque element on top = fail. Unintended overlaps of bounding boxes and horizontal overflow both count ", .val .layOverlapMax 0 [.num 0], .text "."] },
     { kind := .wrong, label := "✗ WRONG.",
-      head := [.text " A fixed-width nav with 6 links sized to exact English labels truncating 3 of them mid-word in German (~1.3–2× expansion), no ellipsis or wrap handling; a form tested only with \"John Smith\"-length names and 4-digit amounts breaking on a hyphenated long name and a 7-figure value."] },
+      head := [.text " A fixed-width nav with 6 links sized to exact English labels truncating 3 of them mid-word in German (~1.3–2× expansion), no ellipsis or wrap handling; a form tested only with \"John Smith\"-length names and 4-digit amounts breaking on a hyphenated long name and a 7-figure value. A badge sitting on a name at 390px."] },
     { kind := .right, label := "✓ RIGHT.",
-      head := [.text " The nav drops its lowest-priority 2 links into a \"More\" overflow menu once label width exceeds available space, whatever language triggered it; the test suite includes extreme-length names and amounts and the layout holds at both ends."] },
+      head := [.text " The nav drops its lowest-priority 2 links into a \"More\" overflow menu once label width exceeds available space, whatever language triggered it; the test suite includes extreme-length names and amounts and the layout holds at both ends. The badge wraps below the name."] },
     { kind := .crop, label := "Crop.",
       head := [.text " LU-14 (Figs. 5-5/5-6, pp.61–62), UP-07 (p.167 — percentile chart over the bell curve)."] },
     { kind := .score, label := "Score — grounded ladder (0→10).",
@@ -329,7 +329,7 @@ def LAY_9 : Rule := {
       .rung false 2 "2" [.text " — some overflow handling (ellipsis) exists but meaning is lost, and edge cases are considered on only one axis (length OR value, not both) ", .source "*(source: Laws of UX p.62; Universal Principles p.166)*", .text " `[derived: LU+UP]`."],
       .rung false 3 "3" [.text " — some edge cases considered but not systematically (e.g. long names tested but not extreme amounts, or vice versa) ", .source "*(source: Universal Principles p.166)*", .text "."],
       .rung false 4 "4" [.text " — the ", .val .layTextExpansion 0 [.num 0, .sep "×"], .text " string injection passes on one axis, but max-font-scale reflow is not yet priority-ordered ", .source "*(source: Laws of UX pp.61–62)*", .text " `[derived]`."],
-      .rung false 5 "5 — THRESHOLD:" [.text " injecting a string ", .val .layTextExpansion 0 [.num 0, .sep "×"], .text " current English length causes no clipping, no sibling overlap, no forced horizontal scroll; at max font-size setting, lower-priority items reflow/wrap/hide rather than overlapping higher-priority content; fixtures span the ", .val .layPercentileBand 0 [.num 0, .sep "st–", .num 1, .sep "th"], .text " percentile on at least one axis ", .source "*(source: Laws of UX pp.61–62; Universal Principles p.166)*", .text "."],
+      .rung false 5 "5 — THRESHOLD:" [.text " injecting a string ", .val .layTextExpansion 0 [.num 0, .sep "×"], .text " current English length causes no clipping, no sibling overlap, no forced horizontal scroll; at max font-size setting, lower-priority items reflow/wrap/hide rather than overlapping higher-priority content; fixtures span the ", .val .layPercentileBand 0 [.num 0, .sep "st–", .num 1, .sep "th"], .text " percentile on at least one axis ", .source "*(source: Laws of UX pp.61–62; Universal Principles p.166)*", .text ". `[derived]` At ", .val .layNarrowViewports 0 [.num 0, .sep " and ", .num 1, .sep "px"], .text " and in every state, no element covers a text and nothing overflows the screen."],
       .rung false 6 "6" [.text " — + the degradation is graceful and priority-ordered (least-important content drops first) rather than uniform shrinking/scrambling ", .source "*(source: Laws of UX p.62)*", .text "."],
       .rung false 7 "7" [.text " — + the fixture set includes ", .val .layPercentileBand 0 [.num 0, .sep "st- AND ", .num 1, .sep "th"], .text "-percentile cases on BOTH length and value axes (very short/long names, min/max realistic amounts, empty/maximal counts) ", .source "*(source: Universal Principles p.166)*", .text "."],
       .rung false 8 "8" [.text " — threshold met across MULTIPLE input dimensions simultaneously (length AND value AND count), not just one axis ", .source "*(source: Universal Principles p.166)*", .text "."],
@@ -384,18 +384,18 @@ def LAY_11 : Rule := {
   title := "[derived] The organisation comes from the content, never from a template"
   sections := [
     { kind := .rule, label := "Rule.",
-      head := [.text " The way a screen is divided is a reading of its content: two tiers give two columns, a sequence gives a line, a set of true peers gives a list or a table. A centred headline over a row of equal cards, or a grid of same-size cards each with an icon tile, a heading and two lines, is a template laid over the content, and a card is never the default container."] },
-    { kind := .grounding, label := "Grounding (derived — no single book names it; owner feedback named it, and two quotes of this file entail it).",
+      head := [.text " The way a screen is divided is a reading of its content: two tiers give two columns, a sequence gives a line, a set of true peers gives a list or a table. A centred headline over a row of equal cards, or a grid of same-size cards each with an icon tile, a heading and two lines, is a template laid over the content, and a card is never the default container. A grid of cards that each show a real figure with its own small picture, such as a meter, is a set of true peers and passes."] },
+    { kind := .grounding, label := "Grounding (derived — no single book names it; feedback from the person who picked the look named it, and two quotes of this file entail it).",
       lines := [
       .bullet [.text "Refactoring UI, quoted under ", .ref .LAY_4, .text ", p.78 Mechanism: equal cards size every item to its neighbour; the size then says nothing about the item."],
       .bullet [.text "Designing Interfaces, quoted under ", .ref .LAY_1, .text ", p.223 Mechanism: a grid of identical cards answers \"everything, equally\"; the page then says nothing about importance."],
       .bullet [.text "Convergence: a layout that would fit any product unchanged was not derived from this one; the reader recognises the template before the content."] ] },
     { kind := .test, label := "Objective test.",
-      head := [.text " (a) For every grid of ", .val .layPeerCardGridMin 0 [.sep "≥", .num 0], .text " same-size cards: the items must be true peers (same kind AND same importance); when they are, a list or a table is the first candidate and the grid needs a reason; when they are not, the equal sizes are the template = fail. (b) A card made of an icon tile, a heading and two lines of text, repeated ", .val .layPeerCardGridMin 0 [.sep "≥", .num 0], .text " times on an app screen = fail. (c) A centred headline over a centred row of equal cards on an app screen = fail. (d) State the reason for the division in one phrase taken from the content (tiers, a sequence, a comparison, one record and its parts); \"it is clean\", \"it works\" and \"everyone does it\" are no reasons. (e) Put another product's name on the screen: a layout that stays plausible with no change is generic."] },
+      head := [.text " (a) For every grid of ", .val .layPeerCardGridMin 0 [.sep "≥", .num 0], .text " same-size cards: the items must be true peers (same kind AND same importance); when they are, a list or a table is the first candidate and the grid needs a reason; when they are not, the equal sizes are the template = fail. (b) A card made of an icon tile, a heading and two lines of text, repeated ", .val .layPeerCardGridMin 0 [.sep "≥", .num 0], .text " times on an app screen = fail. Checks (a) and (b) skip a grid whose every card holds a real figure with its picture (a count, its title and its meter); a card of an icon, a heading and two lines still fails. (c) A centred headline over a centred row of equal cards on an app screen = fail. (d) State the reason for the division in one phrase taken from the content (tiers, a sequence, a comparison, one record and its parts); \"it is clean\", \"it works\" and \"everyone does it\" are no reasons. (e) Put another product's name on the screen: a layout that stays plausible with no change is generic."] },
     { kind := .wrong, label := "✗ WRONG.",
       head := [.text " A stock screen that opens with three equal cards (\"Items\", \"Low stock\", \"Orders\"), each an icon tile over a heading and two grey lines, above a second row of the same cards."] },
     { kind := .right, label := "✓ RIGHT.",
-      head := [.text " The same screen as the list of parts with the shortfalls first, and one panel for the selected part: two tiers, two columns, and no card that is not a thing one acts on."] },
+      head := [.text " The same screen as the list of parts with the shortfalls first, and one panel for the selected part: two tiers, two columns, and no card that is not a thing one acts on. Or four \"Needs you\" cards, each with a count, a title and its progress meter."] },
     { kind := .crop, label := "Crop.",
       head := [.text " none (structural artifact)."] },
     { kind := .score, label := "Score — grounded ladder (0→10).",
@@ -416,8 +416,66 @@ def LAY_11 : Rule := {
   gap := [""]
 }
 
+def LAY_12 : Rule := {
+  id := .LAY_12
+  title := "Nothing is cut by a hair"
+  sections := [
+    { kind := .rule, label := "Rule.",
+      head := [.text " A box or a picture near an edge or the fold stays clear of it, or is cut deep enough to read as a bleed."] },
+    { kind := .grounding, label := "Grounding.",
+      head := [.text " Derived: no book states it; outside sources name it:"],
+      lines := [
+      .bullet [.text "taste-skill report, rows T036 to T038. Mechanism: an edge missed by a few pixels reads as a slip, while a deep cut reads as a choice."]] },
+    { kind := .test, label := "Objective test.",
+      head := [.text " (", .num .marker "1", .text ") A picture in a frame keeps ", .val .layEdgeBleedMin 0 [.num 0, .sep "px"], .text " of ground, or is cut by ", .val .layEdgeBleedMin 0 [.num 0, .sep "px"], .text " or more; a thinner sliver = fail. (", .num .marker "2", .text ") At ", .val .layTabletViewports 0 [.num 0, .sep "×", .num 1], .text " and ", .val .layTabletViewports 1 [.num 0, .sep "×", .num 1], .text ", the first screen cuts no box by less than ", .val .layFoldCutMin 0 [.num 0, .sep "px"], .text ". (", .num .marker "3", .text ") A fade covers context only; the subject sits clear of the last ", .val .layFadeClearMin 0 [.num 0, .sep "px"], .text " of the fade."] },
+    { kind := .wrong, label := "✗ WRONG.",
+      head := [.text " A screenshot that overhangs its frame by 6px."] },
+    { kind := .right, label := "✓ RIGHT.",
+      head := [.text " The screenshot 24px inside its frame, or cut by 80px."] },
+    { kind := .crop, label := "Crop.",
+      head := [.text " none."] },
+    { kind := .score, label := "Score — grounded ladder (0→10).",
+      lines := [
+      .rung false 0 "0 — ✗:" [.text " a picture overhangs its frame by a sliver, or the first screen cuts a box by less than ", .val .layFoldCutMin 0 [.num 0, .sep "px"], .text " `[derived]`."],
+      .rung false 5 "5 — THRESHOLD:" [.text " every framed picture keeps ", .val .layEdgeBleedMin 0 [.num 0, .sep "px"], .text " of ground or is cut by that much or more; the first screen cuts no box by less than ", .val .layFoldCutMin 0 [.num 0, .sep "px"], .text "; every fade covers context only `[derived]`."],
+      .rung false 10 "10 — ✓" [.text " every edge and the fold read as chosen: each picture sits clearly inside its frame or clearly bleeds, and every subject stands clear of each fade `[derived]`."],
+      .plain [.text "Score = highest rung whose condition AND every rung below it hold. N/A if no instances on the surface."]] },
+    { kind := .weight, label := "Weight.",
+      head := [.text " med (2) — derived from outside sources (taste-skill); no book weight line."] } ]
+  gap := [""]
+}
+
+def LAY_13 : Rule := {
+  id := .LAY_13
+  title := "Safe areas on phones"
+  sections := [
+    { kind := .rule, label := "Rule.",
+      head := [.text " Fixed bars, toasts and sheets on a phone stay clear of the notch, the home bar and the rounded corners."] },
+    { kind := .grounding, label := "Grounding.",
+      head := [.text " Derived: no book states it; outside sources name it:"],
+      lines := [
+      .bullet [.text "impeccable, Emil Kowalski and Vercel reports, rows I137, R87 and V-G7. Mechanism: a control under the notch or the home bar cannot be read or reached."]] },
+    { kind := .test, label := "Objective test.",
+      head := [.text " The viewport sets `viewport-fit=cover`, and each fixed element pads by `env(safe-area-inset-*)`. On a notched phone window, every control sits inside the safe area."] },
+    { kind := .wrong, label := "✗ WRONG.",
+      head := [.text " A bottom action bar under the home indicator."] },
+    { kind := .right, label := "✓ RIGHT.",
+      head := [.text " The bar padded by the safe-area inset, its background still reaching the edge."] },
+    { kind := .crop, label := "Crop.",
+      head := [.text " none."] },
+    { kind := .score, label := "Score — grounded ladder (0→10).",
+      lines := [
+      .rung false 0 "0 — ✗:" [.text " a control or a fixed bar sits under the notch, the home indicator or a rounded corner `[derived]`."],
+      .rung false 5 "5 — THRESHOLD:" [.text " every fixed element pads by the safe-area inset, and every control sits inside the safe area on a notched window `[derived]`."],
+      .rung false 10 "10 — ✓" [.text " every fixed bar, toast and sheet reads as drawn for the device: clear of the notch, the home bar and the corners, with its background still reaching the edge `[derived]`."],
+      .plain [.text "Score = highest rung whose condition AND every rung below it hold. N/A if no instances on the surface."]] },
+    { kind := .weight, label := "Weight.",
+      head := [.text " med (2) — derived from outside sources (impeccable, Emil Kowalski, Vercel); no book weight line."] } ]
+  gap := [""]
+}
+
 def doc : Doc := {
   file := "layout-balance-composition.md"
-  blocks := [prose1, .rule LAY_1, .rule LAY_2, .rule LAY_3, .rule LAY_4, .rule LAY_5, .rule LAY_6, .rule LAY_7, .rule LAY_8, .rule LAY_9, .rule LAY_10, .rule LAY_11] }
+  blocks := [prose1, .rule LAY_1, .rule LAY_2, .rule LAY_3, .rule LAY_4, .rule LAY_5, .rule LAY_6, .rule LAY_7, .rule LAY_8, .rule LAY_9, .rule LAY_10, .rule LAY_11, .rule LAY_12, .rule LAY_13] }
 
 end DesignRules.Lib.LayoutBalanceComposition

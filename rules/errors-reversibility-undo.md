@@ -26,35 +26,35 @@ Score = highest rung whose condition + all below hold. N/A if no instances on th
 **Weight.** high (3) — About Face weights this high (top-line frustration signal, design-maturity measure).
 
 ### ERR-2 — Validate inline, co-located, as-you-go — modeless feedback over interruption
-**Rule.** Validation appears next to the offending field, on the same screen, progressively as the user moves — never a dismissed-to-fix modal, never a separate error page, never submit-only. More broadly: state the user needs (validity, unsaved changes, an impending consequence) surfaces as a persistent glanceable inline cue BEFORE commitment.
+**Rule.** Validation appears next to the offending field, on the same screen, once the person leaves the field or submits, never while they are still typing in it — never a dismissed-to-fix modal, never a separate error page, never submit-only. More broadly: state the user needs (validity, unsaved changes, an impending consequence) surfaces as a persistent glanceable inline cue BEFORE commitment. A failed submit takes focus to the first invalid field, and one status line gives the count of fields to fix.
 **Grounding.**
 - *About Face:* "Provide modeless feedback to help users avoid mistakes." (p.653) The spell-check squiggle is the canon, p.331 The print-clipping dialog is the counter-case, p.653 Mechanism: continuous non-blocking cues let the user correct on their own schedule, before commitment, instead of being stopped after it.
-- *Laws of UX (negativity bias)*, p.74. Mechanism: the post-submit rejection is the negative peak that dominates memory of the whole experience; per-keystroke validation prevents the peak from ever occurring.
+- *Laws of UX (negativity bias)*, p.74. Mechanism: the post-submit rejection is the negative peak that dominates memory of the whole experience; inline validation before submit prevents the peak from ever occurring.
 - *Designing Interfaces:* co-located error messages let the user read the message and make the form corrections easily (Ch.10 Error Messages). Mechanism: message-to-field distance is correction cost.
-**Objective test.** (a) An invalid value triggers a visible state change within one field interaction (keystroke/blur), pre-submit — no submit-and-reject cycle required. (b) No error is shown in a modal that must be dismissed to see the field, nor on a separate page requiring Back. (c) Each state-info class (validity, unsaved changes, out-of-range consequence) has a persistent inline cue — flag any class delivered exclusively via an interrupting dialog.
-**✗ WRONG.** A password field silent until "Create Account" is clicked, then a full-page reload with a top banner listing errors far from their fields; clipping announced only after Print is pressed.
-**✓ RIGHT.** A live checklist ("One special character ✗ / 8 characters minimum ✗") updating on every keystroke at the field; a dotted printable-area guide always visible in the preview canvas.
+**Objective test.** (a) An invalid value triggers a visible state change once the field is left (blur), pre-submit, never at a keystroke while the person still types in it, and clears once the value is valid — no submit-and-reject cycle required. (b) No error is shown in a modal that must be dismissed to see the field, nor on a separate page requiring Back. (c) Each state-info class (validity, unsaved changes, out-of-range consequence) has a persistent inline cue — flag any class delivered exclusively via an interrupting dialog. (d) Type an invalid first character: no error shows until the field is left or the form submitted. (e) Submit with two errors: focus sits on the first invalid field, and one status line gives the count. (f) Leave a form with unsaved edits by a link, Back or a tab close: a prompt offers Stay and Leave.
+**✗ WRONG.** A password field silent until "Create Account" is clicked, then a full-page reload with a top banner listing errors far from their fields; clipping announced only after Print is pressed; an email field that turns red at the first keystroke.
+**✓ RIGHT.** A live checklist ("One special character ✗ / 8 characters minimum ✗") ticking the met rules on every keystroke at the field, with no error colour until the field is left; red on the email field only after it is left, and on submit focus jumps to it with "2 fields need a fix"; a dotted printable-area guide always visible in the preview canvas.
 **Crop.** LU-16, AF-09, AF-17.
 **Score (0–10).**
 - **0** — feedback only after a full submit-and-reject cycle (page reload, top banner far from field) *(source: Laws of UX p.74, #15 band-0; About Face p.653, print-clipping "too little too late")*.
-- **2** — inline feedback exists but only on blur/after leaving the field, or covers only some of the field's constraints *(source: Laws of UX p.74, #15 band-3)*.
+- **2** — inline feedback exists but turns red mid-typing (at the first keystroke), or covers only some of the field's constraints *(source: Laws of UX p.74, #15 band-3)*.
 - **3** — a persistent inline cue exists but is subtle/easy to miss, and an interrupting dialog still also fires redundantly *(source: About Face p.653, scoring #37 band-3)*.
-- **5 — THRESHOLD:** an invalid value triggers a visible state change within one field interaction (keystroke/blur), pre-submit; no modal-dismiss or separate page required to see the field; message co-located with it *(source: Laws of UX p.74, #15 band-5/6; About Face p.653, scoring #37 band-5/6; Designing Interfaces Ch.10, co-located error messages)*.
+- **5 — THRESHOLD:** an invalid value triggers a visible state change once the field is left or the form submitted, never mid-typing; a failed submit takes focus to the first invalid field; no modal-dismiss or separate page required to see the field; message co-located with it *(source: Laws of UX p.74, #15 band-5/6; About Face p.653, scoring #37 band-5/6; Designing Interfaces Ch.10, co-located error messages)*.
 - **6** — + itemized per-requirement pass/fail checklist, not a single binary valid/invalid toggle *(source: Laws of UX p.74, #15 band-7/8)*.
 - **7** — + the cue is actionable in place (click/right-click fix, no navigation) *(source: About Face p.653, scoring #37 band-7/8)*.
 - **8** — + every state-info class present (validity, unsaved changes, out-of-range/impending consequence) has a persistent glanceable inline cue; none delivered exclusively via an interrupting dialog *[derived — About Face p.653 mechanism generalized across state-info classes]*.
-- **10** — continuous audit-as-you-go feedback across all classes — live per-keystroke checklist + always-visible preview guide — zero interrupting dialogs anywhere for this class of info *(source: About Face pp.331,653, scoring #37 band-9/10; Laws of UX p.74, #15 band-9/10)*.
+- **10** — continuous audit-as-you-go feedback across all classes — a live checklist of met rules, its errors held until the field is left, + always-visible preview guide — zero interrupting dialogs anywhere for this class of info *(source: About Face pp.331,653, scoring #37 band-9/10; Laws of UX p.74, #15 band-9/10)*.
 Score = highest rung whose condition + all below hold. N/A if no instances on the surface.
 **Weight.** high (3) — About Face: high; Laws of UX: medium-high (majority high; LU's med-high noted).
 
 ### ERR-3 — Error copy: polite, illuminating, forward-moving
-**Rule.** A necessary error never implies the user failed, states the real scope/impact, and offers at least one concrete way forward — never a bare OK that dumps the problem back. The message names the cause and the fix in the user's words `[derived]`: no "Oops", no "Something went wrong", no exclamation mark, and no error code before the sentence a person can act on.
+**Rule.** A necessary error never implies the user failed, states the real scope/impact, and offers at least one concrete way forward — never a bare OK that dumps the problem back. The message names the cause and the fix in the user's words `[derived]`: no "Oops", no "Something went wrong", no exclamation mark, and no error code before the sentence a person can act on. Each failure class has its own state and message, and a failed fetch is said once for the screen.
 **Grounding.**
 - *About Face*, p.647, p.648, p.330 Mechanism: the dialog is the application reporting on ITS failure to do its job — the copy must carry the application's accountability, not deflect it.
 - *Universal Principles ("Readability")*, p.198 Mechanism: error copy must match the audience's reading level — plain but precise.
-**Objective test.** Per remaining dialog, ALL three parts of the checklist: (1) zero fault-attributing language ("you entered", "invalid", "you must"); (2) explicit what-happened + consequence/scope statement; (3) ≥1 actionable option beyond a bare OK (retry, alternative, auto-fix applied). Any part missing = fail. `[derived]` Wording: the message leads with the cause and the fix; "Oops", "Something went wrong", an exclamation mark, or a code that leads the message = flag.
-**✗ WRONG.** "Invalid input. User must type xyz." + a single OK button — blames the user, illuminates nothing, offers no path forward. "Oops! Something went wrong (E-4012)."
-**✓ RIGHT.** A message names the real cause, the consequence and a concrete way out: the save failed over the network, a copy is kept and syncs back when the connection returns with Save-as… and OK — real cause, consequence, and a concrete implemented solution.
+**Objective test.** Per remaining dialog, ALL three parts of the checklist: (1) zero fault-attributing language ("you entered", "invalid", "you must"); (2) explicit what-happened + consequence/scope statement; (3) ≥1 actionable option beyond a bare OK (retry, alternative, auto-fix applied). Any part missing = fail. `[derived]` Wording: the message leads with the cause and the fix; "Oops", "Something went wrong", an exclamation mark, or a code that leads the message = flag. Failure classes: force validation, signed out, no permission, not found, rate limited and server error; two classes sharing one generic message = flag. Block the network: one note for the screen, even with old data shown, never one per card.
+**✗ WRONG.** "Invalid input. User must type xyz." + a single OK button — blames the user, illuminates nothing, offers no path forward. "Oops! Something went wrong (E-4012)." "Something went wrong" on every card for a 403.
+**✓ RIGHT.** A message names the real cause, the consequence and a concrete way out: the save failed over the network, a copy is kept and syncs back when the connection returns with Save-as… and OK — real cause, consequence, and a concrete implemented solution. One note for the screen: "You lost access to this project." "Ask an admin."
 **Crop.** AF-06.
 **Score (0–10).**
 - **0** — remaining error dialogs carry 0 of the 3 required elements (no-fault language, scope/consequence statement, actionable path) — blames the user, illuminates nothing, offers only bare OK *(source: About Face p.647, scoring #35 band-0)*.
@@ -167,3 +167,17 @@ Score = highest rung whose condition + all below hold. N/A if no instances on th
 - **10** — crumple-zone standard met (designated element absorbs damage, rest verified unaffected) + diverse "Super Cow" redundancy applied to every critical path, verified by simulating loss of each channel *(source: Universal Principles p.262, Weakest Link band-9/10; p.204, Redundancy band-9/10)*.
 Score = highest rung whose condition + all below hold. N/A if no instances on the surface.
 **Weight.** med (2) — experts disagree: Universal Principles rates Redundancy high but Weakest Link low; Laws of UX rates content resiliency medium. No majority; median med taken, disagreement noted.
+
+### ERR-9 — Work survives leaving and time limits
+**Rule.** Progress survives a reload, an interruption or a tab switch, and a timed step warns before it ends and offers more time.
+**Grounding.** Outside source, no book: impeccable; a session that expires in silence throws away work the person cannot recover.
+**Objective test.** (1) Fill half a form and reload: the fields come back. (2) Any session or form timeout warns before it ends and offers an extension. (3) Switch tabs and come back: nothing typed is lost.
+**✗ WRONG.** A 20-minute form lost to a silent session expiry.
+**✓ RIGHT.** A warning at 2 minutes left, with "Keep working".
+**Crop.** none.
+**Score — grounded ladder (0→10).**
+- **0 — ✗:** a reload or a silent timeout loses what was typed.
+- **5 — THRESHOLD:** a reload brings the fields back, and every timeout warns before it ends and offers more time.
+- **10 — ✓** work survives reload, interruption and tab switch on every form of the product.
+Score = highest rung whose condition AND every rung below it hold. N/A if no instances on the surface.
+**Weight.** high (3): derived from an outside source; lost work is the costliest failure.

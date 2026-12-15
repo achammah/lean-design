@@ -74,13 +74,13 @@ Score = highest rung whose condition + all below hold. N/A if no instances on th
 **Weight.** high (3) — Laws of UX: high (directly gates task completion; concretely testable with edge strings).
 
 ### FORM-4 — Hints and prompts that survive typing
-**Rule.** Fields whose content/format isn't obvious get a small hint OUTSIDE the empty control (≥2pt smaller than the label, never 1pt); placeholder prompts sit where the user types but never serve as the field's ONLY identity — a floating or static label persists after fill.
+**Rule.** Fields whose content/format isn't obvious get a small hint OUTSIDE the empty control (≥2pt smaller than the label, never 1pt); a placeholder shows an example value where the user types, never an instruction, and never serves as the field's ONLY identity — a floating or static label persists after fill.
 **Grounding.**
 - Designing Interfaces (Input Hints, p.489).; sizing: make the hint font about two points smaller than the label's, since one point looks like a mistake; and the external hint leaves the control blank, so the user must consider the question and cannot skip a field that looks filled in.
 - Designing Interfaces (Input Prompt, p.494): but it vanishes on focus, so identity needs a label; floating labels stay on screen after focus (p.495): the vanishing-identity problem was "formerly a huge drawback of input prompts."
-**Objective test.** Hint font ≤ (label − 2pt), positioned outside the control; the field itself renders visibly empty (no simulated pre-fill inside the box). For any field identified by placeholder alone: after filling, can the user still tell what the field was without deleting their entry? No = fail; pass requires a floating label or an adjacent static label.
-**✗ WRONG.** A hint at label size sitting inside the box (reads pre-filled, gets skipped); "Enter your phone number" as placeholder-only identity, unrecoverable once typed over.
-**✓ RIGHT.** A small grey example two points under the label size, box visibly empty; "Phone number (optional)" floating up to a small persistent position on focus so the user can still refer to it without having to remember it.
+**Objective test.** Hint font ≤ (label − 2pt), positioned outside the control; the field itself renders visibly empty (no simulated pre-fill inside the box). For any field identified by placeholder alone: after filling, can the user still tell what the field was without deleting their entry? No = fail; pass requires a floating label or an adjacent static label. Placeholder wording: read each placeholder; a verb phrase ("Enter your email") = flag; an example value ("name@company.com") passes.
+**✗ WRONG.** A hint at label size sitting inside the box (reads pre-filled, gets skipped); "Enter your phone number" as placeholder-only identity, unrecoverable once typed over. Placeholder "Enter your email address".
+**✓ RIGHT.** A small grey example two points under the label size, box visibly empty; "Phone number (optional)" floating up to a small persistent position on focus so the user can still refer to it without having to remember it. Label "Email", placeholder "name@company.com".
 **Crop.** DI-22.
 **Score (0–10).**
 - **0** — hint text sits at label size inside the control (reads pre-filled, gets skipped), OR a placeholder is the field's ONLY identity with no label fallback *(source: Designing Interfaces — Input Hints p.489; Input Prompt p.494–495)*.
@@ -91,7 +91,7 @@ Score = highest rung whose condition + all below hold. N/A if no instances on th
 - **7** — + hints appear only where the label alone is genuinely insufficient, never a decorative repeat of the label *(Designing Interfaces p.489)*.
 - **8** — + the floating-label transition is smooth and the persisted label legible at small size *(Designing Interfaces p.494–495)*.
 - **9** — + hints appear conditionally/dynamically only when a rule is actually unmet, not permanently displayed *(Designing Interfaces — Yelp password hint, Fig. 10-17)*.
-- **10** — + full Gmail-grade pattern across every field on the surface: prompt guides typing, label persists post-fill, zero information loss at any state *(Designing Interfaces Fig. 10-15)*.
+- **10** — + full Gmail-grade pattern across every field on the surface: the example value guides typing, label persists post-fill, zero information loss at any state *(Designing Interfaces Fig. 10-15)*.
 Score = highest rung whose condition + all below hold. N/A if no instances on the surface.
 **Weight.** high (3) — Designing Interfaces splits the pair: Input Prompt/floating label high, Input Hints med; high carried because the placeholder-only identity loss has direct data-entry-error consequences (noted).
 
@@ -118,13 +118,13 @@ Score = highest rung whose condition + all below hold. N/A if no instances on th
 **Weight.** high (3) — Universal Principles (Nudge): high.
 
 ### FORM-6 — Graduated, criterion-specific feedback on constrained input
-**Rule.** Constrained inputs (password rules, formats) show incremental real-time feedback naming WHICH rule is met/unmet — graded in steps, per keystroke (the bar in ink, a colour only on the state that asks for an act: DATA-11 `[derived]`) — never a binary verdict at submit.
+**Rule.** Constrained inputs (password rules, formats) show incremental real-time feedback naming WHICH rule is met/unmet — graded in steps, per keystroke (the bar in ink, a colour only on the state that asks for an act: DATA-11 `[derived]`) — never a binary verdict at submit. The checklist ticks the met rules as the person types; an unmet rule turns into an error only once the field is left or the form submitted (ERR-2).
 **Grounding.**
 - Designing Interfaces (p.497).; mechanism: show a weak, medium or strong label, with colour help (red, yellow, green or blue) — and the conditional hint names the exact missing rule ("try adding a symbol... and letter", p.493).
 - Laws of UX (negativity bias, p.74): the post-submit rejection is the negative peak users remember; per-keystroke feedback prevents it from ever occurring.
-**Objective test.** Keystroke-timing check: feedback updates on every keystroke (or at latest blur) BEFORE any submit — an invalid value triggers a visible state change within one field interaction, no full-page submit required. The feedback names the specific unmet criterion (length, symbol, case), not a generic "invalid". A meter/message revealed only after a failed submit = fail regardless of how granular its criteria list is.
+**Objective test.** Keystroke-timing check: feedback updates on every keystroke (or at latest blur) BEFORE any submit — an invalid value triggers a visible state change within one field interaction, no full-page submit required. The feedback names the specific unmet criterion (length, symbol, case), not a generic "invalid". A meter/message revealed only after a failed submit = fail regardless of how granular its criteria list is. The error colour and the error wording wait until the field is left or the form submitted; red at a keystroke while the person still types = fail (ERR-2).
 **✗ WRONG.** Silence until "Create Account", then a page reload with a red banner "Password does not meet requirements" — which rule failed is unstated.
-**✓ RIGHT.** A live checklist ("One lowercase ✓ / One special character ✗ / 8 characters minimum ✗") updating per keystroke, strength bar filling in steps with its word ("weak", "fair", "strong"), in ink, the alert colour only while the password is too weak to submit.
+**✓ RIGHT.** A live checklist ("One lowercase ✓ / One special character ✗ / 8 characters minimum ✗") updating per keystroke, strength bar filling in steps with its word ("weak", "fair", "strong"), in ink, the alert colour only once the field is left while the password is still too weak to submit.
 **Crop.** LU-16, DI-05.
 **Score (0–10).**
 - **0** — no feedback until Submit; a single generic "invalid" message names no specific unmet rule *(source: Designing Interfaces p.497; Laws of UX — negativity bias p.74)*.
@@ -163,13 +163,13 @@ Score = highest rung whose condition + all below hold. N/A if no instances on th
 **Weight.** med (2) — About Face (shape convention): med; Designing Interfaces (required marking): med.
 
 ### FORM-8 — Pickers: compact trigger, well-designed panel; conventions are a floor
-**Rule.** Heavy selection UI collapses behind a compact chooser, but the expanded panel obeys full layout/grouping/hierarchy law; subset-building from a large source shows source AND destination simultaneously; and the textbook rendering of a component (bare radio list, plain link-stack dropdown) is a default to challenge, not a law.
+**Rule.** Heavy selection UI collapses behind a compact chooser, but the expanded panel obeys full layout/grouping/hierarchy law; subset-building from a large source shows source AND destination simultaneously; and the textbook rendering of a component (bare radio list, plain link-stack dropdown) is a default to challenge, not a law. An option that changes how a thing looks changes its preview, and a date range picker keeps its shape while it works.
 **Grounding.**
 - Designing Interfaces (Ch.10, Drop-down Chooser + List Builder): the chooser hides a rich panel behind a compact trigger; the List Builder keeps source and destination visible together — a modal reopened per pick fails the visibility-of-both-sides need.
 - Refactoring UI (pp.241–246).; on tables: a column that need not be sortable can merge with a related one to gain hierarchy — the mechanism is that the component's semantic role, not its browser-default rendering, is the constraint.
-**Objective test.** Popover/chooser panels pass the same audits as full screens (one primary action, grouped content, no cramped scroll-dump). Multi-select from a catalog: both source and destination lists visible at once — a reopened modal per item = fail. Dropdown for a feature-rich nav: single-column plain-link stack with zero icons/subtext is the default to challenge (sectioned multi-column with icons+descriptions tested against it). Tier/plan pickers of ≤5 mutually-exclusive options: selectable-card treatment considered vs bare circle+label radios.
-**✗ WRONG.** A 9-link flat text dropdown for a rich feature nav; assigning from a 50-item catalog via a modal reopened per item; four pricing tiers as a vertical stack of radio circles.
-**✓ RIGHT.** A two-column icon+description menu with a separated docs section; a source/destination two-pane builder; four horizontally-arranged plan cards, the selected one marked by colored border + checkmark.
+**Objective test.** Popover/chooser panels pass the same audits as full screens (one primary action, grouped content, no cramped scroll-dump). Multi-select from a catalog: both source and destination lists visible at once — a reopened modal per item = fail. Dropdown for a feature-rich nav: single-column plain-link stack with zero icons/subtext is the default to challenge (sectioned multi-column with icons+descriptions tested against it). Tier/plan pickers of ≤5 mutually-exclusive options: selectable-card treatment considered vs bare circle+label radios. Pickers: (1) click each swatch: the preview changes, and every offered option appears at least once. (2) A date range is one control with grouped presets; "Custom" opens one month of 6 fixed rows, shows the day count, and its Apply waits for both ends; switching months changes no height.
+**✗ WRONG.** A 9-link flat text dropdown for a rich feature nav; assigning from a 50-item catalog via a modal reopened per item; four pricing tiers as a vertical stack of radio circles. A colour picker whose swatches leave the product photo unchanged.
+**✓ RIGHT.** A two-column icon+description menu with a separated docs section; a source/destination two-pane builder; four horizontally-arranged plan cards, the selected one marked by colored border + checkmark. Each swatch recolours the photo.
 **Crop.** RU-11, DI-21.
 **Score (0–10).**
 - **0** — a feature-rich element defaults to its textbook plainest form with zero richer treatment (flat link-stack dropdown, bare radio circles for a tier picker), OR a large-catalog subset builder requires a modal reopened per item *(source: Refactoring UI p.241–246; Designing Interfaces Ch.10 Drop-down Chooser + List Builder)*.
@@ -190,7 +190,7 @@ Score = highest rung whose condition + all below hold. N/A if no instances on th
 - Laws of UX (p.58): progressive enhancement starts from access to basic content and function for all users, then adds style and interaction layers — explicitly contrasted with graceful degradation, which starts with the advanced platform and supplies a fallback: floor-up vs ceiling-down.
 - Laws of UX (pp.58–59): the baseline search box works for everyone, assistive technology included; voice support adds a layer when detected.
 - Refactoring UI (p.222): brand the state, keep the shape semantics (FORM-7).
-**Objective test.** Disable JavaScript and advanced APIs (voice, geolocation) in a test pass: the core task (search, submit, read) still completes; only enhancement layers (mic icon, animations) may vanish — a disabled input pending a JS bundle = fail. Custom-styled controls keep square/round semantics and native accessibility (focus, keyboard, screen-reader roles) while carrying brand color. `[derived]` Each control of a designed screen names the standard component it is built from (button, select, tabs, table with sortable heads, stepper); a control with no such base, invented for its look = flag; the same control drawn two ways on two screens = fail.
+**Objective test.** Disable JavaScript and advanced APIs (voice, geolocation) in a test pass: the core task (search, submit, read) still completes; only enhancement layers (mic icon, animations) may vanish — a disabled input pending a JS bundle = fail. Custom-styled controls keep square/round semantics and native accessibility (focus, keyboard, screen-reader roles) while carrying brand color. `[derived]` Each control of a designed screen names the standard component it is built from (button, select, tabs, table with sortable heads, stepper); a control with no such base, invented for its look = flag; the same control drawn two ways on two screens = fail. `[derived]` A scrollbar is themed in colour only: its thumb and track may take colours of the palette (CRAFT-5). A scrollbar that the page changes in width, hides or replaces with a drawn thumb = fail; a system scrollbar that hides itself at rest is not this case.
 **✗ WRONG.** A search input rendered disabled with "please enable JavaScript" until a bundle attaches; default browser-blue checkboxes in a purple-brand product — or worse, rebuilt divs losing keyboard access; a date range drawn as a curved dial that no component of the platform can produce.
 **✓ RIGHT.** A plain submittable HTML form that gains a mic icon on capability detection; brand-purple selected states inside standard square checkboxes; the date range is the platform's two-field picker in the brand's color, the same on every screen.
 **Crop.** none.
@@ -251,3 +251,31 @@ Score = highest rung whose condition + all below hold. N/A if no instances on th
 - **10** — + matches the full Excel-grade rule builder standard: natural reading in the base language, verified localization rebuild (not string-swap) for every target market *(Designing Interfaces Fig. 10-10, p.485–486)*.
 Score = highest rung whose condition + all below hold. N/A if no instances on the surface.
 **Weight.** low (1) — Designing Interfaces: low-med (rule-builder-specific, n/a elsewhere; severity high only when localization is ignored) — low carried, noted.
+
+### FORM-12 — Field mechanics
+**Rule.** Each field asks for the right keyboard and autofill, accepts paste, and never makes the phone zoom.
+**Grounding.** Outside sources, no book: impeccable, taste-skill, the Emil Kowalski skills and the Vercel agent skills; the field type picks the keyboard and the password manager, and a small font makes the phone zoom.
+**Objective test.** (1) Each field has its `type`, `inputmode`, `autocomplete` token and a real `name`; a phone field as plain text = fail. (2) Spellcheck is off on emails, codes and usernames. (3) No field blocks paste, passwords included. (4) Inputs, selects and textareas are 16px or more on a touch screen. (5) Clicking a label focuses or toggles its control; a checkbox and its label are one hit area with no gap. (6) At most one autofocus per page, and none on touch. (7) A form is one column under 640px. (8) `autocomplete="off"` only on search, filter and one-off fields (FORM-1).
+**✗ WRONG.** A phone field that opens the full keyboard, blocks paste and zooms the page.
+**✓ RIGHT.** A `tel` field, paste allowed, 16px text, its label clickable.
+**Crop.** none.
+**Score — grounded ladder (0→10).**
+- **0 — ✗:** a field blocks paste, or a phone or email field opens the wrong keyboard.
+- **5 — THRESHOLD:** every field has its type, input mode, autofill token and name, accepts paste, holds 16px on touch, and the form is one column under 640px.
+- **10 — ✓** every label is a hit area, autofocus never fires on touch, and autofill is off only on search, filter and one-off fields.
+Score = highest rung whose condition AND every rung below it hold. N/A if no instances on the surface.
+**Weight.** high (3): derived from outside sources; a wrong keyboard or a blocked paste stops the task.
+
+### FORM-13 — Submit and failure keep the work of the person
+**Rule.** A submit stays live until pressed, shows progress once, keeps everything typed on failure, and confirms only after the server answers.
+**Grounding.** Outside sources, no book: impeccable, taste-skill and the Vercel agent skills; a form that loses its fields on a failure turns one error into lost work.
+**Objective test.** (1) The submit button is never disabled at rest to hint at invalid input. (2) Pressed, it shows progress and blocks a second request: click 10 times fast, one request. (3) A status line shows after 300ms. (4) Force a server error: every field keeps its value. (5) Block the endpoint: no success text appears. (6) The confirmation repeats the verb and object of the button and says when the reply comes.
+**✗ WRONG.** A greyed-out "Submit" that wipes the form on a timeout.
+**✓ RIGHT.** "Send request" stays live; on a timeout the form keeps every field and says what failed.
+**Crop.** none.
+**Score — grounded ladder (0→10).**
+- **0 — ✗:** a failed submit empties the form, or a success shows before the server answers.
+- **5 — THRESHOLD:** the submit stays live at rest, sends one request under fast clicks, and every field keeps its value on a forced error.
+- **10 — ✓** the confirmation repeats the verb and object of the button and says when the reply comes.
+Score = highest rung whose condition AND every rung below it hold. N/A if no instances on the surface.
+**Weight.** high (3): derived from outside sources; lost work is the costliest form failure.

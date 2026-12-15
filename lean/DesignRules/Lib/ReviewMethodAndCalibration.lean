@@ -57,15 +57,15 @@ def METH_3 : Rule := {
   title := "Fresh-eyes proxy: the structured cold-viewer pass"
   sections := [
     { kind := .rule, label := "Rule.",
-      head := [.text " Without live users, substitute the mechanical cold-viewer battery — trunk test at a blur (", .ref .NAV_1, .text "), squint for focal order (", .ref .HIER_1, .text "/", .num .marker "11", .text "), self-evidence (\"would a first-timer stop and think?\"), name-match click-test (", .ref .XCON_6, .text ") — never a general impression."] },
+      head := [.text " Without live users, substitute the mechanical cold-viewer battery — trunk test at a blur (", .ref .NAV_1, .text "), squint for focal order (", .ref .HIER_1, .text "/", .num .marker "11", .text "), self-evidence (\"would a first-timer stop and think?\"), name-match click-test (", .ref .XCON_6, .text ") — never a general impression. The cold pass also times the first action, strips the words, and cold-reads the copy alone."] },
     { kind := .grounding, label := "Grounding.",
       head := [.text " Krug: the trunk test is a literal procedure — blur, time the six answers (pp.112–113); self-evidence is the tie-breaker law (p.29); insiders cannot judge the big picture — show it cold (p.124); before any verdict on an ambiguous element, run the structured pass, not opinion (p.139 application)."] },
     { kind := .test, label := "Objective test.",
-      head := [.text " Each screen's review artifact contains the battery's outputs (trunk-test timings, squint focal order, name-match diffs); a verdict without them is incomplete. Every hesitation the reviewer personally feels is recorded AS a finding, not smoothed over."] },
+      head := [.text " Each screen's review artifact contains the battery's outputs (trunk-test timings, squint focal order, name-match diffs); a verdict without them is incomplete. Every hesitation the reviewer personally feels is recorded AS a finding, not smoothed over. The battery adds three checks. First, a first-time viewer names the first action within ", .val .methFirstActionSeconds 0 [.num 0, .sep " seconds"], .text ". Second, with all text replaced by grey bars, a reader still names each section's job and its lead element. Third, a stranger given only the page text answers six questions. The first four: what this is, for whom, why this over the alternative, and what it costs. The last two: what makes them hesitate, and which three lines sound like any site."] },
     { kind := .wrong, label := "✗ WRONG.",
-      head := [.text " \"This nav feels a bit confusing.\""] },
+      head := [.text " \"This nav feels a bit confusing.\" A verdict of \"clear\" with no timing."] },
     { kind := .right, label := "✓ RIGHT.",
-      head := [.text " Trunk test: site ID + page name <2s; you-are-here MISSING — the active tab has no state styling (", .ref .NAV_5, .text ")."] },
+      head := [.text " Trunk test: site ID + page name <2s; you-are-here MISSING — the active tab has no state styling (", .ref .NAV_5, .text "). First action named in 3s; copy read: 2 of 6 answers wrong."] },
     { kind := .crop, label := "Crop.",
       head := [.text " KR-04."] } ]
   gap := [""]
@@ -114,15 +114,15 @@ def METH_6 : Rule := {
   title := "Test the distribution's edges"
   sections := [
     { kind := .rule, label := "Rule.",
-      head := [.text " Review with ", .val .methReviewPercentileBounds 0 [.num 0, .sep "st- and ", .num 1, .sep "th"], .text "-percentile content — very long strings, extreme values, many items, zero items, rare states — the median demo case validates almost nothing."] },
+      head := [.text " Review with ", .val .methReviewPercentileBounds 0 [.num 0, .sep "st- and ", .num 1, .sep "th"], .text "-percentile content — very long strings, extreme values, many items, zero items, rare states — the median demo case validates almost nothing. Edge fixtures are plausible: they follow real name patterns or schema limits, and they mix their failures across rows."] },
     { kind := .grounding, label := "Grounding.",
       head := [.text " Universal Principles: matching the average on two measures ≈ 7% of people, under 1% on eight; accommodate the 1st–99th percentile (p.166). Laws of UX: 3× translation expansion and max font scaling as standard probes (pp.61–62)."] },
     { kind := .test, label := "Objective test.",
-      head := [.text " The review's fixture list explicitly includes: longest plausible names/descriptions, min/max realistic amounts, ", .val .methReviewFixtureItemsMin 0 [.num 0], .text " items (", .ref .EMPTY_1, .text "), maximal item counts, rare states. A review that only saw the happy median = incomplete."] },
+      head := [.text " The review's fixture list explicitly includes: longest plausible names/descriptions, min/max realistic amounts, ", .val .methReviewFixtureItemsMin 0 [.num 0], .text " items (", .ref .EMPTY_1, .text "), maximal item counts, rare states. A review that only saw the happy median = incomplete. Each fixture cites a limit or a real pattern, and no one row stacks every failure. Lists render empty, with one item, with exactly one page and with one page plus one item."] },
     { kind := .wrong, label := "✗ WRONG.",
-      head := [.text " Every screenshot showing 4-digit amounts and short names."] },
+      head := [.text " Every screenshot showing 4-digit amounts and short names. Random strings; one row that holds every edge case at once."] },
     { kind := .right, label := "✓ RIGHT.",
-      head := [.text " The pass includes a 7-figure claim, a hyphenated 30-char name, an empty queue, and a 200-item list."] },
+      head := [.text " The pass includes a 7-figure claim, a hyphenated 30-char name, an empty queue, and a 200-item list. A fixture of real long names, with lists of 0, 1, 25 and 26 rows."] },
     { kind := .crop, label := "Crop.",
       head := [.text " UP-07."] } ]
   gap := [""]

@@ -40,8 +40,8 @@ def prose1 : Block := .prose [
   [.text "- Preattentive mechanism over symptom (DI flagged) → ", .ref .DATA_1, .text " + ", .ref .METH_5, .text "."],
   [.text "- Aesthetics-mask-defects reviewer warning (LU flagged) → ", .ref .CRAFT_2, .text "/", .ref .METH_2, .text ", wired into the assessor."],
   [.text "- Peak-weighting over severity-averaging (LU flagged) → ", .ref .FEED_6, .text " + ", .ref .METH_4, .text "."],
-  [.text "- Overlay collision (owner feedback; no book states it) → ", .ref .DLG_7, .text " [derived]."],
-  [.text "- The marks of a default, generated look (owner feedback and design practice; no book states them as a set) → ", .ref .CRAFT_11, .text "/12/13, ", .ref .COLOR_10, .text "/11, ", .ref .TYPE_8, .text ", ", .ref .HIER_12, .text ", ", .ref .LAY_11, .text ", ", .ref .COPY_6, .text "/7, ", .ref .DATA_11, .text "/12, ", .ref .FEED_9, .text " [derived]."],
+  [.text "- Overlay collision (feedback from the person who picked the look; no book states it) → ", .ref .DLG_7, .text " [derived]."],
+  [.text "- The marks of a default, generated look (feedback from the person who picked the look, and design practice; no book states them as a set) → ", .ref .CRAFT_11, .text "/12/13, ", .ref .COLOR_10, .text "/11, ", .ref .TYPE_8, .text ", ", .ref .HIER_12, .text ", ", .ref .LAY_11, .text ", ", .ref .COPY_6, .text "/7, ", .ref .DATA_11, .text "/12, ", .ref .FEED_9, .text " [derived]."],
   [],
   [.text "**Verdict: complete.** 207 extract principles/entries mapped; 1 scoped out-of-rubric with rationale (Most Average Facial Appearance — marketing imagery, not interface craft) and preserved by reference; all merges kept every distinct objective test and citation."],
   []

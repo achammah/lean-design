@@ -37,7 +37,7 @@ It prints a JSON reminder. Create `/tmp/x/page.rules.md` after the page and it p
 
 It needs `python3` and `node` with `playwright-core`. It never blocks when node or the browser is missing: it prints that the page was not measured.
 
-An exception needs the owner's words. Add them to `<page>.design.json`:
+An exception needs the person's words. Add them to `<page>.design.json`:
 
 ```json
 { "exceptions": { "emoji": "Owner: the rocket stays, it is the launch page" } }

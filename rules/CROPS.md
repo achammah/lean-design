@@ -1,8 +1,8 @@
-# CROPS — figure-render manifest (book file · page · what it shows · principle anchored)
+# CROPS — figure manifest (book · page · what it shows · principle anchored)
 
-Render each to `/tmp/uibooks/out/crops/<ID>.png`. IDs are cited from the library docs.
-Book files (in `<UI-BOOKS-DIR>` — resolve from the org's UI-books location at run time; absent → skip crop-rendering, cite page numbers only):
-- LU = `lawsofux.pdf` · RU = `8724ae996f4390f885086d121a70e40a.pdf` (Refactoring UI) · KR = `Steve_Krug_Don’t_Make_Me_Think,.pdf` (PDF page numbers per extract) · AF = `alan-cooper-…about-face…wiley-2014.pdf` (printed page numbers) · DI = `Designing Interfaces …3rd Edition…(2020).pdf` · UP = `UniversalPrinciplesOfDesign.pdf`
+Each crop is one figure of a book, named by its ID. IDs are cited from the library docs.
+Books, cited by title and page:
+- LU = Laws of UX · RU = Refactoring UI · KR = Don't Make Me Think (page numbers of the PDF extract) · AF = About Face (printed page numbers) · DI = Designing Interfaces, 3rd edition · UP = Universal Principles of Design
 
 | ID | Book | Page(s) | Shows | Anchors |
 |---|---|---|---|---|

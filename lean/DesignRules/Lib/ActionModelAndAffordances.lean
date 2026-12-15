@@ -292,18 +292,19 @@ def AFFORD_9 : Rule := {
   title := "Label actions specifically and minimally"
   sections := [
     { kind := .rule, label := "Rule.",
-      head := [.text " Beyond a handful of universal glyphs, icon-only actions fail; and where the pending operation is knowable, the label states it (\"Undo Typing\", \"Add [person] to Contacts\") — specific, yet MINIMAL: verbose multi-clause labels are their own noise. A committing button reads as a verb and its object (\"Save invoice\", \"Delete ", .num .example "3", .text " files\") `[derived]`; a label that says nothing about its act (\"OK\", \"Submit\", \"Confirm\", \"Yes\", \"No\", \"Learn more\", \"Click here\") sends the reader back to the question to learn what the button does."] },
+      head := [.text " Beyond a handful of universal glyphs, icon-only actions fail; and where the pending operation is knowable, the label states it (\"Undo Typing\", \"Add [person] to Contacts\") — specific, yet MINIMAL: verbose multi-clause labels are their own noise. A committing button reads as a verb and its object (\"Save invoice\", \"Delete ", .num .example "3", .text " files\") `[derived]`; a label that says nothing about its act (\"OK\", \"Submit\", \"Confirm\", \"Yes\", \"No\", \"Learn more\", \"Click here\", \"Read more\", \"Discover\", \"Explore\", a bare \"More\") sends the reader back to the question to learn what the button does. A \"More\" menu that holds the overflow of named actions stays. A keyboard shortcut shown on screen is drawn as a keycap."] },
     { kind := .grounding, label := "Grounding.",
       lines := [
       .bullet [.text "*Laws of UX*, p.49 — the heart/star glyphs alone span favorite/like/bookmark/rate/featured; once an interface is abstracted this far, it no longer shows which actions are available (p.48). Label anything beyond home/search/back/close/menu (p.49)."],
       .bullet [.text "*Designing Interfaces* (Smart Menu Items), p.402 On undo specifically, dynamic labels are critical here, since they say what will happen (p.421) — users have no mental model of the undo stack."],
-      .bullet [.text "*Don't Make Me Think*, p.77 — the minimality bound: extra label words are scanning noise."] ] },
+      .bullet [.text "*Don't Make Me Think*, p.77 — the minimality bound: extra label words are scanning noise."],
+      .bullet [.text "Outside sources for the added barred labels and the keycap drawing: taste-skill and unslop (credit: Damir Sokolovsky, unslop, CC BY 4.0)."] ] },
     { kind := .test, label := "Objective test.",
-      head := [.text " Icon-only controls outside the universal ", .val .affordUniversalIcons 0 [.num 0], .text "-set {home, search, back, close, menu}: visible text label or a discoverable tooltip required — an invisible `aria-label` alone fails sighted discovery. Context-dependent verbs (undo/delete/redo/apply/add): the label names the specific object/operation where knowable (\"Undo Typing\", not \"Undo\"); bulk operations name their scope. Word budget: a label restating context the surface already gives (multi-clause) = trim to verb+object. `[derived]` Committing buttons and dialog buttons: cover the dialog's text; each button still says what it does. \"OK\", \"Submit\", \"Confirm\", \"Yes\", \"No\", \"Learn more\" or \"Click here\" on a committing control = flag (the standard word of a standard function stays: \"Search\", ", .ref .COPY_4, .text ")."] },
+      head := [.text " Icon-only controls outside the universal ", .val .affordUniversalIcons 0 [.num 0], .text "-set {home, search, back, close, menu}: visible text label or a discoverable tooltip required — an invisible `aria-label` alone fails sighted discovery. Context-dependent verbs (undo/delete/redo/apply/add): the label names the specific object/operation where knowable (\"Undo Typing\", not \"Undo\"); bulk operations name their scope. Word budget: a label restating context the surface already gives (multi-clause) = trim to verb+object. `[derived]` Committing buttons and dialog buttons: cover the dialog's text; each button still says what it does. \"OK\", \"Submit\", \"Confirm\", \"Yes\", \"No\", \"Learn more\" or \"Click here\" on a committing control = flag (the standard word of a standard function stays: \"Search\", ", .ref .COPY_4, .text "). \"Read more\", \"Discover\", \"Explore\" or a bare \"More\" on a committing control or on a link to content = flag. A \"More\" menu that holds overflow actions stays. A committing button reads as a verb and its object in ", .val .affordButtonLabelWords 0 [.num 0, .sep " to ", .num 1, .sep " words"], .text ". A shortcut shown on screen is a keycap: a radius of ", .val .affordKeycapRadius 0 [.num 0, .sep " to ", .num 1, .sep "px"], .text ", mono text, a hairline border and muted ink. A shortcut drawn as a pill = flag."] },
     { kind := .wrong, label := "✗ WRONG.",
-      head := [.text " Eight unlabeled toolbar glyphs (share, duplicate, archive, flag, pin, mute, export, more); a bare \"Undo\" over a 17-record bulk change; \"Remove this item from this photograph\" as a button inside the item's own popover; a delete dialog that offers \"Yes\" and \"No\"."] },
+      head := [.text " Eight unlabeled toolbar glyphs (share, duplicate, archive, flag, pin, mute, export, more); a bare \"Undo\" over a 17-record bulk change; \"Remove this item from this photograph\" as a button inside the item's own popover; a delete dialog that offers \"Yes\" and \"No\". \"Discover more\" on a pricing card; \"⌘K\" drawn as a pill."] },
     { kind := .right, label := "✓ RIGHT.",
-      head := [.text " Labeled icons or a labeled \"More\" menu; \"Undo Bulk Tag (17)\"; \"Remove\"; the delete dialog offers \"Delete file\" and \"Keep file\"."] },
+      head := [.text " Labeled icons or a labeled \"More\" menu; \"Undo Bulk Tag (17)\"; \"Remove\"; the delete dialog offers \"Delete file\" and \"Keep file\". \"Compare plans\" on the pricing card; ⌘ and K as two keycaps."] },
     { kind := .crop, label := "Crop.",
       head := [.text " LU-06, DI-15."] },
     { kind := .score, label := "Score (0–10).",
@@ -534,8 +535,35 @@ def AFFORD_15 : Rule := {
   gap := [""]
 }
 
+def AFFORD_16 : Rule := {
+  id := .AFFORD_16
+  title := "Direct manipulation follows the finger"
+  sections := [
+    { kind := .rule, label := "Rule.",
+      head := [.text " A dragged element tracks the pointer one to one and settles by its release speed. It never fights the page or a second finger, and every gesture also works by click and keyboard."] },
+    { kind := .grounding, label := "Grounding.",
+      head := [.text " Outside sources, no book: Emil Kowalski's interface skills (drag, flick, spring and hold), impeccable, and Vercel's interface guidelines (touch action and cancel paths)."] },
+    { kind := .test, label := "Objective test.",
+      head := [.text " (", .num .marker "1", .text ") Drag slowly: the element never trails the pointer. (", .num .marker "2", .text ") A flick faster than ", .val .affordFlickVelocity 0 [.sep "about ", .num 0, .sep ".", .num 1, .sep "px per ms"], .text " dismisses a short drag. (", .num .marker "3", .text ") Past an edge the element follows at about one fifth of the pointer's travel. (", .num .marker "4", .text ") Release settles with a spring seeded by the release speed; two flicks land differently. (", .num .marker "5", .text ") The backdrop of a dragged sheet follows its position. (", .num .marker "6", .text ") A second finger is ignored; cancel, lost capture, release outside and window blur all end the drag cleanly. (", .num .marker "7", .text ") A custom gesture declares its axis (`touch-action`). (", .num .marker "8", .text ") A tap cancels when dragged off; a drag picks its direction after ", .val .affordDragDirectionPx 0 [.sep "about ", .num 0, .sep "px"], .text ". (", .num .marker "9", .text ") A hold-to-confirm fills linearly in ", .val .affordHoldConfirmSeconds 0 [.sep "about ", .num 0, .sep "s"], .text " and snaps back in ", .val .affordHoldSnapBackMs 0 [.sep "about ", .num 0, .sep "ms"], .text ". (", .num .marker "10", .text ") A snap target comes from the projected rest point. (", .num .marker "11", .text ") A drag selects no text, and the content stays selectable at rest. (", .num .marker "12", .text ") Every gesture also works by click and keyboard (", .ref .DENS_8, .text ")."] },
+    { kind := .wrong, label := "✗ WRONG.",
+      head := [.text " A sheet that lags the finger and jumps when a second finger lands."] },
+    { kind := .right, label := "✓ RIGHT.",
+      head := [.text " The sheet tracks the finger and flicks away on a short fast swipe."] },
+    { kind := .crop, label := "Crop.",
+      head := [.text " none."] },
+    { kind := .score, label := "Score — grounded ladder (0→10).",
+      lines := [
+      .rung false 0 "0 — ✗:" [.text " the dragged element trails the pointer, or a gesture is the only way to do its action."],
+      .rung false 5 "5 — THRESHOLD:" [.text " the element tracks the pointer one to one. A second finger and every cancel path end the drag cleanly. Every gesture also works by click and keyboard."],
+      .rung false 10 "10 — ✓" [.text " every item of the test holds on every gesture of the product. A flick settles by its release speed, and a snap lands on the projected rest point."],
+      .plain [.text "Score = highest rung whose condition AND every rung below it hold. N/A if no instances on the surface."]] },
+    { kind := .weight, label := "Weight.",
+      head := [.text " med (2): outside sources only (Emil Kowalski, impeccable, Vercel); no book weight line."] } ]
+  gap := [""]
+}
+
 def doc : Doc := {
   file := "action-model-and-affordances.md"
-  blocks := [prose1, .rule AFFORD_1, .rule AFFORD_2, .rule AFFORD_3, .rule AFFORD_4, .rule AFFORD_5, .rule AFFORD_6, .rule AFFORD_7, .rule AFFORD_8, .rule AFFORD_9, .rule AFFORD_10, .rule AFFORD_11, .rule AFFORD_12, .rule AFFORD_13, .rule AFFORD_14, .rule AFFORD_15] }
+  blocks := [prose1, .rule AFFORD_1, .rule AFFORD_2, .rule AFFORD_3, .rule AFFORD_4, .rule AFFORD_5, .rule AFFORD_6, .rule AFFORD_7, .rule AFFORD_8, .rule AFFORD_9, .rule AFFORD_10, .rule AFFORD_11, .rule AFFORD_12, .rule AFFORD_13, .rule AFFORD_14, .rule AFFORD_15, .rule AFFORD_16] }
 
 end DesignRules.Lib.ActionModelAndAffordances

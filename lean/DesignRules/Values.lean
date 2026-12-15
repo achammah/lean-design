@@ -75,6 +75,35 @@ inductive Quantity where
   | visualRankOfTopImportanceDefect | waitIndicatorLatency | wayfindingDepthLevels | wayfindingElementCount | wayfindingElementsOnDeepState | wideMeasureLineHeight
   | wideMeasureThreshold | strongColourTextShare | accentStateAreaShare | mutedColourSaturation | selectedRowAccentTint | secondTextTierOpacity | letterSpacingOfSpacedCapitals
   | tightHeadingSizeThreshold | letterSpacingOfLargeHeading | separatorLineStrength | tableRowHeight | tableCellPadding | nestedRadiusPaddingLimit | disabledControlOpacity
+  | namelessControls | missingTextAlternatives | topLevelHeadingsPerPage | headingLevelStepDown | keyboardReviewWidth | tabindexValue | unannouncedMessages
+  | browserZoomLevel | firstScreenViewport | emptyBandHeightShare | heroTextCentreOffset | dominantColourAreaShare | namedColourRoles | entityHueCount | categoryHueCount
+  | colourFieldBlobCount | colourFieldBlur | colourFieldReach | neutralGreyChannelSpread | nearBlackGroundLightness | spacingGridUnit | spacingScaleRequiredStep
+  | controlInnerNudge | nestedRadiusFloor | textContainerInset | textWindowEdge | narrowWindowWidth | sideMarginDifference | marginCheckWidth | panelPadding
+  | cardPadding | pageEdgePadding | sectionGap | navRowHeight | navRowGap | sideBarWidth | topBarHeight | headingToContentGap | navToHeroGap | appShellWidth
+  | wideCheckViewportWidth | formPageWidthCap | labelEdgeSampleRows | labelEdgeSpread | tilesPerDesktopRow | tileHeightSpread | tileFillShare | tileColumnSteps
+  | tileStepWidths | phoneContentScale | narrowCheckViewportWidth | unintendedOverlapCount | edgeBleedMin | foldCutMin | tabletCheckViewport | fadeSubjectClearance
+  | letterSpacingTightestLimit | negativeTrackingMinSize | cjkHeadingWeight | cjkWeightCount | fontWeightsLightSetting | lightAccentWeightRoles | compactMetaFloor
+  | compactMetaWeight | compactBodySize | proseBodySize | displayTextSize | displayTextSizePhone | heroHeadlineSize | heroHeadlineSizePhone | heroHeadlineLineHeight
+  | headingLevelRatio | headingRatioBreakpoint | bodyLineHeightFloor | bodyLineHeightBand | arabicLineHeight | hebrewLineHeight | cjkBodyLineHeight | wrapCheckViewportWidth
+  | centeredHeadlineLines | pageTitleLines | centeredBlockWidthShare | labelCentreOffset | spinnerDelay | imageFadeDuration | dailyUseCount | frequentMotionDuration
+  | pressHoverDuration | tooltipDuration | popoverDuration | overlayDuration | dataTransitionDuration | rollingNumberDuration | showcaseEntranceDuration
+  | showcaseEntranceStep | exitDurationReduction | entranceStartScale | resizeDuration | pageSlideTravel | crossFadeOpacitySum | transitionBlur | hoverMovement
+  | pressScale | hoverPhotoZoom | loadEntrances | entranceRise | staggerStep | staggerGroupDuration | blankTextDelay | transitionScrollFreeze | autoMotionDuration
+  | arrivalTintFade | touchFieldTextSize | singleColumnFormWidth | rapidSubmitClicks | rangePickerMonthRows | componentVariantCount | toastVisibleTime | toastStackCount
+  | buttonLabelWords | keycapRadius | flickDismissVelocity | dragDirectionLockDistance | holdToConfirmDuration | holdSnapBackDuration | tourStepCount | largestContentfulPaint
+  | interactionToNextPaint | cumulativeLayoutShift | budgetFieldPercentile | budgetLabLoads | pageTransferSize | parsedScriptSize | parsedStyleSize | imageEncodeQuality
+  | imageFileToBoxRatio | imageFileSize | highPriorityImageCount | fontFileCount | animationFrameTime | animationFrameRate | webglContextCount | canvasPixelRatio
+  | searchDebounceDelay | firstActionNameTime | repeatedStringsPerCard | ampersandLabelLength | sectionHeadingWords | faqQuestionLength | guardedExclamations
+  | rebuttalEndedSections | twoFragmentHeadings | contrastFrames | sameLengthSentenceRun | cardBodyLengthSpread | headlineComparisonWords | chartAnnotations
+  | annotationWords | sparklineHeight | tinyShareBound | percentChangeCap | smallChangeBase | relativeTimeSpan | mutedDecimalScale | nearEqualSlices | boundedAxisRange
+  | yAxisTicks | xAxisTicks | chartLineWidth | dailyStepSpan | areaFillAlpha | barCapHeight | rankTrackHeight | meterTickCount | monitorHeadlineFigures
+  | monitorViewport | leadChartAreaMargin | tooltipContributors | bulletGraphRanges | flowSteps | partPillHeight | virtualiseListRows | virtualiseTestRows
+  | renderedRowNodes | rankedListRows | selectedRingWidth | selectedRingAlpha | topLevelLabelWords | navLabelCheckWidth | collapsedNavCheckWidths | phoneNavCheckWidth
+  | scrollRestoreTolerance | sideBarWidthOnBox | diagramNodeCount | diagramSpokeCount | diagramLabelWords | imageEdgeChannelDelta | cutoutClipPathPoints
+  | svgScenePrimitives | svgSceneSizeFloor | imageWashAlpha | imageOpacity | phoneCropSafeWidth | softShadowLayerAlpha | modalBackdropDim | colourFieldBlobBlur
+  | glassFillLight | glassFillDark | glassBackdropBlur | photoBarOpacity | showcaseGradientStops | showcaseGrain | areaChartFill | radiusTagMediumScale
+  | radiusControlMediumScale | radiusCardMediumScale | radiusPanelMediumScale | radiusControlSmallScale | radiusCardSmallScale | radiusCardLargeScale | iconRenderedSizeSet
+  | cardPaddingSpacious | sectionGapSpacious | fontWeightsHeavySetting | iconStrokeSetting
   deriving DecidableEq
 
 inductive ValueId where
@@ -142,7 +171,39 @@ inductive ValueId where
   | typoReadingContrast | typoLoudLinksMax | typoLinkDenseMax | typoSampleWords | typoGradeTolerance | typoActiveVoiceMin
   | typoFontWeightCount | typoFontWeightCountBest | colorStrongTextShareMax | colorAccentAreaShareMax | craftMutedSaturationBand | tableSelectedTint | colorSecondTextTier
   | typoCapsSpacing | typoTightHeadingMin | typoHeadingSpacing | gestDividerStrength | tableRowStandard | tableRowDense | tableCellPadding | spaceRadiusPaddingLimit
-  | affordDisabledOpacity
+  | affordDisabledOpacity | a11yNamelessControls | a11yMissingAlternatives | a11yTopHeadingsPerPage | a11yHeadingLevelStep | a11yKeyboardWidths | a11yTabindexMax
+  | a11yUnannouncedMessages | a11yZoomLevel | showFirstScreenSize | showEmptyBandShare | showHeroCentreOffset | colorCommittedShare | colorFullPaletteRoles
+  | colorEntityHuesMax | colorCategoryHuesMax | colorFieldBlobs | colorFieldBlurMin | colorFieldReach | colorGreyNeutralSpreadDark | colorGreyNeutralSpreadLight
+  | colorNearBlackLightness | spaceGridUnit | spaceScaleRequiredSteps | spaceNudgeMax | spaceNestedRadiusMin | spaceTextInsetMin | spaceTextInsetTarget
+  | spaceWindowEdgeMin | spaceWindowEdgePhone | spacePhoneWidthMax | spaceSideMarginDelta | spaceMarginCheckWidths | spaceDensityPanelPad | spaceDensityCardPad
+  | spaceDensityPageEdge | spaceDensitySectionGap | spaceDensityNavRow | spaceDensityNavRowGap | spaceDensitySideBar | spaceDensityTopBar | spaceSpaciousSectionGap
+  | spaceSpaciousCardPad | spaceSpaciousCardPadPhone | spaceSpaciousHeadingGap | spaceSpaciousHeadingGapPhone | spaceSpaciousHeroGap | spaceSpaciousHeroGapPhone
+  | layShellWidth | layWideCheckViewports | layFormPageCap | layLabelEdgeRows | layLabelEdgeSpread | layTilesPerRow | layTileHeightSpread | layTileFillMin
+  | layTileColumnSteps | layTileStepWidths | layPhoneScaleMin | layNarrowViewports | layOverlapMax | layEdgeBleedMin | layFoldCutMin | layTabletViewports
+  | layFadeClearMin | typoTrackingFloor | typoNegTrackingMinSize | typoCjkHeadingWeight | typoCjkWeightCountMax | typoWeightsLight | typoLightAccentRolesMax
+  | typoCompactMetaFloor | typoCompactMetaWeight | typoCompactBodyMin | typoProseMinSize | typoDisplaySize | typoDisplayMinPhone | typoHeroHeadline | typoHeroHeadlinePhone
+  | typoHeroLeading | typoHeadingLevelRatio | typoWideLayoutFrom | typoBodyLeadingFloor | typoBodyLeadingBand | typoArabicLeading | typoHebrewLeading | typoCjkBodyLeading
+  | typoWrapCheckWidths | typoCenteredHeadlineLines | typoPageTitleLines | typoCenteredBlockShare | typoLabelCentreOffset | feedNoSpinnerUnder | feedImageFadeAbout
+  | feedDailyUsesFrequent | feedFrequentMotionMax | feedPressHoverDuration | feedTooltipDuration | feedPopoverDuration | feedOverlayDuration | feedDataTransitionDuration
+  | feedRollingNumberMax | feedShowcaseEntrance | feedShowcaseStep | feedExitShorter | feedEntranceScaleMin | feedResizeDuration | feedPageSlideAbout | feedCrossFadeSum
+  | feedTransitionBlur | feedHoverMoveMax | feedPressScaleTactile | feedShowcasePhotoZoom | feedLoadEntrancesMax | feedEntranceRise | feedStaggerStep | feedStaggerGroupAbout
+  | feedBlankTextMax | feedScrollFreezeMax | feedAutoMotionPause | feedArrivalTintFade | formTouchFieldText | formOneColumnBelow | formRapidSubmitClicks
+  | formRangeMonthRows | xconComponentVariantsMax | dialogToastSeconds | dialogToastStackMax | affordButtonLabelWords | affordKeycapRadius | affordFlickVelocity
+  | affordDragDirectionPx | affordHoldConfirmSeconds | affordHoldSnapBackMs | emptyTourSteps | perfLcpSeconds | perfInpMs | perfClsMax | perfFieldPercentile
+  | perfMedianLoads | perfTransferFailKiB | perfTransferWarnKiB | perfScriptFailKiB | perfScriptWarnKiB | perfStyleFailKiB | perfStyleWarnKiB | perfImageQuality
+  | perfImageScaleMax | perfHeroImageKiB | perfPhotoKiB | perfHighPriorityImages | perfFontFilesMax | perfFrameMs | perfFpsMin | perfWebglContextsMax | perfPixelRatioMax
+  | perfSearchDebounceMs | methFirstActionSeconds | copyRepeatedStringFail | copyAmpersandLabelMax | copyHeadingWords | copyFaqQuestionChars | copyExclamationsGuarded
+  | copyRebuttalSections | copyFragmentHeadingsMax | copyContrastFramesMax | copySameLengthRun | copyCardBodySpread | dataHeadlineComparisonWords | dataAnnotationsMax
+  | dataAnnotationWords | dataSparklineHeight | dataTinyShare | dataDeltaCap | dataSmallBase | dataRelativeTimeDays | dataMutedDecimals | dataNearEqualSlices
+  | dataRateAxisRange | dataYTicks | dataXTicks | dataLineWidth | dataDayStepSpan | dataAreaFillAlpha | dataBarCapHeight | dataRankTrackHeight | dataMeterTicks
+  | dataMonitorFigures | dataMonitorViewport | dataLeadChartMargin | dataTooltipContributorsMax | dataBulletRanges | dataFlowStepsMax | dataPartPillHeight
+  | tableVirtualiseRows | tableVirtualiseTestRows | tableDomRowNodesMax | tableRankedListMax | tableSelectedRing | tableSelectedRingAlpha | navLabelWords
+  | navLabelLineWidth | navTabletWidths | navPhoneWidth | navScrollRestore | craftSideBarWidth | craftDiagramNodesMax | craftDiagramSpokesMax | craftDiagramLabelWords
+  | craftImageEdgeDelta | craftCutoutClipPoints | craftSvgScenePrimitives | craftSvgSceneSize | craftImageWashAlpha | craftImageOpacityMin | craftPhoneCropSafe
+  | depthSoftShadowAlphaMax | depthSoftShadowAlpha | depthModalDim | settingFieldBlobCount | settingFieldBlobBlur | settingFieldReach | settingGlassFill
+  | settingGlassFillDark | settingGlassBlur | settingPhotoBarOpacity | settingGradientHueSpan | settingShowcaseGradientStops | settingShowcaseGrain | settingAreaFill
+  | settingRadiusTagMedium | settingRadiusControlMedium | settingRadiusCardMedium | settingRadiusPanelMedium | settingRadiusControlSmall | settingRadiusCardSmall
+  | settingRadiusCardLarge | settingIconSizes | typoWeightsHeavy | settingIconStroke
   deriving DecidableEq
 
 structure Value where
@@ -535,17 +596,256 @@ def ValueId.get : ValueId → Value
   | .colorStrongTextShareMax => { q := .strongColourTextShare, scope := .appScreen, rel := .under, forms := [[5]], unit := "%", what := "texts of one window in the accent or a state colour" }
   | .colorAccentAreaShareMax => { q := .accentStateAreaShare, scope := .appScreen, rel := .under, forms := [[10]], unit := "%", what := "area of one window in the accent and the state colours, outside the brand's shell region" }
   | .craftMutedSaturationBand => { q := .mutedColourSaturation, scope := .any, rel := .between, forms := [[70, 85]], unit := "%", what := "saturation of a muted colour, as a share of full saturation" }
-  | .tableSelectedTint => { q := .selectedRowAccentTint, scope := .any, rel := .between, forms := [[10, 15]], unit := "%", what := "strength of the accent tint that fills a selected row" }
+  | .tableSelectedTint => { q := .selectedRowAccentTint, scope := .any, rel := .between, forms := [[6, 15]], unit := "%", what := "strength of the accent tint that fills a selected row" }
   | .colorSecondTextTier => { q := .secondTextTierOpacity, scope := .any, rel := .about, forms := [[70]], unit := "%", what := "strength of the second tier of text, as a share of the ink" }
   | .typoCapsSpacing => { q := .letterSpacingOfSpacedCapitals, scope := .any, rel := .between, forms := [[0, 5, 0, 10]], unit := "em", what := "letter spacing of small spaced capitals" }
   | .typoTightHeadingMin => { q := .tightHeadingSizeThreshold, scope := .any, rel := .atLeast, forms := [[24]], unit := "px", what := "size from which a heading takes a tighter letter spacing" }
   | .typoHeadingSpacing => { q := .letterSpacingOfLargeHeading, scope := .any, rel := .between, forms := [[0, 1, 0, 2]], unit := "em", what := "tightening of the letter spacing of a large heading" }
-  | .gestDividerStrength => { q := .separatorLineStrength, scope := .any, rel := .between, forms := [[8, 15]], unit := "%", what := "strength of a separating line, as a share of the ink" }
+  | .gestDividerStrength => { q := .separatorLineStrength, scope := .any, rel := .between, forms := [[6, 15]], unit := "%", what := "alpha of a divider or card hairline, as a share of the ink, on a fixed ground" }
   | .tableRowStandard => { q := .tableRowHeight, scope := .any, rel := .exactly, forms := [[48]], unit := "px", what := "height of a table row in the standard band" }
   | .tableRowDense => { q := .tableRowHeight, scope := .any, rel := .exactly, forms := [[40]], unit := "px", what := "height of a table row in the dense band", refines := some .tableRowStandard }
   | .tableCellPadding => { q := .tableCellPadding, scope := .any, rel := .exactly, forms := [[12, 16]], unit := "px", what := "padding of a table cell, vertical by horizontal" }
   | .spaceRadiusPaddingLimit => { q := .nestedRadiusPaddingLimit, scope := .any, rel := .atMost, forms := [[24]], unit := "px", what := "padding up to which a box inside a box takes its radius from its parent" }
   | .affordDisabledOpacity => { q := .disabledControlOpacity, scope := .any, rel := .about, forms := [[50]], unit := "%", what := "strength of a disabled control, as a share of its normal strength" }
+  | .a11yNamelessControls => { q := .namelessControls, scope := .any, rel := .exactly, forms := [[0]], unit := "", what := "controls with an empty accessible name, or clickable elements that are not native controls" }
+  | .a11yMissingAlternatives => { q := .missingTextAlternatives, scope := .any, rel := .exactly, forms := [[0]], unit := "", what := "informative images, charts or media items with no text alternative" }
+  | .a11yTopHeadingsPerPage => { q := .topLevelHeadingsPerPage, scope := .any, rel := .exactly, forms := [[1]], unit := "", what := "top-level headings on one page" }
+  | .a11yHeadingLevelStep => { q := .headingLevelStepDown, scope := .any, rel := .atMost, forms := [[1]], unit := "", what := "levels a heading may step down from the heading before it" }
+  | .a11yKeyboardWidths => { q := .keyboardReviewWidth, scope := .any, rel := .oneOf, forms := [[390, 1280]], unit := "px", what := "widths at which the keyboard path is walked" }
+  | .a11yTabindexMax => { q := .tabindexValue, scope := .any, rel := .atMost, forms := [[0]], unit := "", what := "highest tabindex a control may carry" }
+  | .a11yUnannouncedMessages => { q := .unannouncedMessages, scope := .any, rel := .exactly, forms := [[0]], unit := "", what := "messages that appear without moving focus and sit in no live region" }
+  | .a11yZoomLevel => { q := .browserZoomLevel, scope := .any, rel := .atLeast, forms := [[200]], unit := "%", what := "browser zoom at which all content and every control stay reachable" }
+  | .showFirstScreenSize => { q := .firstScreenViewport, scope := .page, rel := .exactly, forms := [[1440, 900]], unit := "px", what := "viewport at which the first screen of a showcase page is measured" }
+  | .showEmptyBandShare => { q := .emptyBandHeightShare, scope := .page, rel := .atMost, forms := [[25]], unit := "%", what := "height share of the largest empty band in the first screen of a showcase page" }
+  | .showHeroCentreOffset => { q := .heroTextCentreOffset, scope := .page, rel := .atMost, forms := [[5]], unit := "%", what := "offset of the text block centre from the visual centre in a split hero, as a share of the hero height" }
+  | .colorCommittedShare => { q := .dominantColourAreaShare, scope := .any, rel := .between, forms := [[30, 60]], unit := "%", what := "area share one saturated colour carries under the committed colour strategy" }
+  | .colorFullPaletteRoles => { q := .namedColourRoles, scope := .any, rel := .oneOf, forms := [[3, 4]], unit := "", what := "named colour roles under the full-palette colour strategy" }
+  | .colorEntityHuesMax => { q := .entityHueCount, scope := .any, rel := .atMost, forms := [[2]], unit := "", what := "entity hues under the entities value of the accent-hue setting" }
+  | .colorCategoryHuesMax => { q := .categoryHueCount, scope := .any, rel := .atMost, forms := [[4]], unit := "", what := "category hues under the categories value of the accent-hue setting" }
+  | .colorFieldBlobs => { q := .colourFieldBlobCount, scope := .any, rel := .oneOf, forms := [[2, 3]], unit := "", what := "blurred blobs of brand hues in a picked colour field" }
+  | .colorFieldBlurMin => { q := .colourFieldBlur, scope := .any, rel := .atLeast, forms := [[30]], unit := "px", what := "blur of each blob of a picked colour field" }
+  | .colorFieldReach => { q := .colourFieldReach, scope := .any, rel := .between, forms := [[40, 60]], unit := "%", what := "top share of the screen a picked colour field reaches before it fades" }
+  | .colorGreyNeutralSpreadDark => { q := .neutralGreyChannelSpread, scope := .any, rel := .atMost, forms := [[6]], unit := "", what := "spread between the three channels of a neutral grey on a dark ground, out of 255", refines := some .colorGreyNeutralSpreadLight }
+  | .colorGreyNeutralSpreadLight => { q := .neutralGreyChannelSpread, scope := .any, rel := .atMost, forms := [[10]], unit := "", what := "spread between the three channels of a neutral grey on a light ground, out of 255" }
+  | .colorNearBlackLightness => { q := .nearBlackGroundLightness, scope := .any, rel := .under, forms := [[10]], unit := "%", what := "lightness under which a ground counts as near-black for the cyan or neon check" }
+  | .spaceGridUnit => { q := .spacingGridUnit, scope := .any, rel := .exactly, forms := [[4]], unit := "px", what := "unit of which every margin, padding, gap and fixed height is a multiple" }
+  | .spaceScaleRequiredSteps => { q := .spacingScaleRequiredStep, scope := .any, rel := .oneOf, forms := [[4, 12]], unit := "px", what := "steps the one spacing scale must hold" }
+  | .spaceNudgeMax => { q := .controlInnerNudge, scope := .any, rel := .atMost, forms := [[2]], unit := "px", what := "off-grid nudge allowed inside a control" }
+  | .spaceNestedRadiusMin => { q := .nestedRadiusFloor, scope := .any, rel := .atLeast, forms := [[4]], unit := "px", what := "smallest radius of a box inside a padded box, unless zero by design" }
+  | .spaceTextInsetMin => { q := .textContainerInset, scope := .any, rel := .atLeast, forms := [[8]], unit := "px", what := "distance from text to the edge of its bordered or filled container" }
+  | .spaceTextInsetTarget => { q := .textContainerInset, scope := .any, rel := .between, forms := [[12, 16]], unit := "px", what := "target distance from text to the edge of its container", role := .target, refines := some .spaceTextInsetMin }
+  | .spaceWindowEdgeMin => { q := .textWindowEdge, scope := .any, rel := .atLeast, forms := [[16]], unit := "px", what := "distance from body text to the window edge" }
+  | .spaceWindowEdgePhone => { q := .textWindowEdge, scope := .phone, rel := .atLeast, forms := [[12]], unit := "px", what := "distance from body text to the window edge on a narrow window", refines := some .spaceWindowEdgeMin }
+  | .spacePhoneWidthMax => { q := .narrowWindowWidth, scope := .any, rel := .atMost, forms := [[480]], unit := "px", what := "window width at or under which the narrow window-edge floor applies" }
+  | .spaceSideMarginDelta => { q := .sideMarginDifference, scope := .any, rel := .atMost, forms := [[1]], unit := "px", what := "difference between the left and right content margins of a page" }
+  | .spaceMarginCheckWidths => { q := .marginCheckWidth, scope := .any, rel := .oneOf, forms := [[1440, 1024, 768, 390]], unit := "px", what := "window widths at which the side margins are compared" }
+  | .spaceDensityPanelPad => { q := .panelPadding, scope := .any, rel := .exactly, forms := [[16]], unit := "px", what := "padding of a side or compact panel in the standard density band" }
+  | .spaceDensityCardPad => { q := .cardPadding, scope := .any, rel := .between, forms := [[20, 24]], unit := "px", what := "padding of a card in the standard density band" }
+  | .spaceDensityPageEdge => { q := .pageEdgePadding, scope := .any, rel := .between, forms := [[24, 32]], unit := "px", what := "page edge padding in the standard density band" }
+  | .spaceDensitySectionGap => { q := .sectionGap, scope := .any, rel := .between, forms := [[32, 64]], unit := "px", what := "gap between sections in the standard density band" }
+  | .spaceDensityNavRow => { q := .navRowHeight, scope := .any, rel := .between, forms := [[32, 36]], unit := "px", what := "height of a navigation row in the standard density band" }
+  | .spaceDensityNavRowGap => { q := .navRowGap, scope := .any, rel := .exactly, forms := [[4]], unit := "px", what := "gap between navigation rows in the standard density band" }
+  | .spaceDensitySideBar => { q := .sideBarWidth, scope := .any, rel := .between, forms := [[240, 280]], unit := "px", what := "width of a side bar in the standard density band" }
+  | .spaceDensityTopBar => { q := .topBarHeight, scope := .any, rel := .between, forms := [[56, 64]], unit := "px", what := "height of a top bar in the standard density band" }
+  | .spaceSpaciousSectionGap => { q := .sectionGapSpacious, scope := .page, rel := .between, forms := [[80, 128]], unit := "px", what := "gap between sections in the spacious density band" }
+  | .spaceSpaciousCardPad => { q := .cardPaddingSpacious, scope := .page, rel := .between, forms := [[28, 32]], unit := "px", what := "padding of a card in the spacious density band" }
+  | .spaceSpaciousCardPadPhone => { q := .cardPaddingSpacious, scope := .phone, rel := .exactly, forms := [[24]], unit := "px", what := "padding of a card in the spacious density band on a phone", refines := some .spaceSpaciousCardPad }
+  | .spaceSpaciousHeadingGap => { q := .headingToContentGap, scope := .page, rel := .exactly, forms := [[48]], unit := "px", what := "gap from a heading to its content in the spacious density band" }
+  | .spaceSpaciousHeadingGapPhone => { q := .headingToContentGap, scope := .phone, rel := .exactly, forms := [[32]], unit := "px", what := "gap from a heading to its content in the spacious density band on a phone", refines := some .spaceSpaciousHeadingGap }
+  | .spaceSpaciousHeroGap => { q := .navToHeroGap, scope := .page, rel := .between, forms := [[96, 128]], unit := "px", what := "gap from the navigation to the hero headline in the spacious density band" }
+  | .spaceSpaciousHeroGapPhone => { q := .navToHeroGap, scope := .phone, rel := .between, forms := [[48, 64]], unit := "px", what := "gap from the navigation to the hero headline in the spacious density band on a phone", refines := some .spaceSpaciousHeroGap }
+  | .layShellWidth => { q := .appShellWidth, scope := .appScreen, rel := .between, forms := [[1440, 1600], [1440]], unit := "px", what := "width up to which the app shell fills the window" }
+  | .layWideCheckViewports => { q := .wideCheckViewportWidth, scope := .any, rel := .oneOf, forms := [[1920, 2560], [2560]], unit := "px", what := "wide window widths at which the app shell is checked" }
+  | .layFormPageCap => { q := .formPageWidthCap, scope := .appScreen, rel := .about, forms := [[1180]], unit := "px", what := "width cap of a settings page or a form page" }
+  | .layLabelEdgeRows => { q := .labelEdgeSampleRows, scope := .any, rel := .exactly, forms := [[5]], unit := "rows", what := "rows read to measure the left edge of the labels of a list or a navigation" }
+  | .layLabelEdgeSpread => { q := .labelEdgeSpread, scope := .any, rel := .atMost, forms := [[1]], unit := "px", what := "spread of the left edges of the labels of a list or a navigation" }
+  | .layTilesPerRow => { q := .tilesPerDesktopRow, scope := .any, rel := .between, forms := [[3, 4]], unit := "", what := "tiles in one row of tiles at desktop width" }
+  | .layTileHeightSpread => { q := .tileHeightSpread, scope := .any, rel := .atMost, forms := [[2]], unit := "px", what := "height difference between the tiles of one row" }
+  | .layTileFillMin => { q := .tileFillShare, scope := .any, rel := .atLeast, forms := [[60]], unit := "%", what := "content of the emptiest tile of a row as a share of the content of the fullest one" }
+  | .layTileColumnSteps => { q := .tileColumnSteps, scope := .any, rel := .oneOf, forms := [[2, 3]], unit := "", what := "columns of a row of tiles at the phone and tablet widths, before the full tile count" }
+  | .layTileStepWidths => { q := .tileStepWidths, scope := .any, rel := .oneOf, forms := [[375, 768, 1800]], unit := "px", what := "window widths at which a row of tiles steps its columns" }
+  | .layPhoneScaleMin => { q := .phoneContentScale, scope := .phone, rel := .atLeast, forms := [[1]], unit := "", what := "scale factor of content drawn on a phone; under it the layout is shrunk, not redrawn" }
+  | .layNarrowViewports => { q := .narrowCheckViewportWidth, scope := .any, rel := .oneOf, forms := [[390, 320]], unit := "px", what := "narrow window widths at which overlaps are checked" }
+  | .layOverlapMax => { q := .unintendedOverlapCount, scope := .any, rel := .exactly, forms := [[0]], unit := "", what := "unintended overlaps and horizontal overflows at any width" }
+  | .layEdgeBleedMin => { q := .edgeBleedMin, scope := .any, rel := .atLeast, forms := [[24]], unit := "px", what := "ground kept around a framed picture, or the depth of a cut that reads as a bleed" }
+  | .layFoldCutMin => { q := .foldCutMin, scope := .any, rel := .atLeast, forms := [[96]], unit := "px", what := "depth from which a box cut by the edge of the first screen reads as a bleed" }
+  | .layTabletViewports => { q := .tabletCheckViewport, scope := .any, rel := .oneOf, forms := [[820, 1180], [768, 1024]], unit := "px", what := "tablet windows at which the first screen is checked for cut boxes" }
+  | .layFadeClearMin => { q := .fadeSubjectClearance, scope := .any, rel := .atLeast, forms := [[64]], unit := "px", what := "distance of the subject from the end of a fade" }
+  | .typoTrackingFloor => { q := .letterSpacingTightestLimit, scope := .any, rel := .atLeast, forms := [[0, 4]], unit := "em", what := "tightest negative letter spacing any text may take" }
+  | .typoNegTrackingMinSize => { q := .negativeTrackingMinSize, scope := .any, rel := .atLeast, forms := [[16]], unit := "px", what := "smallest text size that may take a negative letter spacing" }
+  | .typoCjkHeadingWeight => { q := .cjkHeadingWeight, scope := .appScreen, rel := .exactly, forms := [[700]], unit := "", what := "weight a heading may take on a Chinese, Japanese or Korean screen" }
+  | .typoCjkWeightCountMax => { q := .cjkWeightCount, scope := .appScreen, rel := .atMost, forms := [[3]], unit := "", what := "weights in use on a Chinese, Japanese or Korean screen" }
+  | .typoWeightsLight => { q := .fontWeightsLightSetting, scope := .appScreen, rel := .oneOf, forms := [[400, 500], [600]], unit := "", what := "weights of the Light weight range: two weights, and one more on one role per screen" }
+  | .typoLightAccentRolesMax => { q := .lightAccentWeightRoles, scope := .appScreen, rel := .atMost, forms := [[1]], unit := "", what := "roles per screen that take the third weight in the Light weight range" }
+  | .typoCompactMetaFloor => { q := .compactMetaFloor, scope := .phone, rel := .atLeast, forms := [[11]], unit := "px", what := "smallest meta text on a phone in the Compact type size band" }
+  | .typoCompactMetaWeight => { q := .compactMetaWeight, scope := .phone, rel := .atLeast, forms := [[500]], unit := "", what := "weight of meta text set under the usual floor in the Compact band" }
+  | .typoCompactBodyMin => { q := .compactBodySize, scope := .phone, rel := .atLeast, forms := [[14]], unit := "px", what := "body text size on a phone in the Compact type size band" }
+  | .typoProseMinSize => { q := .proseBodySize, scope := .page, rel := .atLeast, forms := [[16]], unit := "px", what := "body size of prose on a reading or showcase page" }
+  | .typoDisplaySize => { q := .displayTextSize, scope := .page, rel := .between, forms := [[40, 96], [40], [96]], unit := "px", what := "size of display text on a showcase page, in the Standard showcase type scale" }
+  | .typoDisplayMinPhone => { q := .displayTextSizePhone, scope := .phone, rel := .atLeast, forms := [[32]], unit := "px", what := "smallest size of display text on a phone" }
+  | .typoHeroHeadline => { q := .heroHeadlineSize, scope := .page, rel := .between, forms := [[56, 72]], unit := "px", what := "hero headline size of a showcase page on desktop" }
+  | .typoHeroHeadlinePhone => { q := .heroHeadlineSizePhone, scope := .phone, rel := .between, forms := [[36, 44]], unit := "px", what := "hero headline size of a showcase page on a phone" }
+  | .typoHeroLeading => { q := .heroHeadlineLineHeight, scope := .page, rel := .between, forms := [[1, 2, 1, 8]], unit := "", what := "line height of a hero headline (1.02 to 1.08)" }
+  | .typoHeadingLevelRatio => { q := .headingLevelRatio, scope := .page, rel := .atLeast, forms := [[1, 3], [1, 2]], unit := "", what := "size ratio between two heading levels of a showcase page, on a wide window and below it" }
+  | .typoWideLayoutFrom => { q := .headingRatioBreakpoint, scope := .page, rel := .atLeast, forms := [[1024]], unit := "px", what := "window width from which heading levels take the larger ratio" }
+  | .typoBodyLeadingFloor => { q := .bodyLineHeightFloor, scope := .any, rel := .atLeast, forms := [[1, 3]], unit := "", what := "lowest line height of body text of two lines or more" }
+  | .typoBodyLeadingBand => { q := .bodyLineHeightBand, scope := .any, rel := .between, forms := [[1, 5, 1, 7]], unit := "", what := "line height of body text at a normal measure" }
+  | .typoArabicLeading => { q := .arabicLineHeight, scope := .any, rel := .between, forms := [[1, 6, 1, 8], [1, 3, 1, 4]], unit := "", what := "line height of Arabic body text, then of Arabic headings" }
+  | .typoHebrewLeading => { q := .hebrewLineHeight, scope := .any, rel := .between, forms := [[1, 15, 1, 25], [1, 5, 1, 6], [1, 7, 1, 9]], unit := "", what := "line height of Hebrew headings, of Hebrew body, and of Hebrew body with vowel points" }
+  | .typoCjkBodyLeading => { q := .cjkBodyLineHeight, scope := .any, rel := .between, forms := [[1, 5, 1, 7]], unit := "", what := "line height of Chinese, Japanese or Korean body text" }
+  | .typoWrapCheckWidths => { q := .wrapCheckViewportWidth, scope := .any, rel := .oneOf, forms := [[390, 768, 1280]], unit := "px", what := "window widths at which headings and paragraphs are checked for their wrap" }
+  | .typoCenteredHeadlineLines => { q := .centeredHeadlineLines, scope := .any, rel := .atMost, forms := [[2]], unit := "", what := "lines of a centred headline" }
+  | .typoPageTitleLines => { q := .pageTitleLines, scope := .any, rel := .atMost, forms := [[3]], unit := "", what := "lines of the page title at any width" }
+  | .typoCenteredBlockShare => { q := .centeredBlockWidthShare, scope := .any, rel := .atMost, forms := [[50]], unit := "%", what := "width of a centred block of text as a share of the content width" }
+  | .typoLabelCentreOffset => { q := .labelCentreOffset, scope := .any, rel := .atMost, forms := [[1]], unit := "px", what := "distance of the cap-height centre of a control label from the vertical centre of the control" }
+  | .feedNoSpinnerUnder => { q := .spinnerDelay, scope := .any, rel := .under, forms := [[300]], unit := "ms", what := "wait under which no spinner or shimmer shows" }
+  | .feedImageFadeAbout => { q := .imageFadeDuration, scope := .any, rel := .about, forms := [[200]], unit := "ms", what := "fade of an image that replaces its placeholder" }
+  | .feedDailyUsesFrequent => { q := .dailyUseCount, scope := .any, rel := .atLeast, forms := [[100]], unit := "", what := "times a day a motion is seen from which it may only step a colour" }
+  | .feedFrequentMotionMax => { q := .frequentMotionDuration, scope := .any, rel := .atMost, forms := [[150]], unit := "ms", what := "longest motion on an action seen tens of times a day" }
+  | .feedPressHoverDuration => { q := .pressHoverDuration, scope := .any, rel := .between, forms := [[100, 160]], unit := "ms", what := "duration of a press or hover change" }
+  | .feedTooltipDuration => { q := .tooltipDuration, scope := .any, rel := .between, forms := [[125, 200]], unit := "ms", what := "duration of a tooltip entrance" }
+  | .feedPopoverDuration => { q := .popoverDuration, scope := .any, rel := .between, forms := [[150, 250]], unit := "ms", what := "duration of a menu or popover entrance" }
+  | .feedOverlayDuration => { q := .overlayDuration, scope := .any, rel := .between, forms := [[200, 500]], unit := "ms", what := "duration of a modal, drawer, sheet or morph" }
+  | .feedDataTransitionDuration => { q := .dataTransitionDuration, scope := .any, rel := .between, forms := [[300, 450]], unit := "ms", what := "duration of a data transition after a filter or range change" }
+  | .feedRollingNumberMax => { q := .rollingNumberDuration, scope := .any, rel := .atMost, forms := [[500]], unit := "ms", what := "longest roll of a changing number" }
+  | .feedShowcaseEntrance => { q := .showcaseEntranceDuration, scope := .page, rel := .between, forms := [[500, 800]], unit := "ms", what := "duration of an authored entrance on a showcase page" }
+  | .feedShowcaseStep => { q := .showcaseEntranceStep, scope := .page, rel := .between, forms := [[100, 150]], unit := "ms", what := "step between the parts of an authored showcase entrance" }
+  | .feedExitShorter => { q := .exitDurationReduction, scope := .any, rel := .about, forms := [[20]], unit := "%", what := "how much shorter an exit runs than its entrance" }
+  | .feedEntranceScaleMin => { q := .entranceStartScale, scope := .any, rel := .atLeast, forms := [[85]], unit := "%", what := "scale at which an entrance may start" }
+  | .feedResizeDuration => { q := .resizeDuration, scope := .any, rel := .between, forms := [[150, 270]], unit := "ms", what := "duration of a resize, scaled with the distance" }
+  | .feedPageSlideAbout => { q := .pageSlideTravel, scope := .any, rel := .about, forms := [[60]], unit := "px", what := "travel of a page slide" }
+  | .feedCrossFadeSum => { q := .crossFadeOpacitySum, scope := .any, rel := .between, forms := [[95, 105]], unit := "%", what := "old plus new opacity during a cross-fade" }
+  | .feedTransitionBlur => { q := .transitionBlur, scope := .any, rel := .between, forms := [[2, 5]], unit := "px", what := "blur during a change, never at rest" }
+  | .feedHoverMoveMax => { q := .hoverMovement, scope := .any, rel := .atMost, forms := [[2]], unit := "px", what := "largest movement of an element on hover" }
+  | .feedPressScaleTactile => { q := .pressScale, scope := .any, rel := .between, forms := [[95, 98]], unit := "%", what := "scale of a pressed control when the tactile press setting is picked" }
+  | .feedShowcasePhotoZoom => { q := .hoverPhotoZoom, scope := .page, rel := .between, forms := [[102, 103]], unit := "%", what := "zoom of a linked photo on hover, showcase page, tactile setting" }
+  | .feedLoadEntrancesMax => { q := .loadEntrances, scope := .any, rel := .atMost, forms := [[1]], unit := "", what := "entrances on load" }
+  | .feedEntranceRise => { q := .entranceRise, scope := .any, rel := .between, forms := [[6, 20]], unit := "px", what := "rise of the one load entrance" }
+  | .feedStaggerStep => { q := .staggerStep, scope := .any, rel := .between, forms := [[30, 80]], unit := "ms", what := "delay between the items of a stagger" }
+  | .feedStaggerGroupAbout => { q := .staggerGroupDuration, scope := .any, rel := .about, forms := [[300]], unit := "ms", what := "time within which a staggered group ends" }
+  | .feedBlankTextMax => { q := .blankTextDelay, scope := .any, rel := .atMost, forms := [[700]], unit := "ms", what := "time after which no readable text is blank" }
+  | .feedScrollFreezeMax => { q := .transitionScrollFreeze, scope := .any, rel := .atMost, forms := [[400]], unit := "ms", what := "longest scroll freeze during a transition" }
+  | .feedAutoMotionPause => { q := .autoMotionDuration, scope := .any, rel := .atLeast, forms := [[5]], unit := "s", what := "length of content moving by itself from which it needs a pause" }
+  | .feedArrivalTintFade => { q := .arrivalTintFade, scope := .any, rel := .between, forms := [[1200, 1500]], unit := "ms", what := "fade of the tint on a row that arrives after load" }
+  | .formTouchFieldText => { q := .touchFieldTextSize, scope := .phone, rel := .atLeast, forms := [[16]], unit := "px", what := "text size of an input, select or textarea on a touch screen" }
+  | .formOneColumnBelow => { q := .singleColumnFormWidth, scope := .any, rel := .under, forms := [[640]], unit := "px", what := "viewport width under which a form is one column" }
+  | .formRapidSubmitClicks => { q := .rapidSubmitClicks, scope := .any, rel := .exactly, forms := [[10]], unit := "", what := "fast clicks on a submit that must send one request" }
+  | .formRangeMonthRows => { q := .rangePickerMonthRows, scope := .any, rel := .exactly, forms := [[6]], unit := "", what := "fixed rows of the month in a custom date range" }
+  | .xconComponentVariantsMax => { q := .componentVariantCount, scope := .any, rel := .atMost, forms := [[4]], unit := "", what := "variants of one component in the product before another needs a job of its own" }
+  | .dialogToastSeconds => { q := .toastVisibleTime, scope := .any, rel := .about, forms := [[4]], unit := "s", what := "time a toast with no action stays before it leaves on its own" }
+  | .dialogToastStackMax => { q := .toastStackCount, scope := .any, rel := .atMost, forms := [[3]], unit := "", what := "toasts stacked at once" }
+  | .affordButtonLabelWords => { q := .buttonLabelWords, scope := .any, rel := .between, forms := [[1, 5]], unit := "words", what := "words in a committing button label: a verb and its object" }
+  | .affordKeycapRadius => { q := .keycapRadius, scope := .any, rel := .between, forms := [[4, 6]], unit := "px", what := "corner radius of a keycap that shows a keyboard shortcut" }
+  | .affordFlickVelocity => { q := .flickDismissVelocity, scope := .any, rel := .about, forms := [[0, 11]], unit := "px/ms", what := "release speed above which a flick dismisses a short drag" }
+  | .affordDragDirectionPx => { q := .dragDirectionLockDistance, scope := .any, rel := .about, forms := [[10]], unit := "px", what := "pointer travel after which a drag picks its direction" }
+  | .affordHoldConfirmSeconds => { q := .holdToConfirmDuration, scope := .any, rel := .about, forms := [[2]], unit := "s", what := "time a hold-to-confirm takes to fill" }
+  | .affordHoldSnapBackMs => { q := .holdSnapBackDuration, scope := .any, rel := .about, forms := [[200]], unit := "ms", what := "time a released hold-to-confirm takes to snap back" }
+  | .emptyTourSteps => { q := .tourStepCount, scope := .any, rel := .between, forms := [[3, 7]], unit := "steps", what := "steps in an onboarding tour" }
+  | .perfLcpSeconds => { q := .largestContentfulPaint, scope := .any, rel := .atMost, forms := [[2, 5]], unit := "s", what := "largest contentful paint in the default budget" }
+  | .perfInpMs => { q := .interactionToNextPaint, scope := .any, rel := .atMost, forms := [[200]], unit := "ms", what := "interaction to next paint in the default budget" }
+  | .perfClsMax => { q := .cumulativeLayoutShift, scope := .any, rel := .atMost, forms := [[0, 1]], unit := "", what := "cumulative layout shift in the default budget" }
+  | .perfFieldPercentile => { q := .budgetFieldPercentile, scope := .any, rel := .exactly, forms := [[75]], unit := "percentile", what := "percentile of real visits at which the default budget is read" }
+  | .perfMedianLoads => { q := .budgetLabLoads, scope := .any, rel := .exactly, forms := [[3]], unit := "loads", what := "lab loads whose median gives one timing" }
+  | .perfTransferFailKiB => { q := .pageTransferSize, scope := .any, rel := .atMost, forms := [[3000]], unit := "KiB", what := "page transfer size above which the default budget fails" }
+  | .perfTransferWarnKiB => { q := .pageTransferSize, scope := .any, rel := .atMost, forms := [[1500]], unit := "KiB", what := "page transfer size above which the default budget warns", role := .target, refines := some .perfTransferFailKiB }
+  | .perfScriptFailKiB => { q := .parsedScriptSize, scope := .any, rel := .atMost, forms := [[900]], unit := "KiB", what := "parsed script size above which the default budget fails" }
+  | .perfScriptWarnKiB => { q := .parsedScriptSize, scope := .any, rel := .atMost, forms := [[450]], unit := "KiB", what := "parsed script size above which the default budget warns", role := .target, refines := some .perfScriptFailKiB }
+  | .perfStyleFailKiB => { q := .parsedStyleSize, scope := .any, rel := .atMost, forms := [[250]], unit := "KiB", what := "parsed style size above which the default budget fails" }
+  | .perfStyleWarnKiB => { q := .parsedStyleSize, scope := .any, rel := .atMost, forms := [[120]], unit := "KiB", what := "parsed style size above which the default budget warns", role := .target, refines := some .perfStyleFailKiB }
+  | .perfImageQuality => { q := .imageEncodeQuality, scope := .any, rel := .between, forms := [[80, 85]], unit := "%", what := "encode quality of a shipped AVIF or WebP image" }
+  | .perfImageScaleMax => { q := .imageFileToBoxRatio, scope := .any, rel := .atMost, forms := [[2]], unit := "×", what := "image file width against its shown width" }
+  | .perfHeroImageKiB => { q := .imageFileSize, scope := .any, rel := .under, forms := [[400]], unit := "KiB", what := "file size of a hero image" }
+  | .perfPhotoKiB => { q := .imageFileSize, scope := .any, rel := .under, forms := [[250]], unit := "KiB", what := "file size of a photo that is not the hero", refines := some .perfHeroImageKiB }
+  | .perfHighPriorityImages => { q := .highPriorityImageCount, scope := .any, rel := .exactly, forms := [[1]], unit := "", what := "images per page that carry fetchpriority high" }
+  | .perfFontFilesMax => { q := .fontFileCount, scope := .any, rel := .atMost, forms := [[4]], unit := "", what := "font files a page loads" }
+  | .perfFrameMs => { q := .animationFrameTime, scope := .any, rel := .atMost, forms := [[20]], unit := "ms", what := "time of one frame during an animation on a mid-range phone" }
+  | .perfFpsMin => { q := .animationFrameRate, scope := .any, rel := .atLeast, forms := [[50]], unit := "fps", what := "frame rate under which an effect is simplified" }
+  | .perfWebglContextsMax => { q := .webglContextCount, scope := .any, rel := .atMost, forms := [[4]], unit := "", what := "WebGL contexts live at once" }
+  | .perfPixelRatioMax => { q := .canvasPixelRatio, scope := .any, rel := .atMost, forms := [[2]], unit := "×", what := "pixel ratio a canvas effect renders at" }
+  | .perfSearchDebounceMs => { q := .searchDebounceDelay, scope := .any, rel := .about, forms := [[300]], unit := "ms", what := "pause in typing after which a search request goes out" }
+  | .methFirstActionSeconds => { q := .firstActionNameTime, scope := .any, rel := .atMost, forms := [[5]], unit := "s", what := "time a first-time viewer takes to name the first action" }
+  | .copyRepeatedStringFail => { q := .repeatedStringsPerCard, scope := .any, rel := .atLeast, forms := [[3]], unit := "", what := "times one visible string stands in one card that fails" }
+  | .copyAmpersandLabelMax => { q := .ampersandLabelLength, scope := .any, rel := .under, forms := [[20]], unit := "characters", what := "label length under which an ampersand may stand for and" }
+  | .copyHeadingWords => { q := .sectionHeadingWords, scope := .any, rel := .between, forms := [[1, 6]], unit := "words", what := "words in a section heading" }
+  | .copyFaqQuestionChars => { q := .faqQuestionLength, scope := .any, rel := .atMost, forms := [[60]], unit := "characters", what := "length of an FAQ question" }
+  | .copyExclamationsGuarded => { q := .guardedExclamations, scope := .any, rel := .exactly, forms := [[0]], unit := "", what := "exclamation marks on errors, money, forms and done states" }
+  | .copyRebuttalSections => { q := .rebuttalEndedSections, scope := .any, rel := .atLeast, forms := [[3]], unit := "sections", what := "sections ending on a short rebuttal that flag" }
+  | .copyFragmentHeadingsMax => { q := .twoFragmentHeadings, scope := .any, rel := .atMost, forms := [[1]], unit := "", what := "headings of two fragments per page" }
+  | .copyContrastFramesMax => { q := .contrastFrames, scope := .any, rel := .atMost, forms := [[1]], unit := "", what := "contrast frames per surface, their substitutes counted" }
+  | .copySameLengthRun => { q := .sameLengthSentenceRun, scope := .any, rel := .atLeast, forms := [[5]], unit := "sentences", what := "run of sentences of one length that flags" }
+  | .copyCardBodySpread => { q := .cardBodyLengthSpread, scope := .any, rel := .under, forms := [[20]], unit := "%", what := "spread of card body lengths under which the bodies read as one length" }
+  | .dataHeadlineComparisonWords => { q := .headlineComparisonWords, scope := .any, rel := .atMost, forms := [[2]], unit := "words", what := "words of the one comparison a headline figure carries" }
+  | .dataAnnotationsMax => { q := .chartAnnotations, scope := .any, rel := .atMost, forms := [[5]], unit := "", what := "event annotations on one chart" }
+  | .dataAnnotationWords => { q := .annotationWords, scope := .any, rel := .between, forms := [[2, 3]], unit := "words", what := "words of one chart annotation" }
+  | .dataSparklineHeight => { q := .sparklineHeight, scope := .any, rel := .between, forms := [[24, 40]], unit := "px", what := "height of a sparkline" }
+  | .dataTinyShare => { q := .tinyShareBound, scope := .any, rel := .under, forms := [[0, 1]], unit := "%", what := "bound under which a real tiny share reads as under it" }
+  | .dataDeltaCap => { q := .percentChangeCap, scope := .any, rel := .atMost, forms := [[999]], unit := "%", what := "percentage change shown before it caps" }
+  | .dataSmallBase => { q := .smallChangeBase, scope := .any, rel := .under, forms := [[5]], unit := "", what := "base under which a change also shows its earlier value" }
+  | .dataRelativeTimeDays => { q := .relativeTimeSpan, scope := .any, rel := .atMost, forms := [[7]], unit := "days", what := "age up to which a time reads as relative" }
+  | .dataMutedDecimals => { q := .mutedDecimalScale, scope := .any, rel := .between, forms := [[0, 6, 0, 7]], unit := "", what := "size of muted decimals as a share of the figure size, when the record picks them" }
+  | .dataNearEqualSlices => { q := .nearEqualSlices, scope := .any, rel := .between, forms := [[2, 3]], unit := "", what := "near-equal parts of a share that become one segmented bar" }
+  | .dataRateAxisRange => { q := .boundedAxisRange, scope := .any, rel := .between, forms := [[0, 100]], unit := "%", what := "axis range of a bounded figure such as a rate" }
+  | .dataYTicks => { q := .yAxisTicks, scope := .any, rel := .between, forms := [[4, 5]], unit := "", what := "round ticks on the y axis" }
+  | .dataXTicks => { q := .xAxisTicks, scope := .any, rel := .between, forms := [[5, 7]], unit := "", what := "ticks on the x axis" }
+  | .dataLineWidth => { q := .chartLineWidth, scope := .any, rel := .between, forms := [[1, 5, 2]], unit := "px", what := "stroke width of a chart line" }
+  | .dataDayStepSpan => { q := .dailyStepSpan, scope := .any, rel := .about, forms := [[120]], unit := "days", what := "span up to which a time chart steps by days" }
+  | .dataAreaFillAlpha => { q := .areaFillAlpha, scope := .any, rel := .between, forms := [[10, 15]], unit := "%", what := "flat fill under an area chart, when the record picks it" }
+  | .dataBarCapHeight => { q := .barCapHeight, scope := .any, rel := .between, forms := [[3, 4]], unit := "px", what := "solid cap on a pale bar, when the record picks the data hue" }
+  | .dataRankTrackHeight => { q := .rankTrackHeight, scope := .any, rel := .exactly, forms := [[3]], unit := "px", what := "share track along the bottom edge of a ranked row" }
+  | .dataMeterTicks => { q := .meterTickCount, scope := .any, rel := .between, forms := [[50, 70]], unit := "", what := "thin ticks of a ticked meter, when the record picks it" }
+  | .dataMonitorFigures => { q := .monitorHeadlineFigures, scope := .any, rel := .between, forms := [[3, 6]], unit := "", what := "figures that answer the question of a monitoring screen" }
+  | .dataMonitorViewport => { q := .monitorViewport, scope := .any, rel := .exactly, forms := [[1440, 900]], unit := "px", what := "window size in which headline figures and the problem view fit" }
+  | .dataLeadChartMargin => { q := .leadChartAreaMargin, scope := .any, rel := .atLeast, forms := [[20]], unit := "%", what := "area by which the largest chart exceeds the next" }
+  | .dataTooltipContributorsMax => { q := .tooltipContributors, scope := .any, rel := .atMost, forms := [[5]], unit := "", what := "contributors listed in a breakdown tooltip before Other" }
+  | .dataBulletRanges => { q := .bulletGraphRanges, scope := .any, rel := .between, forms := [[2, 5]], unit := "", what := "grey ranges behind a bullet graph" }
+  | .dataFlowStepsMax => { q := .flowSteps, scope := .any, rel := .atMost, forms := [[5]], unit := "", what := "steps of a step flow chart" }
+  | .dataPartPillHeight => { q := .partPillHeight, scope := .any, rel := .between, forms := [[8, 10]], unit := "px", what := "height of a row of pills sized by share" }
+  | .tableVirtualiseRows => { q := .virtualiseListRows, scope := .any, rel := .between, forms := [[50, 1000]], unit := "rows", what := "list length from which a list renders only what is visible or pages" }
+  | .tableVirtualiseTestRows => { q := .virtualiseTestRows, scope := .any, rel := .exactly, forms := [[1000]], unit := "rows", what := "rows loaded to test a long list" }
+  | .tableDomRowNodesMax => { q := .renderedRowNodes, scope := .any, rel := .atMost, forms := [[100]], unit := "", what := "row nodes in the page when a long list is loaded" }
+  | .tableRankedListMax => { q := .rankedListRows, scope := .any, rel := .atMost, forms := [[10]], unit := "rows", what := "rows of a ranked list before Show more" }
+  | .tableSelectedRing => { q := .selectedRingWidth, scope := .any, rel := .exactly, forms := [[1]], unit := "px", what := "width of the ring of a selected row or tile" }
+  | .tableSelectedRingAlpha => { q := .selectedRingAlpha, scope := .any, rel := .about, forms := [[20]], unit := "%", what := "strength of the accent ring of a selected row or tile" }
+  | .navLabelWords => { q := .topLevelLabelWords, scope := .any, rel := .exactly, forms := [[1]], unit := "words", what := "words of a top-level navigation label" }
+  | .navLabelLineWidth => { q := .navLabelCheckWidth, scope := .any, rel := .exactly, forms := [[1024]], unit := "px", what := "window width at which every top-level label stays on one line" }
+  | .navTabletWidths => { q := .collapsedNavCheckWidths, scope := .any, rel := .oneOf, forms := [[768, 820]], unit := "px", what := "window widths at which a collapsed header is checked" }
+  | .navPhoneWidth => { q := .phoneNavCheckWidth, scope := .any, rel := .exactly, forms := [[375]], unit := "px", what := "window width at which no navigation or tab row scrolls sideways" }
+  | .navScrollRestore => { q := .scrollRestoreTolerance, scope := .any, rel := .atMost, forms := [[8]], unit := "px", what := "distance from its scroll position at which a list returns after a detail closes" }
+  | .craftSideBarWidth => { q := .sideBarWidthOnBox, scope := .any, rel := .atLeast, forms := [[3]], unit := "px", what := "width from which a one-sided bar down a box is the side-bar mark" }
+  | .craftDiagramNodesMax => { q := .diagramNodeCount, scope := .any, rel := .atMost, forms := [[12]], unit := "", what := "nodes in an explaining diagram" }
+  | .craftDiagramSpokesMax => { q := .diagramSpokeCount, scope := .any, rel := .atMost, forms := [[8]], unit := "", what := "spokes of an explaining diagram" }
+  | .craftDiagramLabelWords => { q := .diagramLabelWords, scope := .any, rel := .between, forms := [[1, 3]], unit := "", what := "words in one label of an explaining diagram" }
+  | .craftImageEdgeDelta => { q := .imageEdgeChannelDelta, scope := .any, rel := .atMost, forms := [[8]], unit := "", what := "difference per colour channel between an unmasked image edge and the page ground" }
+  | .craftCutoutClipPoints => { q := .cutoutClipPathPoints, scope := .any, rel := .atMost, forms := [[8]], unit := "", what := "points of a clip-path that cuts a picture out" }
+  | .craftSvgScenePrimitives => { q := .svgScenePrimitives, scope := .any, rel := .under, forms := [[5]], unit := "", what := "SVG primitives of a drawn scene wider than the size floor" }
+  | .craftSvgSceneSize => { q := .svgSceneSizeFloor, scope := .any, rel := .atLeast, forms := [[64]], unit := "px", what := "rendered size from which a drawn SVG scene counts as a clip-art scene" }
+  | .craftImageWashAlpha => { q := .imageWashAlpha, scope := .any, rel := .under, forms := [[0, 9]], unit := "", what := "alpha of a wash laid over an image" }
+  | .craftImageOpacityMin => { q := .imageOpacity, scope := .any, rel := .atLeast, forms := [[0, 1]], unit := "", what := "opacity of any image on a page" }
+  | .craftPhoneCropSafe => { q := .phoneCropSafeWidth, scope := .any, rel := .exactly, forms := [[342, 390]], unit := "px", what := "middle width of a phone screen that holds the subject of a full-bleed photo with words" }
+  | .depthSoftShadowAlphaMax => { q := .softShadowLayerAlpha, scope := .any, rel := .atMost, forms := [[12]], unit := "%", what := "alpha of one layer of a soft shadow on a light ground, flag line" }
+  | .depthSoftShadowAlpha => { q := .softShadowLayerAlpha, scope := .any, rel := .between, forms := [[5, 8]], unit := "%", what := "alpha of one layer of a soft shadow on a light ground", refines := some .depthSoftShadowAlphaMax }
+  | .depthModalDim => { q := .modalBackdropDim, scope := .any, rel := .between, forms := [[35, 45]], unit := "%", what := "strength of the one flat dim behind a modal" }
+  | .settingFieldBlobCount => { q := .colourFieldBlobCount, scope := .any, rel := .between, forms := [[2, 3]], unit := "", what := "blurred blobs of a picked colour field", refines := some .colorFieldBlobs }
+  | .settingFieldBlobBlur => { q := .colourFieldBlobBlur, scope := .any, rel := .atLeast, forms := [[30]], unit := "px", what := "blur of the blobs of a picked colour field" }
+  | .settingFieldReach => { q := .colourFieldReach, scope := .any, rel := .between, forms := [[40, 60]], unit := "%", what := "share of the screen height, from the top, that a picked colour field covers" }
+  | .settingGlassFill => { q := .glassFillLight, scope := .any, rel := .between, forms := [[55, 70]], unit := "%", what := "white fill of a picked frosted card in a light look" }
+  | .settingGlassFillDark => { q := .glassFillDark, scope := .any, rel := .about, forms := [[45]], unit := "%", what := "fill of a picked frosted card in a dark look" }
+  | .settingGlassBlur => { q := .glassBackdropBlur, scope := .any, rel := .between, forms := [[20, 30]], unit := "px", what := "backdrop blur of a picked frosted card" }
+  | .settingPhotoBarOpacity => { q := .photoBarOpacity, scope := .any, rel := .atLeast, forms := [[70]], unit := "%", what := "opacity of a dark frosted bar that carries text on a photo" }
+  | .settingGradientHueSpan => { q := .gradientHueSpan, scope := .appScreen, rel := .atMost, forms := [[30]], unit := "°", what := "hue distance between the stops of a picked signature gradient" }
+  | .settingShowcaseGradientStops => { q := .showcaseGradientStops, scope := .any, rel := .between, forms := [[4, 6]], unit := "", what := "stops of a picked radial showcase gradient" }
+  | .settingShowcaseGrain => { q := .showcaseGrain, scope := .any, rel := .between, forms := [[4, 10]], unit := "%", what := "strength of the still grain over a picked showcase gradient on dark" }
+  | .settingAreaFill => { q := .areaChartFill, scope := .any, rel := .between, forms := [[10, 15]], unit := "%", what := "strength of the flat fill under the line of a picked area chart" }
+  | .settingRadiusTagMedium => { q := .radiusTagMediumScale, scope := .any, rel := .between, forms := [[4, 6]], unit := "px", what := "radius of a tag in the medium radius scale" }
+  | .settingRadiusControlMedium => { q := .radiusControlMediumScale, scope := .any, rel := .between, forms := [[8, 10]], unit := "px", what := "radius of a control in the medium radius scale" }
+  | .settingRadiusCardMedium => { q := .radiusCardMediumScale, scope := .any, rel := .between, forms := [[12, 16]], unit := "px", what := "radius of a card in the medium radius scale" }
+  | .settingRadiusPanelMedium => { q := .radiusPanelMediumScale, scope := .any, rel := .between, forms := [[14, 20]], unit := "px", what := "radius of a panel in the medium radius scale" }
+  | .settingRadiusControlSmall => { q := .radiusControlSmallScale, scope := .any, rel := .between, forms := [[4, 6]], unit := "px", what := "radius of a control in the small radius scale" }
+  | .settingRadiusCardSmall => { q := .radiusCardSmallScale, scope := .any, rel := .between, forms := [[6, 8]], unit := "px", what := "radius of a card in the small radius scale" }
+  | .settingRadiusCardLarge => { q := .radiusCardLargeScale, scope := .any, rel := .between, forms := [[20, 30]], unit := "px", what := "radius of a card in the large radius scale" }
+  | .settingIconSizes => { q := .iconRenderedSizeSet, scope := .any, rel := .oneOf, forms := [[16, 20, 24, 28, 32, 40, 48]], unit := "px", what := "rendered icon sizes when the record names an icon set" }
+  | .typoWeightsHeavy => { q := .fontWeightsHeavySetting, scope := .appScreen, rel := .oneOf, forms := [[400, 500], [700]], unit := "", what := "weights of the Heavy weight range: two weights for text, and one for headings" }
+  | .settingIconStroke => { q := .iconStrokeSetting, scope := .any, rel := .between, forms := [[1, 5, 2]], unit := "px", what := "the one icon stroke width the record names for the whole product" }
 
 def ValueId.all : List ValueId := [
   .affordTopCompetitors, .affordStagedReleaseCycles, .affordNonHoverDifferentiators, .affordStyleDimensionsDiffer, .affordStyleDimensionsDifferTarget, .affordStateChannelsTarget,
@@ -624,7 +924,246 @@ def ValueId.all : List ValueId := [
   .tableRowDense,
   .tableCellPadding,
   .spaceRadiusPaddingLimit,
-  .affordDisabledOpacity
+  .affordDisabledOpacity,
+  .a11yNamelessControls,
+  .a11yMissingAlternatives,
+  .a11yTopHeadingsPerPage,
+  .a11yHeadingLevelStep,
+  .a11yKeyboardWidths,
+  .a11yTabindexMax,
+  .a11yUnannouncedMessages,
+  .a11yZoomLevel,
+  .showFirstScreenSize,
+  .showEmptyBandShare,
+  .showHeroCentreOffset,
+  .colorCommittedShare,
+  .colorFullPaletteRoles,
+  .colorEntityHuesMax,
+  .colorCategoryHuesMax,
+  .colorFieldBlobs,
+  .colorFieldBlurMin,
+  .colorFieldReach,
+  .colorGreyNeutralSpreadDark,
+  .colorGreyNeutralSpreadLight,
+  .colorNearBlackLightness,
+  .spaceGridUnit,
+  .spaceScaleRequiredSteps,
+  .spaceNudgeMax,
+  .spaceNestedRadiusMin,
+  .spaceTextInsetMin,
+  .spaceTextInsetTarget,
+  .spaceWindowEdgeMin,
+  .spaceWindowEdgePhone,
+  .spacePhoneWidthMax,
+  .spaceSideMarginDelta,
+  .spaceMarginCheckWidths,
+  .spaceDensityPanelPad,
+  .spaceDensityCardPad,
+  .spaceDensityPageEdge,
+  .spaceDensitySectionGap,
+  .spaceDensityNavRow,
+  .spaceDensityNavRowGap,
+  .spaceDensitySideBar,
+  .spaceDensityTopBar,
+  .spaceSpaciousSectionGap,
+  .spaceSpaciousCardPad,
+  .spaceSpaciousCardPadPhone,
+  .spaceSpaciousHeadingGap,
+  .spaceSpaciousHeadingGapPhone,
+  .spaceSpaciousHeroGap,
+  .spaceSpaciousHeroGapPhone,
+  .layShellWidth,
+  .layWideCheckViewports,
+  .layFormPageCap,
+  .layLabelEdgeRows,
+  .layLabelEdgeSpread,
+  .layTilesPerRow,
+  .layTileHeightSpread,
+  .layTileFillMin,
+  .layTileColumnSteps,
+  .layTileStepWidths,
+  .layPhoneScaleMin,
+  .layNarrowViewports,
+  .layOverlapMax,
+  .layEdgeBleedMin,
+  .layFoldCutMin,
+  .layTabletViewports,
+  .layFadeClearMin,
+  .typoTrackingFloor,
+  .typoNegTrackingMinSize,
+  .typoCjkHeadingWeight,
+  .typoCjkWeightCountMax,
+  .typoWeightsLight,
+  .typoLightAccentRolesMax,
+  .typoCompactMetaFloor,
+  .typoCompactMetaWeight,
+  .typoCompactBodyMin,
+  .typoProseMinSize,
+  .typoDisplaySize,
+  .typoDisplayMinPhone,
+  .typoHeroHeadline,
+  .typoHeroHeadlinePhone,
+  .typoHeroLeading,
+  .typoHeadingLevelRatio,
+  .typoWideLayoutFrom,
+  .typoBodyLeadingFloor,
+  .typoBodyLeadingBand,
+  .typoArabicLeading,
+  .typoHebrewLeading,
+  .typoCjkBodyLeading,
+  .typoWrapCheckWidths,
+  .typoCenteredHeadlineLines,
+  .typoPageTitleLines,
+  .typoCenteredBlockShare,
+  .typoLabelCentreOffset,
+  .feedNoSpinnerUnder,
+  .feedImageFadeAbout,
+  .feedDailyUsesFrequent,
+  .feedFrequentMotionMax,
+  .feedPressHoverDuration,
+  .feedTooltipDuration,
+  .feedPopoverDuration,
+  .feedOverlayDuration,
+  .feedDataTransitionDuration,
+  .feedRollingNumberMax,
+  .feedShowcaseEntrance,
+  .feedShowcaseStep,
+  .feedExitShorter,
+  .feedEntranceScaleMin,
+  .feedResizeDuration,
+  .feedPageSlideAbout,
+  .feedCrossFadeSum,
+  .feedTransitionBlur,
+  .feedHoverMoveMax,
+  .feedPressScaleTactile,
+  .feedShowcasePhotoZoom,
+  .feedLoadEntrancesMax,
+  .feedEntranceRise,
+  .feedStaggerStep,
+  .feedStaggerGroupAbout,
+  .feedBlankTextMax,
+  .feedScrollFreezeMax,
+  .feedAutoMotionPause,
+  .feedArrivalTintFade,
+  .formTouchFieldText,
+  .formOneColumnBelow,
+  .formRapidSubmitClicks,
+  .formRangeMonthRows,
+  .xconComponentVariantsMax,
+  .dialogToastSeconds,
+  .dialogToastStackMax,
+  .affordButtonLabelWords,
+  .affordKeycapRadius,
+  .affordFlickVelocity,
+  .affordDragDirectionPx,
+  .affordHoldConfirmSeconds,
+  .affordHoldSnapBackMs,
+  .emptyTourSteps,
+  .perfLcpSeconds,
+  .perfInpMs,
+  .perfClsMax,
+  .perfFieldPercentile,
+  .perfMedianLoads,
+  .perfTransferFailKiB,
+  .perfTransferWarnKiB,
+  .perfScriptFailKiB,
+  .perfScriptWarnKiB,
+  .perfStyleFailKiB,
+  .perfStyleWarnKiB,
+  .perfImageQuality,
+  .perfImageScaleMax,
+  .perfHeroImageKiB,
+  .perfPhotoKiB,
+  .perfHighPriorityImages,
+  .perfFontFilesMax,
+  .perfFrameMs,
+  .perfFpsMin,
+  .perfWebglContextsMax,
+  .perfPixelRatioMax,
+  .perfSearchDebounceMs,
+  .methFirstActionSeconds,
+  .copyRepeatedStringFail,
+  .copyAmpersandLabelMax,
+  .copyHeadingWords,
+  .copyFaqQuestionChars,
+  .copyExclamationsGuarded,
+  .copyRebuttalSections,
+  .copyFragmentHeadingsMax,
+  .copyContrastFramesMax,
+  .copySameLengthRun,
+  .copyCardBodySpread,
+  .dataHeadlineComparisonWords,
+  .dataAnnotationsMax,
+  .dataAnnotationWords,
+  .dataSparklineHeight,
+  .dataTinyShare,
+  .dataDeltaCap,
+  .dataSmallBase,
+  .dataRelativeTimeDays,
+  .dataMutedDecimals,
+  .dataNearEqualSlices,
+  .dataRateAxisRange,
+  .dataYTicks,
+  .dataXTicks,
+  .dataLineWidth,
+  .dataDayStepSpan,
+  .dataAreaFillAlpha,
+  .dataBarCapHeight,
+  .dataRankTrackHeight,
+  .dataMeterTicks,
+  .dataMonitorFigures,
+  .dataMonitorViewport,
+  .dataLeadChartMargin,
+  .dataTooltipContributorsMax,
+  .dataBulletRanges,
+  .dataFlowStepsMax,
+  .dataPartPillHeight,
+  .tableVirtualiseRows,
+  .tableVirtualiseTestRows,
+  .tableDomRowNodesMax,
+  .tableRankedListMax,
+  .tableSelectedRing,
+  .tableSelectedRingAlpha,
+  .navLabelWords,
+  .navLabelLineWidth,
+  .navTabletWidths,
+  .navPhoneWidth,
+  .navScrollRestore,
+  .craftSideBarWidth,
+  .craftDiagramNodesMax,
+  .craftDiagramSpokesMax,
+  .craftDiagramLabelWords,
+  .craftImageEdgeDelta,
+  .craftCutoutClipPoints,
+  .craftSvgScenePrimitives,
+  .craftSvgSceneSize,
+  .craftImageWashAlpha,
+  .craftImageOpacityMin,
+  .craftPhoneCropSafe,
+  .depthSoftShadowAlphaMax,
+  .depthSoftShadowAlpha,
+  .depthModalDim,
+  .settingFieldBlobCount,
+  .settingFieldBlobBlur,
+  .settingFieldReach,
+  .settingGlassFill,
+  .settingGlassFillDark,
+  .settingGlassBlur,
+  .settingPhotoBarOpacity,
+  .settingGradientHueSpan,
+  .settingShowcaseGradientStops,
+  .settingShowcaseGrain,
+  .settingAreaFill,
+  .settingRadiusTagMedium,
+  .settingRadiusControlMedium,
+  .settingRadiusCardMedium,
+  .settingRadiusPanelMedium,
+  .settingRadiusControlSmall,
+  .settingRadiusCardSmall,
+  .settingRadiusCardLarge,
+  .settingIconSizes,
+  .typoWeightsHeavy,
+  .settingIconStroke
 ]
 
 end DesignRules

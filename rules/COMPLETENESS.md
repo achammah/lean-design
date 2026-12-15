@@ -32,7 +32,7 @@ Progressive Disclosure → DENS-1 · Visibility → DENS-5 · Kitchen-Sink Visib
 - Preattentive mechanism over symptom (DI flagged) → DATA-1 + METH-5.
 - Aesthetics-mask-defects reviewer warning (LU flagged) → CRAFT-2/METH-2, wired into the assessor.
 - Peak-weighting over severity-averaging (LU flagged) → FEED-6 + METH-4.
-- Overlay collision (owner feedback; no book states it) → DLG-7 [derived].
-- The marks of a default, generated look (owner feedback and design practice; no book states them as a set) → CRAFT-11/12/13, COLOR-10/11, TYPE-8, HIER-12, LAY-11, COPY-6/7, DATA-11/12, FEED-9 [derived].
+- Overlay collision (feedback from the person who picked the look; no book states it) → DLG-7 [derived].
+- The marks of a default, generated look (feedback from the person who picked the look, and design practice; no book states them as a set) → CRAFT-11/12/13, COLOR-10/11, TYPE-8, HIER-12, LAY-11, COPY-6/7, DATA-11/12, FEED-9 [derived].
 
 **Verdict: complete.** 207 extract principles/entries mapped; 1 scoped out-of-rubric with rationale (Most Average Facial Appearance — marketing imagery, not interface craft) and preserved by reference; all merges kept every distinct objective test and citation.

@@ -127,17 +127,17 @@ def FORM_4 : Rule := {
   title := "Hints and prompts that survive typing"
   sections := [
     { kind := .rule, label := "Rule.",
-      head := [.text " Fields whose content/format isn't obvious get a small hint OUTSIDE the empty control (", .val .formHintSizeGap 0 [.sep "≥", .num 0, .sep "pt"], .text " smaller than the label, never ", .val .formHintSizeGapNever 0 [.num 0, .sep "pt"], .text "); placeholder prompts sit where the user types but never serve as the field's ONLY identity — a floating or static label persists after fill."] },
+      head := [.text " Fields whose content/format isn't obvious get a small hint OUTSIDE the empty control (", .val .formHintSizeGap 0 [.sep "≥", .num 0, .sep "pt"], .text " smaller than the label, never ", .val .formHintSizeGapNever 0 [.num 0, .sep "pt"], .text "); a placeholder shows an example value where the user types, never an instruction, and never serves as the field's ONLY identity — a floating or static label persists after fill."] },
     { kind := .grounding, label := "Grounding.",
       lines := [
       .bullet [.text "Designing Interfaces (Input Hints, p.489).; sizing: make the hint font about two points smaller than the label's, since one point looks like a mistake; and the external hint leaves the control blank, so the user must consider the question and cannot skip a field that looks filled in."],
       .bullet [.text "Designing Interfaces (Input Prompt, p.494): but it vanishes on focus, so identity needs a label; floating labels stay on screen after focus (p.495): the vanishing-identity problem was \"formerly a huge drawback of input prompts.\""] ] },
     { kind := .test, label := "Objective test.",
-      head := [.text " Hint font ≤ (label − ", .val .formHintSizeGap 0 [.num 0, .sep "pt"], .text "), positioned outside the control; the field itself renders visibly empty (no simulated pre-fill inside the box). For any field identified by placeholder alone: after filling, can the user still tell what the field was without deleting their entry? No = fail; pass requires a floating label or an adjacent static label."] },
+      head := [.text " Hint font ≤ (label − ", .val .formHintSizeGap 0 [.num 0, .sep "pt"], .text "), positioned outside the control; the field itself renders visibly empty (no simulated pre-fill inside the box). For any field identified by placeholder alone: after filling, can the user still tell what the field was without deleting their entry? No = fail; pass requires a floating label or an adjacent static label. Placeholder wording: read each placeholder; a verb phrase (\"Enter your email\") = flag; an example value (\"name@company.com\") passes."] },
     { kind := .wrong, label := "✗ WRONG.",
-      head := [.text " A hint at label size sitting inside the box (reads pre-filled, gets skipped); \"Enter your phone number\" as placeholder-only identity, unrecoverable once typed over."] },
+      head := [.text " A hint at label size sitting inside the box (reads pre-filled, gets skipped); \"Enter your phone number\" as placeholder-only identity, unrecoverable once typed over. Placeholder \"Enter your email address\"."] },
     { kind := .right, label := "✓ RIGHT.",
-      head := [.text " A small grey example two points under the label size, box visibly empty; \"Phone number (optional)\" floating up to a small persistent position on focus so the user can still refer to it without having to remember it."] },
+      head := [.text " A small grey example two points under the label size, box visibly empty; \"Phone number (optional)\" floating up to a small persistent position on focus so the user can still refer to it without having to remember it. Label \"Email\", placeholder \"name@company.com\"."] },
     { kind := .crop, label := "Crop.",
       head := [.text " DI-22."] },
     { kind := .score, label := "Score (0–10).",
@@ -150,7 +150,7 @@ def FORM_4 : Rule := {
       .rung false 7 "7" [.text " — + hints appear only where the label alone is genuinely insufficient, never a decorative repeat of the label ", .source "*(Designing Interfaces p.489)*", .text "."],
       .rung false 8 "8" [.text " — + the floating-label transition is smooth and the persisted label legible at small size ", .source "*(Designing Interfaces p.494–495)*", .text "."],
       .rung false 9 "9" [.text " — + hints appear conditionally/dynamically only when a rule is actually unmet, not permanently displayed ", .source "*(Designing Interfaces — Yelp password hint, Fig. 10-17)*", .text "."],
-      .rung false 10 "10" [.text " — + full Gmail-grade pattern across every field on the surface: prompt guides typing, label persists post-fill, zero information loss at any state ", .source "*(Designing Interfaces Fig. 10-15)*", .text "."],
+      .rung false 10 "10" [.text " — + full Gmail-grade pattern across every field on the surface: the example value guides typing, label persists post-fill, zero information loss at any state ", .source "*(Designing Interfaces Fig. 10-15)*", .text "."],
       .plain [.text "Score = highest rung whose condition + all below hold. N/A if no instances on the surface."] ] },
     { kind := .weight, label := "Weight.",
       head := [.text " high (3) — Designing Interfaces splits the pair: Input Prompt/floating label high, Input Hints med; high carried because the placeholder-only identity loss has direct data-entry-error consequences (noted)."] } ]
@@ -197,17 +197,17 @@ def FORM_6 : Rule := {
   title := "Graduated, criterion-specific feedback on constrained input"
   sections := [
     { kind := .rule, label := "Rule.",
-      head := [.text " Constrained inputs (password rules, formats) show incremental real-time feedback naming WHICH rule is met/unmet — graded in steps, per keystroke (the bar in ink, a colour only on the state that asks for an act: ", .ref .DATA_11, .text " `[derived]`) — never a binary verdict at submit."] },
+      head := [.text " Constrained inputs (password rules, formats) show incremental real-time feedback naming WHICH rule is met/unmet — graded in steps, per keystroke (the bar in ink, a colour only on the state that asks for an act: ", .ref .DATA_11, .text " `[derived]`) — never a binary verdict at submit. The checklist ticks the met rules as the person types; an unmet rule turns into an error only once the field is left or the form submitted (", .ref .ERR_2, .text ")."] },
     { kind := .grounding, label := "Grounding.",
       lines := [
       .bullet [.text "Designing Interfaces (p.497).; mechanism: show a weak, medium or strong label, with colour help (red, yellow, green or blue) — and the conditional hint names the exact missing rule (\"try adding a symbol... and letter\", p.493)."],
       .bullet [.text "Laws of UX (negativity bias, p.74): the post-submit rejection is the negative peak users remember; per-keystroke feedback prevents it from ever occurring."] ] },
     { kind := .test, label := "Objective test.",
-      head := [.text " Keystroke-timing check: feedback updates on every keystroke (or at latest blur) BEFORE any submit — an invalid value triggers a visible state change within one field interaction, no full-page submit required. The feedback names the specific unmet criterion (length, symbol, case), not a generic \"invalid\". A meter/message revealed only after a failed submit = fail regardless of how granular its criteria list is."] },
+      head := [.text " Keystroke-timing check: feedback updates on every keystroke (or at latest blur) BEFORE any submit — an invalid value triggers a visible state change within one field interaction, no full-page submit required. The feedback names the specific unmet criterion (length, symbol, case), not a generic \"invalid\". A meter/message revealed only after a failed submit = fail regardless of how granular its criteria list is. The error colour and the error wording wait until the field is left or the form submitted; red at a keystroke while the person still types = fail (", .ref .ERR_2, .text ")."] },
     { kind := .wrong, label := "✗ WRONG.",
       head := [.text " Silence until \"Create Account\", then a page reload with a red banner \"Password does not meet requirements\" — which rule failed is unstated."] },
     { kind := .right, label := "✓ RIGHT.",
-      head := [.text " A live checklist (\"One lowercase ✓ / One special character ✗ / 8 characters minimum ✗\") updating per keystroke, strength bar filling in steps with its word (\"weak\", \"fair\", \"strong\"), in ink, the alert colour only while the password is too weak to submit."] },
+      head := [.text " A live checklist (\"One lowercase ✓ / One special character ✗ / 8 characters minimum ✗\") updating per keystroke, strength bar filling in steps with its word (\"weak\", \"fair\", \"strong\"), in ink, the alert colour only once the field is left while the password is still too weak to submit."] },
     { kind := .crop, label := "Crop.",
       head := [.text " LU-16, DI-05."] },
     { kind := .score, label := "Score (0–10).",
@@ -268,17 +268,17 @@ def FORM_8 : Rule := {
   title := "Pickers: compact trigger, well-designed panel; conventions are a floor"
   sections := [
     { kind := .rule, label := "Rule.",
-      head := [.text " Heavy selection UI collapses behind a compact chooser, but the expanded panel obeys full layout/grouping/hierarchy law; subset-building from a large source shows source AND destination simultaneously; and the textbook rendering of a component (bare radio list, plain link-stack dropdown) is a default to challenge, not a law."] },
+      head := [.text " Heavy selection UI collapses behind a compact chooser, but the expanded panel obeys full layout/grouping/hierarchy law; subset-building from a large source shows source AND destination simultaneously; and the textbook rendering of a component (bare radio list, plain link-stack dropdown) is a default to challenge, not a law. An option that changes how a thing looks changes its preview, and a date range picker keeps its shape while it works."] },
     { kind := .grounding, label := "Grounding.",
       lines := [
       .bullet [.text "Designing Interfaces (Ch.10, Drop-down Chooser + List Builder): the chooser hides a rich panel behind a compact trigger; the List Builder keeps source and destination visible together — a modal reopened per pick fails the visibility-of-both-sides need."],
       .bullet [.text "Refactoring UI (pp.241–246).; on tables: a column that need not be sortable can merge with a related one to gain hierarchy — the mechanism is that the component's semantic role, not its browser-default rendering, is the constraint."] ] },
     { kind := .test, label := "Objective test.",
-      head := [.text " Popover/chooser panels pass the same audits as full screens (one primary action, grouped content, no cramped scroll-dump). Multi-select from a catalog: both source and destination lists visible at once — a reopened modal per item = fail. Dropdown for a feature-rich nav: single-column plain-link stack with zero icons/subtext is the default to challenge (sectioned multi-column with icons+descriptions tested against it). Tier/plan pickers of ", .val .formTierPickerOptionsMax 0 [.sep "≤", .num 0], .text " mutually-exclusive options: selectable-card treatment considered vs bare circle+label radios."] },
+      head := [.text " Popover/chooser panels pass the same audits as full screens (one primary action, grouped content, no cramped scroll-dump). Multi-select from a catalog: both source and destination lists visible at once — a reopened modal per item = fail. Dropdown for a feature-rich nav: single-column plain-link stack with zero icons/subtext is the default to challenge (sectioned multi-column with icons+descriptions tested against it). Tier/plan pickers of ", .val .formTierPickerOptionsMax 0 [.sep "≤", .num 0], .text " mutually-exclusive options: selectable-card treatment considered vs bare circle+label radios. Pickers: (", .num .marker "1", .text ") click each swatch: the preview changes, and every offered option appears at least once. (", .num .marker "2", .text ") A date range is one control with grouped presets; \"Custom\" opens one month of ", .val .formRangeMonthRows 0 [.num 0], .text " fixed rows, shows the day count, and its Apply waits for both ends; switching months changes no height."] },
     { kind := .wrong, label := "✗ WRONG.",
-      head := [.text " A 9-link flat text dropdown for a rich feature nav; assigning from a 50-item catalog via a modal reopened per item; four pricing tiers as a vertical stack of radio circles."] },
+      head := [.text " A 9-link flat text dropdown for a rich feature nav; assigning from a 50-item catalog via a modal reopened per item; four pricing tiers as a vertical stack of radio circles. A colour picker whose swatches leave the product photo unchanged."] },
     { kind := .right, label := "✓ RIGHT.",
-      head := [.text " A two-column icon+description menu with a separated docs section; a source/destination two-pane builder; four horizontally-arranged plan cards, the selected one marked by colored border + checkmark."] },
+      head := [.text " A two-column icon+description menu with a separated docs section; a source/destination two-pane builder; four horizontally-arranged plan cards, the selected one marked by colored border + checkmark. Each swatch recolours the photo."] },
     { kind := .crop, label := "Crop.",
       head := [.text " RU-11, DI-21."] },
     { kind := .score, label := "Score (0–10).",
@@ -310,7 +310,7 @@ def FORM_9 : Rule := {
       .bullet [.text "Laws of UX (pp.58–59): the baseline search box works for everyone, assistive technology included; voice support adds a layer when detected."],
       .bullet [.text "Refactoring UI (p.222): brand the state, keep the shape semantics (", .ref .FORM_7, .text ")."] ] },
     { kind := .test, label := "Objective test.",
-      head := [.text " Disable JavaScript and advanced APIs (voice, geolocation) in a test pass: the core task (search, submit, read) still completes; only enhancement layers (mic icon, animations) may vanish — a disabled input pending a JS bundle = fail. Custom-styled controls keep square/round semantics and native accessibility (focus, keyboard, screen-reader roles) while carrying brand color. `[derived]` Each control of a designed screen names the standard component it is built from (button, select, tabs, table with sortable heads, stepper); a control with no such base, invented for its look = flag; the same control drawn two ways on two screens = fail."] },
+      head := [.text " Disable JavaScript and advanced APIs (voice, geolocation) in a test pass: the core task (search, submit, read) still completes; only enhancement layers (mic icon, animations) may vanish — a disabled input pending a JS bundle = fail. Custom-styled controls keep square/round semantics and native accessibility (focus, keyboard, screen-reader roles) while carrying brand color. `[derived]` Each control of a designed screen names the standard component it is built from (button, select, tabs, table with sortable heads, stepper); a control with no such base, invented for its look = flag; the same control drawn two ways on two screens = fail. `[derived]` A scrollbar is themed in colour only: its thumb and track may take colours of the palette (", .ref .CRAFT_5, .text "). A scrollbar that the page changes in width, hides or replaces with a drawn thumb = fail; a system scrollbar that hides itself at rest is not this case."] },
     { kind := .wrong, label := "✗ WRONG.",
       head := [.text " A search input rendered disabled with \"please enable JavaScript\" until a bundle attaches; default browser-blue checkboxes in a purple-brand product — or worse, rebuilt divs losing keyboard access; a date range drawn as a curved dial that no component of the platform can produce."] },
     { kind := .right, label := "✓ RIGHT.",
@@ -405,8 +405,62 @@ def FORM_11 : Rule := {
   gap := [""]
 }
 
+def FORM_12 : Rule := {
+  id := .FORM_12
+  title := "Field mechanics"
+  sections := [
+    { kind := .rule, label := "Rule.",
+      head := [.text " Each field asks for the right keyboard and autofill, accepts paste, and never makes the phone zoom."] },
+    { kind := .grounding, label := "Grounding.",
+      head := [.text " Outside sources, no book: impeccable, taste-skill, the Emil Kowalski skills and the Vercel agent skills; the field type picks the keyboard and the password manager, and a small font makes the phone zoom."] },
+    { kind := .test, label := "Objective test.",
+      head := [.text " (", .num .marker "1", .text ") Each field has its `type`, `inputmode`, `autocomplete` token and a real `name`; a phone field as plain text = fail. (", .num .marker "2", .text ") Spellcheck is off on emails, codes and usernames. (", .num .marker "3", .text ") No field blocks paste, passwords included. (", .num .marker "4", .text ") Inputs, selects and textareas are ", .val .formTouchFieldText 0 [.num 0, .sep "px or more"], .text " on a touch screen. (", .num .marker "5", .text ") Clicking a label focuses or toggles its control; a checkbox and its label are one hit area with no gap. (", .num .marker "6", .text ") At most one autofocus per page, and none on touch. (", .num .marker "7", .text ") A form is one column under ", .val .formOneColumnBelow 0 [.num 0, .sep "px"], .text ". (", .num .marker "8", .text ") `autocomplete=\"off\"` only on search, filter and one-off fields (", .ref .FORM_1, .text ")."] },
+    { kind := .wrong, label := "✗ WRONG.",
+      head := [.text " A phone field that opens the full keyboard, blocks paste and zooms the page."] },
+    { kind := .right, label := "✓ RIGHT.",
+      head := [.text " A `tel` field, paste allowed, 16px text, its label clickable."] },
+    { kind := .crop, label := "Crop.",
+      head := [.text " none."] },
+    { kind := .score, label := "Score — grounded ladder (0→10).",
+      lines := [
+      .rung false 0 "0 — ✗:" [.text " a field blocks paste, or a phone or email field opens the wrong keyboard."],
+      .rung false 5 "5 — THRESHOLD:" [.text " every field has its type, input mode, autofill token and name, accepts paste, holds ", .val .formTouchFieldText 0 [.num 0, .sep "px"], .text " on touch, and the form is one column under ", .val .formOneColumnBelow 0 [.num 0, .sep "px"], .text "."],
+      .rung false 10 "10 — ✓" [.text " every label is a hit area, autofocus never fires on touch, and autofill is off only on search, filter and one-off fields."],
+      .plain [.text "Score = highest rung whose condition AND every rung below it hold. N/A if no instances on the surface."]] },
+    { kind := .weight, label := "Weight.",
+      head := [.text " high (3): derived from outside sources; a wrong keyboard or a blocked paste stops the task."] } ]
+  gap := [""]
+}
+
+def FORM_13 : Rule := {
+  id := .FORM_13
+  title := "Submit and failure keep the work of the person"
+  sections := [
+    { kind := .rule, label := "Rule.",
+      head := [.text " A submit stays live until pressed, shows progress once, keeps everything typed on failure, and confirms only after the server answers."] },
+    { kind := .grounding, label := "Grounding.",
+      head := [.text " Outside sources, no book: impeccable, taste-skill and the Vercel agent skills; a form that loses its fields on a failure turns one error into lost work."] },
+    { kind := .test, label := "Objective test.",
+      head := [.text " (", .num .marker "1", .text ") The submit button is never disabled at rest to hint at invalid input. (", .num .marker "2", .text ") Pressed, it shows progress and blocks a second request: click ", .val .formRapidSubmitClicks 0 [.num 0], .text " times fast, one request. (", .num .marker "3", .text ") A status line shows after ", .val .feedNoSpinnerUnder 0 [.num 0, .sep "ms"], .text ". (", .num .marker "4", .text ") Force a server error: every field keeps its value. (", .num .marker "5", .text ") Block the endpoint: no success text appears. (", .num .marker "6", .text ") The confirmation repeats the verb and object of the button and says when the reply comes."] },
+    { kind := .wrong, label := "✗ WRONG.",
+      head := [.text " A greyed-out \"Submit\" that wipes the form on a timeout."] },
+    { kind := .right, label := "✓ RIGHT.",
+      head := [.text " \"Send request\" stays live; on a timeout the form keeps every field and says what failed."] },
+    { kind := .crop, label := "Crop.",
+      head := [.text " none."] },
+    { kind := .score, label := "Score — grounded ladder (0→10).",
+      lines := [
+      .rung false 0 "0 — ✗:" [.text " a failed submit empties the form, or a success shows before the server answers."],
+      .rung false 5 "5 — THRESHOLD:" [.text " the submit stays live at rest, sends one request under fast clicks, and every field keeps its value on a forced error."],
+      .rung false 10 "10 — ✓" [.text " the confirmation repeats the verb and object of the button and says when the reply comes."],
+      .plain [.text "Score = highest rung whose condition AND every rung below it hold. N/A if no instances on the surface."]] },
+    { kind := .weight, label := "Weight.",
+      head := [.text " high (3): derived from outside sources; lost work is the costliest form failure."] } ]
+  gap := [""]
+}
+
 def doc : Doc := {
   file := "forms-and-controls.md"
-  blocks := [prose1, .rule FORM_1, .rule FORM_2, .rule FORM_3, .rule FORM_4, .rule FORM_5, .rule FORM_6, .rule FORM_7, .rule FORM_8, .rule FORM_9, .rule FORM_10, .rule FORM_11] }
+  blocks := [prose1, .rule FORM_1, .rule FORM_2, .rule FORM_3, .rule FORM_4, .rule FORM_5, .rule FORM_6, .rule FORM_7, .rule FORM_8, .rule FORM_9, .rule FORM_10, .rule FORM_11, .rule FORM_12, .rule FORM_13] }
 
 end DesignRules.Lib.FormsAndControls

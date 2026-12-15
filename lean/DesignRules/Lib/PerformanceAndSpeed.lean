@@ -38,18 +38,18 @@ def PERF_1 : Rule := {
     { kind := .rule, label := "Rule.",
       head := [.text " The PRD carries a machine-readable `Perf-budget:` line, and every primary route's"],
       lines := [
-      .plain [.text "interactive latency has a MEASURED number (cold and warm) compared against it this round."] ] },
+      .plain [.text "interactive latency has a MEASURED number (cold and warm) compared against it this round. When the PRD names no budget, the default budget of the test holds."] ] },
     { kind := .test, label := "Objective test.",
       head := [.text " `docs/PRD.md` contains `Perf-budget:`; `docs/PERF.md` (or this seat's own"],
       lines := [
       .plain [.text "drive) holds dated cold/warm numbers per primary route; each number is within its budget"],
-      .plain [.text "component."] ] },
+      .plain [.text "component. With no budget in the PRD, the default holds: LCP ", .val .perfLcpSeconds 0 [.sep "≤", .num 0, .sep ".", .num 1, .sep "s"], .text ", INP ", .val .perfInpMs 0 [.sep "≤", .num 0, .sep "ms"], .text ", CLS ", .val .perfClsMax 0 [.sep "≤", .num 0, .sep ".", .num 1], .text ", read at the ", .val .perfFieldPercentile 0 [.num 0, .sep "th"], .text " percentile of real visits. Page transfer warns above ", .val .perfTransferWarnKiB 0 [.num 0, .sep " KiB"], .text " and fails above ", .val .perfTransferFailKiB 0 [.num 0, .sep " KiB"], .text ". Parsed scripts warn above ", .val .perfScriptWarnKiB 0 [.num 0, .sep " KiB"], .text " and fail above ", .val .perfScriptFailKiB 0 [.num 0, .sep " KiB"], .text ". Parsed styles warn above ", .val .perfStyleWarnKiB 0 [.num 0, .sep " KiB"], .text " and fail above ", .val .perfStyleFailKiB 0 [.num 0, .sep " KiB"], .text ". In the lab each timing is the median of ", .val .perfMedianLoads 0 [.num 0, .sep " loads"], .text ", with the spread shown."] ] },
     { kind := .wrong, label := "✗ WRONG.",
       head := [.text " A budget declared at P0 that no artifact ever measures against; \"feels fine\""],
       lines := [
-      .plain [.text "as the only evidence."] ] },
+      .plain [.text "as the only evidence. A 4 MB landing page with no budget line, judged by no default either."] ] },
     { kind := .right, label := "✓ RIGHT.",
-      head := [.text " Route /list: 320ms warm / 1.4s cold vs budget 500/2000 — pass recorded this round."] },
+      head := [.text " Route /list: 320ms warm / 1.4s cold vs budget 500/2000 — pass recorded this round. With no budget named, the PRD carries `Perf-budget: LCP 2.5s · INP 200ms · CLS 0.1`."] },
     { kind := .score, label := "Score (0–10).",
       head := [.text " ", .num .marker "0", .text " — no budget line and no measurements anywhere. ", .num .marker "2", .text " — a budget exists but"],
       lines := [
@@ -59,7 +59,7 @@ def PERF_1 : Rule := {
       .plain [.text "the fixture named in the evidence. ", .num .marker "9", .text " — + the per-route numbers are tracked across rounds"],
       .plain [.text "(movement visible). ", .num .marker "10", .text " — + zero overruns, all routes, both paths."],
       .plain [.text "Score = highest rung whose condition + all below hold. N/A never — an app with no routes is"],
-      .plain [.text "not under review."] ] },
+      .plain [.text "not under review. A PRD with no budget line is scored against the default budget of the test."] ] },
     { kind := .weight, label := "Weight.",
       head := [.text " high (3) — the category's anchor: an unmeasured budget is the measured root of"],
       lines := [
@@ -112,23 +112,23 @@ def PERF_3 : Rule := {
       lines := [
       .plain [.text "what changed; writes BATCH their invalidations (one user action dirties its tags ONCE — never"],
       .plain [.text "once per line of a loop); the same data is not fetched by parallel bespoke paths beside the"],
-      .plain [.text "app's data layer."] ] },
+      .plain [.text "app's data layer. Search input is debounced, and a destination a person is about to open is warmed on hover or focus."] ] },
     { kind := .test, label := "Objective test.",
       head := [.text " Count requests on route entry, on RETURN to a visited route, and after a"],
       lines := [
       .plain [.text "multi-line write; independent reads are parallel; the return count covers only invalidated"],
       .plain [.text "reads; one N-line submit produces one refetch per dirtied tag; grep finds no raw-fetch hook"],
-      .plain [.text "duplicating a cached read."] ] },
+      .plain [.text "duplicating a cached read. Type ", .num .example "5", .text " characters fast into a search: one request goes out, after a pause of ", .val .perfSearchDebounceMs 0 [.sep "about ", .num 0, .sep "ms"], .text ". Hover a navigation item: its data starts loading before the click."] ] },
     { kind := .wrong, label := "✗ WRONG.",
       head := [.text " 15 requests refired on returning to an already-visited tab, 12 of them identical"],
       lines := [
       .plain [.text "per-band reads a cache already held; an N-line delivery firing N refetches because invalidation"],
       .plain [.text "runs per mutation inside the write loop; a code comment claiming the cache dedupes while a"],
-      .plain [.text "bespoke hook bypasses it."] ] },
+      .plain [.text "bespoke hook bypasses it. A search that sends one request per keystroke."] ] },
     { kind := .right, label := "✓ RIGHT.",
       head := [.text " Return to a visited surface refires 0–2 invalidated reads; every server read"],
       lines := [
-      .plain [.text "goes through the one data layer."] ] },
+      .plain [.text "goes through the one data layer. Search sends one request once typing pauses."] ] },
     { kind := .score, label := "Score (0–10).",
       head := [.text " ", .num .marker "0", .text " — sequential waterfalls on primary routes. ", .num .marker "2", .text " — parallel entry reads but"],
       lines := [
@@ -207,8 +207,62 @@ def PERF_5 : Rule := {
   gap := [""]
 }
 
+def PERF_6 : Rule := {
+  id := .PERF_6
+  title := "Images and fonts ship at their size"
+  sections := [
+    { kind := .rule, label := "Rule.",
+      head := [.text " Images ship in a modern format at no more than twice their box, and load by their position. A page loads few font files, each with a job."] },
+    { kind := .grounding, label := "Grounding.",
+      head := [.text " Outside sources, no book: taste-skill, impeccable, Vercel's web guidelines, and unslop (credit: Damir Sokolovsky, unslop, CC BY 4.0)."] },
+    { kind := .test, label := "Objective test.",
+      head := [.text " (", .num .marker "1", .text ") Images are AVIF or WebP at ", .val .perfImageQuality 0 [.num 0, .sep " to ", .num 1, .sep "%"], .text " quality, at most ", .val .perfImageScaleMax 0 [.num 0, .sep "×"], .text " the shown width. A hero image is under ", .val .perfHeroImageKiB 0 [.num 0, .sep " KiB"], .text "; any other photo is under ", .val .perfPhotoKiB 0 [.num 0, .sep " KiB"], .text ". (", .num .marker "2", .text ") Images below the first screen load lazily; first-screen images load eagerly, and exactly ", .val .perfHighPriorityImages 0 [.num 0, .sep " image"], .text " carries `fetchpriority=\"high\"`. (", .num .marker "3", .text ") No animated GIF: a muted looping video with a still stands in its place. (", .num .marker "4", .text ") The page loads at most ", .val .perfFontFilesMax 0 [.num 0, .sep " font files"], .text ", each with a named job."] },
+    { kind := .wrong, label := "✗ WRONG.",
+      head := [.text " A 3 MB PNG hero loaded lazily."] },
+    { kind := .right, label := "✓ RIGHT.",
+      head := [.text " A 280 KiB AVIF hero, loaded eagerly with high priority."] },
+    { kind := .crop, label := "Crop.",
+      head := [.text " none."] },
+    { kind := .score, label := "Score — grounded ladder (0→10).",
+      lines := [
+      .rung false 0 "0 — ✗:" [.text " an image ships far larger than its box, or the first-screen image loads lazily."],
+      .rung false 5 "5 — THRESHOLD:" [.text " every image meets the format, size and loading order of the test, and the page loads at most ", .val .perfFontFilesMax 0 [.num 0, .sep " font files"], .text "."],
+      .rung false 10 "10 — ✓" [.text " the threshold holds on every route, each font file has a named job, and no animated GIF ships."],
+      .plain [.text "Score = highest rung whose condition AND every rung below it hold. N/A if no instances on the surface."]] },
+    { kind := .weight, label := "Weight.",
+      head := [.text " med (2): outside sources only (taste-skill, impeccable, Vercel, unslop); no book weight line."] } ]
+  gap := [""]
+}
+
+def PERF_7 : Rule := {
+  id := .PERF_7
+  title := "Motion holds its frame budget"
+  sections := [
+    { kind := .rule, label := "Rule.",
+      head := [.text " Motion holds its frame rate on a mid-range phone, and a heavy effect frees its resources when it leaves the view."] },
+    { kind := .grounding, label := "Grounding.",
+      head := [.text " Outside sources, no book: impeccable, taste-skill, Emil Kowalski's interface skills, and unslop (credit: Damir Sokolovsky, unslop, CC BY 4.0)."] },
+    { kind := .test, label := "Objective test.",
+      head := [.text " (", .num .marker "1", .text ") Record a trace on a mid-range phone: a frame over ", .val .perfFrameMs 0 [.num 0, .sep "ms"], .text " during an animation = fail; under ", .val .perfFpsMin 0 [.num 0, .sep "fps"], .text ", simplify the effect. (", .num .marker "2", .text ") At most ", .val .perfWebglContextsMax 0 [.num 0], .text " WebGL contexts are live at once. (", .num .marker "3", .text ") A canvas effect reads pixels once, pauses out of view and caps its pixel ratio at ", .val .perfPixelRatioMax 0 [.num 0], .text "."] },
+    { kind := .wrong, label := "✗ WRONG.",
+      head := [.text " A shader hero that drops to 20fps on a 3-year-old phone."] },
+    { kind := .right, label := "✓ RIGHT.",
+      head := [.text " The hero pauses off screen and holds 60fps."] },
+    { kind := .crop, label := "Crop.",
+      head := [.text " none."] },
+    { kind := .score, label := "Score — grounded ladder (0→10).",
+      lines := [
+      .rung false 0 "0 — ✗:" [.text " an animation drops frames on a mid-range phone, and nothing pauses out of view."],
+      .rung false 5 "5 — THRESHOLD:" [.text " no frame runs over ", .val .perfFrameMs 0 [.num 0, .sep "ms"], .text " during any animation on a mid-range phone, and every heavy effect pauses out of view."],
+      .rung false 10 "10 — ✓" [.text " the threshold holds on every route, the context count and pixel ratio stay within the test, and the trace sits in the evidence."],
+      .plain [.text "Score = highest rung whose condition AND every rung below it hold. N/A if no instances on the surface."]] },
+    { kind := .weight, label := "Weight.",
+      head := [.text " med (2): outside sources only (impeccable, taste-skill, Emil Kowalski, unslop); no book weight line."] } ]
+  gap := [""]
+}
+
 def doc : Doc := {
   file := "performance-and-speed.md"
-  blocks := [prose1, .rule PERF_1, .rule PERF_2, .rule PERF_3, .rule PERF_4, .rule PERF_5] }
+  blocks := [prose1, .rule PERF_1, .rule PERF_2, .rule PERF_3, .rule PERF_4, .rule PERF_5, .rule PERF_6, .rule PERF_7] }
 
 end DesignRules.Lib.PerformanceAndSpeed

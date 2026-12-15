@@ -22,13 +22,13 @@ screen whose real problem is that it hammers the backend is thrown-away work.
 ### PERF-1 — A budget exists and every route is measured against it
 **Grounding.** Measured build practice: a declared-but-unread budget preceded a day of user-reported slowness (5 complaints, every one the first measurement of its route); FEED-1's latency tiers (About Face Ch17/Ch11 · Laws of UX, Doherty) all presume a MEASURED number exists to tier against.
 **Rule.** The PRD carries a machine-readable `Perf-budget:` line, and every primary route's
-interactive latency has a MEASURED number (cold and warm) compared against it this round.
+interactive latency has a MEASURED number (cold and warm) compared against it this round. When the PRD names no budget, the default budget of the test holds.
 **Objective test.** `docs/PRD.md` contains `Perf-budget:`; `docs/PERF.md` (or this seat's own
 drive) holds dated cold/warm numbers per primary route; each number is within its budget
-component.
+component. With no budget in the PRD, the default holds: LCP ≤2.5s, INP ≤200ms, CLS ≤0.1, read at the 75th percentile of real visits. Page transfer warns above 1500 KiB and fails above 3000 KiB. Parsed scripts warn above 450 KiB and fail above 900 KiB. Parsed styles warn above 120 KiB and fail above 250 KiB. In the lab each timing is the median of 3 loads, with the spread shown.
 **✗ WRONG.** A budget declared at P0 that no artifact ever measures against; "feels fine"
-as the only evidence.
-**✓ RIGHT.** Route /list: 320ms warm / 1.4s cold vs budget 500/2000 — pass recorded this round.
+as the only evidence. A 4 MB landing page with no budget line, judged by no default either.
+**✓ RIGHT.** Route /list: 320ms warm / 1.4s cold vs budget 500/2000 — pass recorded this round. With no budget named, the PRD carries `Perf-budget: LCP 2.5s · INP 200ms · CLS 0.1`.
 **Score (0–10).** 0 — no budget line and no measurements anywhere. 2 — a budget exists but
 nothing was measured against it this round. 4 — measurements exist but warm-only (the cold
 path is unmeasured). **5 — THRESHOLD:** every primary route measured cold AND warm this round
@@ -36,7 +36,7 @@ against an explicit budget, overruns named. 7 — + measured at the latency-floo
 the fixture named in the evidence. 9 — + the per-route numbers are tracked across rounds
 (movement visible). 10 — + zero overruns, all routes, both paths.
 Score = highest rung whose condition + all below hold. N/A never — an app with no routes is
-not under review.
+not under review. A PRD with no budget line is scored against the default budget of the test.
 **Weight.** high (3) — the category's anchor: an unmeasured budget is the measured root of
 day-long user-reported slowness.
 
@@ -62,17 +62,17 @@ Score = highest rung whose condition + all below hold. N/A if the app has no pri
 **Rule.** Independent reads go out together (R3); returning to a visited surface refires only
 what changed; writes BATCH their invalidations (one user action dirties its tags ONCE — never
 once per line of a loop); the same data is not fetched by parallel bespoke paths beside the
-app's data layer.
+app's data layer. Search input is debounced, and a destination a person is about to open is warmed on hover or focus.
 **Objective test.** Count requests on route entry, on RETURN to a visited route, and after a
 multi-line write; independent reads are parallel; the return count covers only invalidated
 reads; one N-line submit produces one refetch per dirtied tag; grep finds no raw-fetch hook
-duplicating a cached read.
+duplicating a cached read. Type 5 characters fast into a search: one request goes out, after a pause of about 300ms. Hover a navigation item: its data starts loading before the click.
 **✗ WRONG.** 15 requests refired on returning to an already-visited tab, 12 of them identical
 per-band reads a cache already held; an N-line delivery firing N refetches because invalidation
 runs per mutation inside the write loop; a code comment claiming the cache dedupes while a
-bespoke hook bypasses it.
+bespoke hook bypasses it. A search that sends one request per keystroke.
 **✓ RIGHT.** Return to a visited surface refires 0–2 invalidated reads; every server read
-goes through the one data layer.
+goes through the one data layer. Search sends one request once typing pauses.
 **Score (0–10).** 0 — sequential waterfalls on primary routes. 2 — parallel entry reads but
 full refetch storms on return. 4 — return refires bounded but bespoke fetch paths exist beside
 the data layer. **5 — THRESHOLD:** parallel entry + bounded return + one data layer, on the
@@ -113,3 +113,31 @@ numbers re-measured at wave close. 8 — + regressions auto-surface via the ratc
 (`guard.sh perf` history). 10 — + cross-round movement visible per route in one place.
 Score = highest rung whose condition + all below hold. N/A only on a first round with no prior numbers recorded.
 **Weight.** high (3) — recurrence is the user-visible failure ("again ages to load").
+
+### PERF-6 — Images and fonts ship at their size
+**Rule.** Images ship in a modern format at no more than twice their box, and load by their position. A page loads few font files, each with a job.
+**Grounding.** Outside sources, no book: taste-skill, impeccable, Vercel's web guidelines, and unslop (credit: Damir Sokolovsky, unslop, CC BY 4.0).
+**Objective test.** (1) Images are AVIF or WebP at 80 to 85% quality, at most 2× the shown width. A hero image is under 400 KiB; any other photo is under 250 KiB. (2) Images below the first screen load lazily; first-screen images load eagerly, and exactly 1 image carries `fetchpriority="high"`. (3) No animated GIF: a muted looping video with a still stands in its place. (4) The page loads at most 4 font files, each with a named job.
+**✗ WRONG.** A 3 MB PNG hero loaded lazily.
+**✓ RIGHT.** A 280 KiB AVIF hero, loaded eagerly with high priority.
+**Crop.** none.
+**Score — grounded ladder (0→10).**
+- **0 — ✗:** an image ships far larger than its box, or the first-screen image loads lazily.
+- **5 — THRESHOLD:** every image meets the format, size and loading order of the test, and the page loads at most 4 font files.
+- **10 — ✓** the threshold holds on every route, each font file has a named job, and no animated GIF ships.
+Score = highest rung whose condition AND every rung below it hold. N/A if no instances on the surface.
+**Weight.** med (2): outside sources only (taste-skill, impeccable, Vercel, unslop); no book weight line.
+
+### PERF-7 — Motion holds its frame budget
+**Rule.** Motion holds its frame rate on a mid-range phone, and a heavy effect frees its resources when it leaves the view.
+**Grounding.** Outside sources, no book: impeccable, taste-skill, Emil Kowalski's interface skills, and unslop (credit: Damir Sokolovsky, unslop, CC BY 4.0).
+**Objective test.** (1) Record a trace on a mid-range phone: a frame over 20ms during an animation = fail; under 50fps, simplify the effect. (2) At most 4 WebGL contexts are live at once. (3) A canvas effect reads pixels once, pauses out of view and caps its pixel ratio at 2.
+**✗ WRONG.** A shader hero that drops to 20fps on a 3-year-old phone.
+**✓ RIGHT.** The hero pauses off screen and holds 60fps.
+**Crop.** none.
+**Score — grounded ladder (0→10).**
+- **0 — ✗:** an animation drops frames on a mid-range phone, and nothing pauses out of view.
+- **5 — THRESHOLD:** no frame runs over 20ms during any animation on a mid-range phone, and every heavy effect pauses out of view.
+- **10 — ✓** the threshold holds on every route, the context count and pixel ratio stay within the test, and the trace sits in the evidence.
+Score = highest rung whose condition AND every rung below it hold. N/A if no instances on the surface.
+**Weight.** med (2): outside sources only (impeccable, taste-skill, Emil Kowalski, unslop); no book weight line.

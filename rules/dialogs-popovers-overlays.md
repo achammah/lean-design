@@ -137,8 +137,8 @@ Score = highest rung whose condition + all below hold. N/A if no instances on th
 **Weight.** high (3) — per About Face's weight line (high wherever multi-step configuration exists; N/A for single-dialog products).
 
 ### DLG-7 — An overlay must never occlude its own subject [derived]
-**Rule.** A detail surface opened FROM an object (annotation popover, finding card, datatip) exists to elaborate that object — covering the object, its anchor, or a sibling annotation destroys the very context that justified the overlay. Position dynamically (flip/shift to the free side), keep the anchor visible and visually connected, dim competitors rather than covering them, and guarantee non-collision between simultaneously-pinned overlays.
-**Grounding.** Derived — no book states the collision rule; owner feedback named it, and three sources entail it:
+**Rule.** A detail surface opened FROM an object (annotation popover, finding card, datatip) exists to elaborate that object — covering the object, its anchor, or a sibling annotation destroys the very context that justified the overlay. Position dynamically (flip/shift to the free side), keep the anchor visible and visually connected, dim competitors rather than covering them, and guarantee non-collision between simultaneously-pinned overlays. A menu, tooltip or popover is never clipped by an ancestor that scrolls or hides its overflow. It renders in the top layer or at a fixed position.
+**Grounding.** Derived — no book states the collision rule; feedback from the person who picked the look named it, and three sources entail it:
 - *Designing Interfaces* (p.439).
   - Mechanism: "focus plus context" — the elaboration is only intelligible while its surroundings stay visible; an overlay covering its own anchor deletes the context half of the mantra. The book's Ch.9 spotlight technique dims competing content rather than covering it.
 - *About Face* (pp.266–267).; transitions should keep context between views and object states
@@ -146,15 +146,15 @@ Score = highest rung whose condition + all below hold. N/A if no instances on th
 - *Universal Principles* (p.146, "Layering").; opaque layers suit information wanted "without contexts."
   - Mechanism: an elaborating overlay is by definition a WITH-context layer — choosing occluding (opaque, covering) behavior for it is a layering-type mismatch.
 - Convergence: all three books require the elaborated object and its neighborhood to remain visible while the elaboration shows; simultaneous overlays occluding each other or their anchors violates every one of them at once.
-**Objective test.** Scripted: open the detail for EVERY object instance (including edge-of-canvas and dense clusters): (a) the clicked anchor's bounding box remains ≥~80% visible; (b) the overlay's box intersects no sibling annotation/marker; (c) an anchor connection (pointer, highlight) is rendered; (d) with N pinned overlays, pairwise intersection = 0 or later ones reflow.
-**✗ WRONG.** Clicking an annotated item opens a card that lands on top of the annotation it describes; two open cards overlapping each other so neither is fully readable.
-**✓ RIGHT.** The card flips to the free side of its anchor, the anchor stays highlighted and visibly connected, competing content dims rather than being covered, and additional pinned cards reflow so no two intersect.
+**Objective test.** Scripted: open the detail for EVERY object instance (including edge-of-canvas and dense clusters): (a) the clicked anchor's bounding box remains ≥~80% visible; (b) the overlay's box intersects no sibling annotation/marker; (c) an anchor connection (pointer, highlight) is rendered; (d) with N pinned overlays, pairwise intersection = 0 or later ones reflow. (e) Open every popover inside a scroll container: any clipped edge = fail.
+**✗ WRONG.** Clicking an annotated item opens a card that lands on top of the annotation it describes; two open cards overlapping each other so neither is fully readable. A row menu cut off by the scroll box of its table.
+**✓ RIGHT.** The card flips to the free side of its anchor, the anchor stays highlighted and visibly connected, competing content dims rather than being covered, and additional pinned cards reflow so no two intersect. The row menu opens in the top layer, fully visible.
 **Crop.** DI-11 (in-context elaboration), UP-21 (p.147, opaque vs. transparent layering diagram).
 **Score (0–10).** [derived — rungs built from this principle's own Objective test, cross-read against the three entailing books' own band language]
 - **0** — the default overlay placement covers its own anchor, with no dynamic repositioning attempted *(source: Designing Interfaces p.439 focus-plus-context — the context half is deleted; About Face pp.266-267 — the view-change loses the mental map; [derived] convergence)*.
 - **2** — anchor visibility holds for typical placements, but ≥1 edge-of-canvas or dense-cluster case covers its anchor below ~80% *(Designing Interfaces p.439; [derived])*.
 - **4** — anchor stays ≥80% visible in every tested case (including edge/dense clusters), but the overlay's box still intersects a sibling annotation/marker in at least one placement *(Universal Principles p.146 Layering — opaque/with-context mismatch; [derived])*.
-- **5 — THRESHOLD:** clicked anchor's bounding box remains ≥~80% visible AND the overlay intersects no sibling annotation/marker, across every tested instance *(Designing Interfaces p.439; Universal Principles p.146; [derived] — both entailing sources' own objective-test floor)*.
+- **5 — THRESHOLD:** clicked anchor's bounding box remains ≥~80% visible AND the overlay intersects no sibling annotation/marker, across every tested instance *(Designing Interfaces p.439; Universal Principles p.146; [derived] — both entailing sources' own objective-test floor)*. No overlay is clipped by an ancestor that scrolls or hides its overflow.
 - **7** — threshold met, plus a visible pointer/highlight connects the overlay to its anchor in every case *(About Face pp.266-267 — transitions must "maintain context"; [derived])*.
 - **9** — threshold + anchor connection met, plus with N overlays pinned simultaneously, pairwise intersection = 0 except exactly one remaining intersecting pair after reflow *(Universal Principles p.146 — transparent/with-context layering; [derived])*.
 - **10** — full non-collision: with N overlays pinned, pairwise intersection = 0 (later ones reflow), competing content dims rather than being covered, anchor connected and ≥80% visible in every case *(all three sources converge; [derived])*.
@@ -162,24 +162,38 @@ Score = highest rung whose condition + all below hold. N/A if no instances on th
 **Weight.** med (2) — derived (no book weight line); the entailing sources both carry med (Designing Interfaces' Focus-plus-Context, Universal Principles' Layering).
 
 ### DLG-8 — Escape and safety in every overlay
-**Rule.** Every overlay/flow step keeps a visible way out and never traps; operations launched from it stay cancelable; deep states keep their wayfinding (breadcrumb/progress map) so the user knows where the overlay sits in the whole.
+**Rule.** Every overlay/flow step keeps a visible way out and never traps; operations launched from it stay cancelable; deep states keep their wayfinding (breadcrumb/progress map) so the user knows where the overlay sits in the whole. Scrolling inside a modal, drawer or sheet never scrolls the page behind it.
 **Grounding.**
 - *Designing Interfaces* (Ch.3, Escape Hatch; p.194).
   - Mechanism: global navigation alone does not show a 'You are here' sign when "the hierarchy is too deep or large" (p.194) — a deep or jumped-into overlay state needs its own clickable ancestor slice.
 - *Designing Interfaces* (pp.415–416, Cancelability). Cancel works at once; a cancel that lags makes the user doubt it worked.
   - Mechanism: an overlay that launches work but offers no immediate-effect cancel converts a secondary surface into a trap the user must wait out.
 - *Krug* (p.101): Home one click away — the whole-app form of the same guarantee: from anywhere, one visible action returns the user to safe ground.
-**Objective test.** (1) Cancel/back/close visible above the fold in every overlay/wizard step — 0 steps without one. (2) Any operation running >2s or blocking interaction has a Cancel adjacent to its progress indicator that takes effect within ≤2 seconds with a visible confirming status change (per ERR-6). (3) Any overlay state reachable at ≥3 levels of depth (or via deep-link/search) carries a clickable ancestor chain — 0 wayfinding elements on such a state = fail.
-**✗ WRONG.** A wizard step with no cancel or back, so the only exit is completing the flow; a deep-linked settings pane showing only its own title with no path up; a 10-second operation launched from a modal with no cancel at all.
-**✓ RIGHT.** Every step shows a visible Cancel; `Home / Settings / Notifications / Email` renders as clickable links each jumping to that level; the in-flight operation shows a Cancel beside its progress bar that halts it instantly.
+**Objective test.** (1) Cancel/back/close visible above the fold in every overlay/wizard step — 0 steps without one. (2) Any operation running >2s or blocking interaction has a Cancel adjacent to its progress indicator that takes effect within ≤2 seconds with a visible confirming status change (per ERR-6). (3) Any overlay state reachable at ≥3 levels of depth (or via deep-link/search) carries a clickable ancestor chain — 0 wayfinding elements on such a state = fail. (4) Scroll to the end of a modal, drawer or sheet and keep scrolling: the page behind does not move (`overscroll-behavior: contain`). An app shell under a desktop pointer does not rubber-band.
+**✗ WRONG.** A wizard step with no cancel or back, so the only exit is completing the flow; a deep-linked settings pane showing only its own title with no path up; a 10-second operation launched from a modal with no cancel at all. A drawer whose last scroll drags the page behind it.
+**✓ RIGHT.** Every step shows a visible Cancel; `Home / Settings / Notifications / Email` renders as clickable links each jumping to that level; the in-flight operation shows a Cancel beside its progress bar that halts it instantly. At the end of the drawer the page behind stays put.
 **Crop.** DI-13 (Fig. 3-55/3-57 breadcrumbs, pp.194–197; Fig. 8-24/8-25 cancelability, pp.416–417).
 **Score (0–10).**
 - **0** — a wizard/overlay step has no cancel or back control at all (the only exit is completing the flow), OR an operation >2s launched from an overlay has no Cancel/Stop control at all *(source: Designing Interfaces pp.415-416 Cancelability rung 0, p.194 Escape Hatch rung 0; scoring #22 rung 0, #1 rung 0)*.
 - **2** — a Cancel control exists on the operation but takes noticeably >2s to take visible effect, or leaves ambiguous side effects; deep states show wayfinding text but it isn't clickable *(Designing Interfaces p.416; scoring #22 rung 3, #1 rung — degraded wayfinding)*.
 - **4** — a Cancel/back/close control is visible above the fold in every step, and the ≥3-level-deep state has SOME clickable ancestor chain, but at least one link doesn't resolve to its real ancestor *(Designing Interfaces p.194 mechanism; Krug p.101)*.
-- **5 — THRESHOLD:** Cancel/back/close visible above the fold in every overlay/wizard step; every operation >2s has a Cancel adjacent to its progress indicator halting within ≤2s with a visible confirming status change; every ≥3-level-deep or deep-linked state carries a clickable, correctly-resolving ancestor chain; zero trap states *(Designing Interfaces pp.194, 415-416; Krug p.101; scoring #22 rung 5-6, #1 rung 5-6 — both objective-test floors)*.
+- **5 — THRESHOLD:** Cancel/back/close visible above the fold in every overlay/wizard step; every operation >2s has a Cancel adjacent to its progress indicator halting within ≤2s with a visible confirming status change; every ≥3-level-deep or deep-linked state carries a clickable, correctly-resolving ancestor chain; zero trap states *(Designing Interfaces pp.194, 415-416; Krug p.101; scoring #22 rung 5-6, #1 rung 5-6 — both objective-test floors)*. Scrolling past the end of an overlay moves nothing behind it.
 - **7** — threshold met, plus multiple concurrent cancelable operations each expose an unambiguous, specifically-labeled per-operation cancel *(Designing Interfaces p.416; scoring #22 rung 7-8)*.
 - **9** — threshold + concurrent-cancel met, plus the breadcrumb/ancestor chain is a prominent, first-class component (not buried) integrated with search/filter state *(Designing Interfaces p.194, Fig.3-57; scoring #1 rung 9-10)*.
 - **10** — full discipline: instant zero-side-effect cancellation demonstrated across all concurrent operations (per Google Play/Adobe CC), first-class integrated wayfinding, and zero trap states anywhere in the product *(Designing Interfaces pp.194, 416-417, Fig.8-24/25; Krug p.101)*.
 Score = highest rung whose condition + all below hold. N/A if no instances on the surface.
 **Weight.** high (3) — majority: Designing Interfaces' Cancelability high + Krug's home-one-click high, vs. Designing Interfaces' breadcrumbs med (noted).
+
+### DLG-9 — Tooltips, hover previews and toasts keep time
+**Rule.** A tooltip waits once, then its neighbours open at once. A hover preview waits for the pointer to rest. A toast leaves on its own.
+**Grounding.** Outside sources, no book: Emil Kowalski's interface skills (tooltip delay, toast timing) and impeccable (hover intent). The toast values follow a common library default.
+**Objective test.** (1) Hover three toolbar icons in turn: the second and third tooltips show in the first frame. (2) A hover preview opens only after the pointer rests on its trigger; leaving closes it with no delay. (3) A toast with no action leaves after about 4 seconds. A toast stays longer only while it carries an action, such as Undo (ERR-4). At most 3 toasts stack.
+**✗ WRONG.** A preview that pops open as the pointer crosses a list; every toolbar tooltip waits again; five toasts pile up and none leaves.
+**✓ RIGHT.** The preview opens after a short rest; the next tooltip shows at once; a "Saved" toast leaves on its own after a few seconds.
+**Crop.** none.
+**Score — grounded ladder (0→10).**
+- **0 — ✗:** a hover preview opens as the pointer crosses its trigger, or a toast with no action never leaves on its own.
+- **5 — THRESHOLD:** tooltips after the first open at once. A hover preview waits for a rest and closes with no delay. A toast with no action leaves after about 4 seconds.
+- **10 — ✓** the threshold holds on every surface, at most 3 toasts stack, and a toast stays past its time only while it carries an action.
+Score = highest rung whose condition AND every rung below it hold. N/A if no instances on the surface.
+**Weight.** med (2): outside sources only (Emil Kowalski, impeccable); no book weight line.

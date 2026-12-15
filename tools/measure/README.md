@@ -43,7 +43,7 @@ Every visible element. Each check in `measures.json` has `id`, `what`, `values`,
 }
 ```
 
-Every key is optional. Defaults are the values shown, except `effects` (default: report only). `exceptions` is read by the hook, not the measurer: a failing check id listed there with the owner's words does not block. An empty text does not count.
+Every key is optional. Defaults are the values shown, except `effects` (default: report only). `exceptions` is read by the hook, not the measurer: a failing check id listed there with the person's words does not block. An empty text does not count.
 
 ## Limits
 

@@ -229,9 +229,9 @@ def DLG_7 : Rule := {
   title := "An overlay must never occlude its own subject [derived]"
   sections := [
     { kind := .rule, label := "Rule.",
-      head := [.text " A detail surface opened FROM an object (annotation popover, finding card, datatip) exists to elaborate that object — covering the object, its anchor, or a sibling annotation destroys the very context that justified the overlay. Position dynamically (flip/shift to the free side), keep the anchor visible and visually connected, dim competitors rather than covering them, and guarantee non-collision between simultaneously-pinned overlays."] },
+      head := [.text " A detail surface opened FROM an object (annotation popover, finding card, datatip) exists to elaborate that object — covering the object, its anchor, or a sibling annotation destroys the very context that justified the overlay. Position dynamically (flip/shift to the free side), keep the anchor visible and visually connected, dim competitors rather than covering them, and guarantee non-collision between simultaneously-pinned overlays. A menu, tooltip or popover is never clipped by an ancestor that scrolls or hides its overflow. It renders in the top layer or at a fixed position."] },
     { kind := .grounding, label := "Grounding.",
-      head := [.text " Derived — no book states the collision rule; owner feedback named it, and three sources entail it:"],
+      head := [.text " Derived — no book states the collision rule; feedback from the person who picked the look named it, and three sources entail it:"],
       lines := [
       .bullet [.text "*Designing Interfaces* (p.439)."],
       .plain [.text "  - Mechanism: \"focus plus context\" — the elaboration is only intelligible while its surroundings stay visible; an overlay covering its own anchor deletes the context half of the mantra. The book's Ch.9 spotlight technique dims competing content rather than covering it."],
@@ -241,11 +241,11 @@ def DLG_7 : Rule := {
       .plain [.text "  - Mechanism: an elaborating overlay is by definition a WITH-context layer — choosing occluding (opaque, covering) behavior for it is a layering-type mismatch."],
       .bullet [.text "Convergence: all three books require the elaborated object and its neighborhood to remain visible while the elaboration shows; simultaneous overlays occluding each other or their anchors violates every one of them at once."] ] },
     { kind := .test, label := "Objective test.",
-      head := [.text " Scripted: open the detail for EVERY object instance (including edge-of-canvas and dense clusters): (a) the clicked anchor's bounding box remains ", .val .dialogAnchorVisible 0 [.sep "≥~", .num 0, .sep "%"], .text " visible; (b) the overlay's box intersects no sibling annotation/marker; (c) an anchor connection (pointer, highlight) is rendered; (d) with N pinned overlays, pairwise intersection = ", .val .dialogPinnedIntersections 0 [.num 0], .text " or later ones reflow."] },
+      head := [.text " Scripted: open the detail for EVERY object instance (including edge-of-canvas and dense clusters): (a) the clicked anchor's bounding box remains ", .val .dialogAnchorVisible 0 [.sep "≥~", .num 0, .sep "%"], .text " visible; (b) the overlay's box intersects no sibling annotation/marker; (c) an anchor connection (pointer, highlight) is rendered; (d) with N pinned overlays, pairwise intersection = ", .val .dialogPinnedIntersections 0 [.num 0], .text " or later ones reflow. (e) Open every popover inside a scroll container: any clipped edge = fail."] },
     { kind := .wrong, label := "✗ WRONG.",
-      head := [.text " Clicking an annotated item opens a card that lands on top of the annotation it describes; two open cards overlapping each other so neither is fully readable."] },
+      head := [.text " Clicking an annotated item opens a card that lands on top of the annotation it describes; two open cards overlapping each other so neither is fully readable. A row menu cut off by the scroll box of its table."] },
     { kind := .right, label := "✓ RIGHT.",
-      head := [.text " The card flips to the free side of its anchor, the anchor stays highlighted and visibly connected, competing content dims rather than being covered, and additional pinned cards reflow so no two intersect."] },
+      head := [.text " The card flips to the free side of its anchor, the anchor stays highlighted and visibly connected, competing content dims rather than being covered, and additional pinned cards reflow so no two intersect. The row menu opens in the top layer, fully visible."] },
     { kind := .crop, label := "Crop.",
       head := [.text " DI-11 (in-context elaboration), UP-21 (p.147, opaque vs. transparent layering diagram)."] },
     { kind := .score, label := "Score (0–10).",
@@ -254,7 +254,7 @@ def DLG_7 : Rule := {
       .rung false 0 "0" [.text " — the default overlay placement covers its own anchor, with no dynamic repositioning attempted ", .source "*(source: Designing Interfaces p.439 focus-plus-context — the context half is deleted; About Face pp.266-267 — the view-change loses the mental map; [derived] convergence)*", .text "."],
       .rung false 2 "2" [.text " — anchor visibility holds for typical placements, but ", .num .rung "≥1", .text " edge-of-canvas or dense-cluster case covers its anchor below ", .val .dialogAnchorVisible 0 [.sep "~", .num 0, .sep "%"], .text " ", .source "*(Designing Interfaces p.439; [derived])*", .text "."],
       .rung false 4 "4" [.text " — anchor stays ", .val .dialogAnchorVisible 0 [.sep "≥", .num 0, .sep "%"], .text " visible in every tested case (including edge/dense clusters), but the overlay's box still intersects a sibling annotation/marker in at least one placement ", .source "*(Universal Principles p.146 Layering — opaque/with-context mismatch; [derived])*", .text "."],
-      .rung false 5 "5 — THRESHOLD:" [.text " clicked anchor's bounding box remains ", .val .dialogAnchorVisible 0 [.sep "≥~", .num 0, .sep "%"], .text " visible AND the overlay intersects no sibling annotation/marker, across every tested instance ", .source "*(Designing Interfaces p.439; Universal Principles p.146; [derived] — both entailing sources' own objective-test floor)*", .text "."],
+      .rung false 5 "5 — THRESHOLD:" [.text " clicked anchor's bounding box remains ", .val .dialogAnchorVisible 0 [.sep "≥~", .num 0, .sep "%"], .text " visible AND the overlay intersects no sibling annotation/marker, across every tested instance ", .source "*(Designing Interfaces p.439; Universal Principles p.146; [derived] — both entailing sources' own objective-test floor)*", .text ". No overlay is clipped by an ancestor that scrolls or hides its overflow."],
       .rung false 7 "7" [.text " — threshold met, plus a visible pointer/highlight connects the overlay to its anchor in every case ", .source "*(About Face pp.266-267 — transitions must \"maintain context\"; [derived])*", .text "."],
       .rung false 9 "9" [.text " — threshold + anchor connection met, plus with N overlays pinned simultaneously, pairwise intersection = ", .num .rung "0", .text " except exactly one remaining intersecting pair after reflow ", .source "*(Universal Principles p.146 — transparent/with-context layering; [derived])*", .text "."],
       .rung false 10 "10" [.text " — full non-collision: with N overlays pinned, pairwise intersection = ", .val .dialogPinnedIntersections 0 [.num 0], .text " (later ones reflow), competing content dims rather than being covered, anchor connected and ", .val .dialogAnchorVisible 0 [.sep "≥", .num 0, .sep "%"], .text " visible in every case ", .source "*(all three sources converge; [derived])*", .text "."],
@@ -269,7 +269,7 @@ def DLG_8 : Rule := {
   title := "Escape and safety in every overlay"
   sections := [
     { kind := .rule, label := "Rule.",
-      head := [.text " Every overlay/flow step keeps a visible way out and never traps; operations launched from it stay cancelable; deep states keep their wayfinding (breadcrumb/progress map) so the user knows where the overlay sits in the whole."] },
+      head := [.text " Every overlay/flow step keeps a visible way out and never traps; operations launched from it stay cancelable; deep states keep their wayfinding (breadcrumb/progress map) so the user knows where the overlay sits in the whole. Scrolling inside a modal, drawer or sheet never scrolls the page behind it."] },
     { kind := .grounding, label := "Grounding.",
       lines := [
       .bullet [.text "*Designing Interfaces* (Ch.3, Escape Hatch; p.194)."],
@@ -278,11 +278,11 @@ def DLG_8 : Rule := {
       .plain [.text "  - Mechanism: an overlay that launches work but offers no immediate-effect cancel converts a secondary surface into a trap the user must wait out."],
       .bullet [.text "*Krug* (p.101): Home one click away — the whole-app form of the same guarantee: from anywhere, one visible action returns the user to safe ground."] ] },
     { kind := .test, label := "Objective test.",
-      head := [.text " (", .num .marker "1", .text ") Cancel/back/close visible above the fold in every overlay/wizard step — ", .val .dialogStepsWithoutExit 0 [.num 0], .text " steps without one. (", .num .marker "2", .text ") Any operation running ", .val .dialogCancelableOpSeconds 0 [.sep ">", .num 0, .sep "s"], .text " or blocking interaction has a Cancel adjacent to its progress indicator that takes effect within ", .val .dialogCancelEffectSeconds 0 [.sep "≤", .num 0], .text " seconds with a visible confirming status change (per ", .ref .ERR_6, .text "). (", .num .marker "3", .text ") Any overlay state reachable at ", .val .dialogDeepStateLevels 0 [.sep "≥", .num 0], .text " levels of depth (or via deep-link/search) carries a clickable ancestor chain — ", .val .dialogWayfindingOnDeep 0 [.num 0], .text " wayfinding elements on such a state = fail."] },
+      head := [.text " (", .num .marker "1", .text ") Cancel/back/close visible above the fold in every overlay/wizard step — ", .val .dialogStepsWithoutExit 0 [.num 0], .text " steps without one. (", .num .marker "2", .text ") Any operation running ", .val .dialogCancelableOpSeconds 0 [.sep ">", .num 0, .sep "s"], .text " or blocking interaction has a Cancel adjacent to its progress indicator that takes effect within ", .val .dialogCancelEffectSeconds 0 [.sep "≤", .num 0], .text " seconds with a visible confirming status change (per ", .ref .ERR_6, .text "). (", .num .marker "3", .text ") Any overlay state reachable at ", .val .dialogDeepStateLevels 0 [.sep "≥", .num 0], .text " levels of depth (or via deep-link/search) carries a clickable ancestor chain — ", .val .dialogWayfindingOnDeep 0 [.num 0], .text " wayfinding elements on such a state = fail. (", .num .marker "4", .text ") Scroll to the end of a modal, drawer or sheet and keep scrolling: the page behind does not move (`overscroll-behavior: contain`). An app shell under a desktop pointer does not rubber-band."] },
     { kind := .wrong, label := "✗ WRONG.",
-      head := [.text " A wizard step with no cancel or back, so the only exit is completing the flow; a deep-linked settings pane showing only its own title with no path up; a 10-second operation launched from a modal with no cancel at all."] },
+      head := [.text " A wizard step with no cancel or back, so the only exit is completing the flow; a deep-linked settings pane showing only its own title with no path up; a 10-second operation launched from a modal with no cancel at all. A drawer whose last scroll drags the page behind it."] },
     { kind := .right, label := "✓ RIGHT.",
-      head := [.text " Every step shows a visible Cancel; `Home / Settings / Notifications / Email` renders as clickable links each jumping to that level; the in-flight operation shows a Cancel beside its progress bar that halts it instantly."] },
+      head := [.text " Every step shows a visible Cancel; `Home / Settings / Notifications / Email` renders as clickable links each jumping to that level; the in-flight operation shows a Cancel beside its progress bar that halts it instantly. At the end of the drawer the page behind stays put."] },
     { kind := .crop, label := "Crop.",
       head := [.text " DI-13 (Fig. 3-55/3-57 breadcrumbs, pp.194–197; Fig. 8-24/8-25 cancelability, pp.416–417)."] },
     { kind := .score, label := "Score (0–10).",
@@ -290,7 +290,7 @@ def DLG_8 : Rule := {
       .rung false 0 "0" [.text " — a wizard/overlay step has no cancel or back control at all (the only exit is completing the flow), OR an operation ", .val .dialogCancelableOpSeconds 0 [.sep ">", .num 0, .sep "s"], .text " launched from an overlay has no Cancel/Stop control at all ", .source "*(source: Designing Interfaces pp.415-416 Cancelability rung 0, p.194 Escape Hatch rung 0; scoring #22 rung 0, #1 rung 0)*", .text "."],
       .rung false 2 "2" [.text " — a Cancel control exists on the operation but takes noticeably ", .val .dialogCancelEffectSeconds 0 [.sep ">", .num 0, .sep "s"], .text " to take visible effect, or leaves ambiguous side effects; deep states show wayfinding text but it isn't clickable ", .source "*(Designing Interfaces p.416; scoring #22 rung 3, #1 rung — degraded wayfinding)*", .text "."],
       .rung false 4 "4" [.text " — a Cancel/back/close control is visible above the fold in every step, and the ", .val .dialogDeepStateLevels 0 [.sep "≥", .num 0], .text "-level-deep state has SOME clickable ancestor chain, but at least one link doesn't resolve to its real ancestor ", .source "*(Designing Interfaces p.194 mechanism; Krug p.101)*", .text "."],
-      .rung false 5 "5 — THRESHOLD:" [.text " Cancel/back/close visible above the fold in every overlay/wizard step; every operation ", .val .dialogCancelableOpSeconds 0 [.sep ">", .num 0, .sep "s"], .text " has a Cancel adjacent to its progress indicator halting within ", .val .dialogCancelEffectSeconds 0 [.sep "≤", .num 0, .sep "s"], .text " with a visible confirming status change; every ", .val .dialogDeepStateLevels 0 [.sep "≥", .num 0], .text "-level-deep or deep-linked state carries a clickable, correctly-resolving ancestor chain; zero trap states ", .source "*(Designing Interfaces pp.194, 415-416; Krug p.101; scoring #22 rung 5-6, #1 rung 5-6 — both objective-test floors)*", .text "."],
+      .rung false 5 "5 — THRESHOLD:" [.text " Cancel/back/close visible above the fold in every overlay/wizard step; every operation ", .val .dialogCancelableOpSeconds 0 [.sep ">", .num 0, .sep "s"], .text " has a Cancel adjacent to its progress indicator halting within ", .val .dialogCancelEffectSeconds 0 [.sep "≤", .num 0, .sep "s"], .text " with a visible confirming status change; every ", .val .dialogDeepStateLevels 0 [.sep "≥", .num 0], .text "-level-deep or deep-linked state carries a clickable, correctly-resolving ancestor chain; zero trap states ", .source "*(Designing Interfaces pp.194, 415-416; Krug p.101; scoring #22 rung 5-6, #1 rung 5-6 — both objective-test floors)*", .text ". Scrolling past the end of an overlay moves nothing behind it."],
       .rung false 7 "7" [.text " — threshold met, plus multiple concurrent cancelable operations each expose an unambiguous, specifically-labeled per-operation cancel ", .source "*(Designing Interfaces p.416; scoring #22 rung 7-8)*", .text "."],
       .rung false 9 "9" [.text " — threshold + concurrent-cancel met, plus the breadcrumb/ancestor chain is a prominent, first-class component (not buried) integrated with search/filter state ", .source "*(Designing Interfaces p.194, Fig.3-57; scoring #1 rung 9-10)*", .text "."],
       .rung false 10 "10" [.text " — full discipline: instant zero-side-effect cancellation demonstrated across all concurrent operations (per Google Play/Adobe CC), first-class integrated wayfinding, and zero trap states anywhere in the product ", .source "*(Designing Interfaces pp.194, 416-417, Fig.8-24/25; Krug p.101)*", .text "."],
@@ -300,8 +300,35 @@ def DLG_8 : Rule := {
   gap := [""]
 }
 
+def DLG_9 : Rule := {
+  id := .DLG_9
+  title := "Tooltips, hover previews and toasts keep time"
+  sections := [
+    { kind := .rule, label := "Rule.",
+      head := [.text " A tooltip waits once, then its neighbours open at once. A hover preview waits for the pointer to rest. A toast leaves on its own."] },
+    { kind := .grounding, label := "Grounding.",
+      head := [.text " Outside sources, no book: Emil Kowalski's interface skills (tooltip delay, toast timing) and impeccable (hover intent). The toast values follow a common library default."] },
+    { kind := .test, label := "Objective test.",
+      head := [.text " (", .num .marker "1", .text ") Hover three toolbar icons in turn: the second and third tooltips show in the first frame. (", .num .marker "2", .text ") A hover preview opens only after the pointer rests on its trigger; leaving closes it with no delay. (", .num .marker "3", .text ") A toast with no action leaves after ", .val .dialogToastSeconds 0 [.sep "about ", .num 0, .sep " seconds"], .text ". A toast stays longer only while it carries an action, such as Undo (", .ref .ERR_4, .text "). At most ", .val .dialogToastStackMax 0 [.num 0], .text " toasts stack."] },
+    { kind := .wrong, label := "✗ WRONG.",
+      head := [.text " A preview that pops open as the pointer crosses a list; every toolbar tooltip waits again; five toasts pile up and none leaves."] },
+    { kind := .right, label := "✓ RIGHT.",
+      head := [.text " The preview opens after a short rest; the next tooltip shows at once; a \"Saved\" toast leaves on its own after a few seconds."] },
+    { kind := .crop, label := "Crop.",
+      head := [.text " none."] },
+    { kind := .score, label := "Score — grounded ladder (0→10).",
+      lines := [
+      .rung false 0 "0 — ✗:" [.text " a hover preview opens as the pointer crosses its trigger, or a toast with no action never leaves on its own."],
+      .rung false 5 "5 — THRESHOLD:" [.text " tooltips after the first open at once. A hover preview waits for a rest and closes with no delay. A toast with no action leaves after ", .val .dialogToastSeconds 0 [.sep "about ", .num 0, .sep " seconds"], .text "."],
+      .rung false 10 "10 — ✓" [.text " the threshold holds on every surface, at most ", .val .dialogToastStackMax 0 [.num 0], .text " toasts stack, and a toast stays past its time only while it carries an action."],
+      .plain [.text "Score = highest rung whose condition AND every rung below it hold. N/A if no instances on the surface."]] },
+    { kind := .weight, label := "Weight.",
+      head := [.text " med (2): outside sources only (Emil Kowalski, impeccable); no book weight line."] } ]
+  gap := [""]
+}
+
 def doc : Doc := {
   file := "dialogs-popovers-overlays.md"
-  blocks := [prose1, .rule DLG_1, .rule DLG_2, .rule DLG_3, .rule DLG_4, .rule DLG_5, .rule DLG_6, .rule DLG_7, .rule DLG_8] }
+  blocks := [prose1, .rule DLG_1, .rule DLG_2, .rule DLG_3, .rule DLG_4, .rule DLG_5, .rule DLG_6, .rule DLG_7, .rule DLG_8, .rule DLG_9] }
 
 end DesignRules.Lib.DialogsPopoversOverlays
