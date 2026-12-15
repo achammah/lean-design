@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/banner.png" alt="Lean Design: 198 design rules your agent reads before it draws and checks before you see the page. Proven free of contradictions in Lean 4." width="100%"></p>
+<p align="center"><img src="assets/banner.gif" alt="Lean Design: one screen drawn, checked against the rules, fixed and passed, then back to the draft." width="100%"></p>
 
 <p align="center">
 <a href="#install">Install</a> ·
