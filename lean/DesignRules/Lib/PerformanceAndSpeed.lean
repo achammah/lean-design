@@ -261,8 +261,62 @@ def PERF_7 : Rule := {
   gap := [""]
 }
 
+def PERF_8 : Rule := {
+  id := .PERF_8
+  title := "Long lists"
+  sections := [
+    { kind := .rule, label := "Rule.",
+      head := [.text " A long list is virtualised, or its rows are drawn only near the screen, and a large set is paged or virtualised, never loaded whole. The list is tested with a set far longer than real data."] },
+    { kind := .grounding, label := "Grounding.",
+      head := [.text " Derived: no book states it; four outside sources state it (nextlevelbuilder/ui-ux-pro-max-skill, pbakaus/impeccable, referodesign/refero-skill, vercel-labs/agent-skills). `[derived]` Mechanism: the cost of a list grows with the rows on the page, so a list that draws all of them slows scroll and first paint as data grows."] },
+    { kind := .test, label := "Objective test.",
+      head := [.text " (a) A list of ", .val .perfListVirtualiseFrom 0 [.num 0, .sep " items or more"], .text " is virtualised, or its off-screen rows are skipped by a content-visibility rule. (b) A large set is paged or virtualised and is never fetched whole. (c) Load the list with ", .val .perfListTestRows 0 [.num 0, .sep " rows or more"], .text ": scrolling and first paint stay within the budget of ", .ref .PERF_7, .text "."] },
+    { kind := .wrong, label := "✗ WRONG.",
+      head := [.text " A table that renders every one of its rows into the page."] },
+    { kind := .right, label := "✓ RIGHT.",
+      head := [.text " A table that draws the visible rows and a small margin, and scrolls smoothly at a long length."] },
+    { kind := .crop, label := "Crop.",
+      head := [.text " none."] },
+    { kind := .score, label := "Score — grounded ladder (0→10).",
+      lines := [
+      .rung false 0 "0 — ✗:" [.text " a long list draws all its rows and scroll stutters `[derived]`."],
+      .rung false 5 "5 — THRESHOLD:" [.text " every list at the length of test point (a) is virtualised or skips off-screen rows `[derived]`."],
+      .rung false 10 "10 — ✓" [.text " + a large set is paged or virtualised, and the long-list test passes within the frame budget `[derived]`."],
+      .plain [.text "Score = highest rung whose condition AND every rung below it hold. N/A if no instances on the surface."]] },
+    { kind := .weight, label := "Weight.",
+      head := [.text " med (2): derived from outside sources; a long list is the common cause of a slow scroll."] } ]
+  gap := [""]
+}
+
+def PERF_9 : Rule := {
+  id := .PERF_9
+  title := "Font delivery"
+  sections := [
+    { kind := .rule, label := "Rule.",
+      head := [.text " Fonts are delivered in the order of need: critical fonts are preloaded, each font is cut to the scripts in use, asset hosts get an early connection, and the modern format is served first."] },
+    { kind := .grounding, label := "Grounding.",
+      head := [.text " Derived: no book states it; three outside sources state it (jakubkrehel/skills, referodesign/refero-skill, vercel-labs/agent-skills). `[derived]` Mechanism: text waits for its font, so every step that brings the font earlier or makes it smaller shortens the blank or swapped first paint."] },
+    { kind := .test, label := "Objective test.",
+      head := [.text " (a) Count the critical fonts that are not preloaded: target ", .val .perfCriticalFontsUnloaded 0 [.num 0], .text ". (b) Each font file holds only the scripts the product uses. (c) The asset host of the fonts has an early connection hint. (d) The format ", .num .example "woff2", .text " comes first; the older web format only for old browsers, and a raw desktop font file only when nothing else exists."] },
+    { kind := .wrong, label := "✗ WRONG.",
+      head := [.text " A full font file of every script loaded late from a host connected only when the font is requested."] },
+    { kind := .right, label := "✓ RIGHT.",
+      head := [.text " A subset of the used scripts, preloaded, in the modern format, from a pre-connected host."] },
+    { kind := .crop, label := "Crop.",
+      head := [.text " none."] },
+    { kind := .score, label := "Score — grounded ladder (0→10).",
+      lines := [
+      .rung false 0 "0 — ✗:" [.text " critical fonts load late and whole `[derived]`."],
+      .rung false 5 "5 — THRESHOLD:" [.text " critical fonts are preloaded and served in the modern format first `[derived]`."],
+      .rung false 10 "10 — ✓" [.text " + each font is cut to the scripts in use, and the asset host has an early connection `[derived]`."],
+      .plain [.text "Score = highest rung whose condition AND every rung below it hold. N/A if no instances on the surface."]] },
+    { kind := .weight, label := "Weight.",
+      head := [.text " med (2): derived from outside sources; font delivery sets the time to readable text."] } ]
+  gap := [""]
+}
+
 def doc : Doc := {
   file := "performance-and-speed.md"
-  blocks := [prose1, .rule PERF_1, .rule PERF_2, .rule PERF_3, .rule PERF_4, .rule PERF_5, .rule PERF_6, .rule PERF_7] }
+  blocks := [prose1, .rule PERF_1, .rule PERF_2, .rule PERF_3, .rule PERF_4, .rule PERF_5, .rule PERF_6, .rule PERF_7, .rule PERF_8, .rule PERF_9] }
 
 end DesignRules.Lib.PerformanceAndSpeed

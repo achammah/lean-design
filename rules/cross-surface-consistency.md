@@ -144,7 +144,7 @@ Pillar 4 in full: every element fits the app it lands in — same rule-set, same
 **Weight.** high (3) — Don't Make Me Think: deep-link integrity high ("zero tolerance"), name-match med — split within the source noted; the zero-tolerance half carries the majority of the principle's points, so high.
 
 ### XCON-7 — Persistent chrome is a stability promise
-**Rule.** Global navigation (site ID, sections, ≤5 utilities, search) appears in the same place, style, and item set on every screen (focused task flows — checkout, registration — excepted).
+**Rule.** Global navigation (site ID, sections, ≤5 utilities, search) appears in the same place, style, and item set on every screen (focused task flows — checkout, registration — excepted). Help, contact and chat stand in the same order on every page that shows them (addyosmani/web-quality-skills, MIT).
 **Grounding.**
 - *Don't Make Me Think* (p.97, p.101): Site ID, Sections, Utilities, Search — with the constraint: the persistent navigation fits only four or five utilities, the ones needed most; more get lost in the crowd. Mechanism: navigation that stays put on every page is what lets users stop re-orienting; crowding utilities destroys the very findability the chrome exists to provide.
 **Objective test.** Diff the nav's item set, position, and styling across ≥5 representative pages (excluding declared checkout/registration exceptions): zero unexplained differences allowed; count of persistent utility items ≤5.

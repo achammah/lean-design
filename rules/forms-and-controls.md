@@ -269,13 +269,65 @@ Score = highest rung whose condition AND every rung below it hold. N/A if no ins
 ### FORM-13 — Submit and failure keep the work of the person
 **Rule.** A submit stays live until pressed, shows progress once, keeps everything typed on failure, and confirms only after the server answers.
 **Grounding.** Outside sources, no book: impeccable, taste-skill and the Vercel agent skills; a form that loses its fields on a failure turns one error into lost work.
-**Objective test.** (1) The submit button is never disabled at rest to hint at invalid input. (2) Pressed, it shows progress and blocks a second request: click 10 times fast, one request. (3) A status line shows after 300ms. (4) Force a server error: every field keeps its value. (5) Block the endpoint: no success text appears. (6) The confirmation repeats the verb and object of the button and says when the reply comes.
+**Objective test.** (1) The submit button is never disabled at rest to hint at invalid input. (2) Pressed, it shows progress and blocks a second request: click 10 times fast, one request. (3) A status line shows after 300ms. (4) Force a server error: every field keeps its value. (5) Block the endpoint: no success text appears. (6) The confirmation repeats the verb and object of the button and says when the reply comes. (7) While it works, the submit button shows a spinner beside its label, or its label turns into the act in progress (Saving); it ignores a repeat click and stays focusable. Success is announced politely (A11Y-5); a failure moves focus to the first invalid field.
 **✗ WRONG.** A greyed-out "Submit" that wipes the form on a timeout.
 **✓ RIGHT.** "Send request" stays live; on a timeout the form keeps every field and says what failed.
 **Crop.** none.
 **Score — grounded ladder (0→10).**
 - **0 — ✗:** a failed submit empties the form, or a success shows before the server answers.
 - **5 — THRESHOLD:** the submit stays live at rest, sends one request under fast clicks, and every field keeps its value on a forced error.
-- **10 — ✓** the confirmation repeats the verb and object of the button and says when the reply comes.
+- **10 — ✓** the confirmation repeats the verb and object of the button and says when the reply comes. the working button shows a spinner, keeps or turns its label, stays focusable and announces success politely *(source: jakubkrehel/skills, shadcn-ui/ui, vercel-labs/agent-skills)*.
 Score = highest rung whose condition AND every rung below it hold. N/A if no instances on the surface.
 **Weight.** high (3): derived from outside sources; lost work is the costliest form failure.
+
+### FORM-14 — The open keyboard hides nothing that is needed
+**Rule.** With the keyboard of a phone open, the field in use, its message and the act that sends it stay in view. The act answers the first tap.
+**Grounding.** Outside sources, no book:
+- expo/skills (MIT): the field and the act stay above the keyboard, and a bar follows the keyboard frame by frame.
+- emilkowalski/skills (MIT): a field at the foot moves up, since the view gets shorter.
+- Mechanism: the keyboard takes about half of the glass. A person who cannot see the field or the act closes it, finds it, and opens it again.
+**Objective test.** On the smallest phone that counts, open each form and stand in each field. The field, its label and its message are in view. The act is in view or one scroll away, and one tap sends: a first tap that only closes the keyboard = fail. A bar above the keyboard moves with it. Once in landscape too.
+**✗ WRONG.** The last field and "Pay" lie under the keyboard.
+**✓ RIGHT.** The form moves up; "Pay" stands right above the keyboard and works at the first tap.
+**Crop.** none.
+**Score — grounded ladder (0→10).**
+- **0 — ✗:** a person types into a field that they cannot see `[derived]`.
+- **5 — THRESHOLD:** field, message and act are in view with the keyboard open, in every form `[derived]`.
+- **10 — ✓** the act, the next field and the fitting kind of keyboard are all within reach of the thumb `[derived]`.
+Score = highest rung whose condition + all below hold. N/A if no instances on the surface.
+**Weight.** high (3): on every phone form.
+
+### FORM-15 — Signing in asks for no memory test
+**Rule.** Signing in never depends on remembering or retyping alone. A password manager and paste work, the password can be shown, and one other way stands beside it: a key of the device, a link by mail, or an account that the person already has.
+**Grounding.** Outside sources, no book:
+- nextlevelbuilder/ui-ux-pro-max-skill (MIT): paste and password managers work, a way without a password is offered, and the password can be shown.
+- addyosmani/web-quality-skills (MIT): a way that needs no memory test is offered.
+- The accessibility standard of the web asks the same under "Accessible Authentication".
+- Mechanism: a person who must copy a word letter by letter makes errors, and some cannot do it at all.
+**Objective test.** Let a password manager fill the form: both fields take it. Paste into every field, the code field too: a code of six signs lands at one paste. The control that shows the password has a name and a state. There is a way in with no password. No puzzle and no "type the letters of this picture".
+**✗ WRONG.** Six boxes for the code, each takes one typed digit, and paste is off.
+**✓ RIGHT.** One field takes the whole code; "Send me a link" stands under it.
+**Crop.** none.
+**Score — grounded ladder (0→10).**
+- **0 — ✗:** paste is blocked, or a puzzle stands in the way `[derived]`.
+- **5 — THRESHOLD:** managers and paste work, the password can be shown, and one other way is offered `[derived]`.
+- **10 — ✓** a person who comes back is in with one touch `[derived]`.
+Score = highest rung whose condition + all below hold. N/A if no instances on the surface.
+**Weight.** high (3): the door of the product.
+
+### FORM-16 — Enter does what the field expects
+**Rule.** In a field of one line, Enter sends the form. In a field of several lines, Enter makes a new line, and the command key with Enter sends. While signs are being composed, Enter only confirms them.
+**Grounding.** Outside sources, no book:
+- vercel-labs/web-interface-guidelines (MIT): Enter sends from a field of one line; a field of several lines keeps Enter for itself.
+- nextlevelbuilder/ui-ux-pro-max-skill (MIT): Enter that confirms a composed sign never sends.
+- Mechanism: people press Enter without a look. One wrong meaning sends half a message, or does nothing.
+**Objective test.** Press Enter in each field of one line: the form is sent. Press it in each field of several lines: a new line. A message field may send with Enter when it says so beside it and Shift with Enter makes a new line. Type a word with a Japanese or Chinese input and confirm it with Enter: nothing is sent.
+**✗ WRONG.** Enter does nothing in the search field, and sends the half-written note.
+**✓ RIGHT.** Enter starts the search; in the note it makes a new line, and the keys that send stand beside the button.
+**Crop.** none.
+**Score — grounded ladder (0→10).**
+- **0 — ✗:** Enter sends unfinished text, or does nothing in a form of one field `[derived]`.
+- **5 — THRESHOLD:** Enter has its usual meaning in each field, and composed signs are never sent by accident `[derived]`.
+- **10 — ✓** the meaning of Enter is shown wherever it differs from the usual one `[derived]`.
+Score = highest rung whose condition + all below hold. N/A if no instances on the surface.
+**Weight.** med (2): small, and met many times a day.

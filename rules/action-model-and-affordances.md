@@ -11,7 +11,7 @@ What looks interactive, what each control promises, how actions are ranked and r
 - *Universal Principles* (Mental Model), p.154 Mechanism: the ABS-brakes case — despite measurable benefits in controlled tests, antilock brakes did not cut real-world accidents (p.155) because drivers kept the old pump-the-brakes reflex. (MAYA), p.162 — novelty wins only inside a recognizable category envelope for non-expert audiences.
 - *Don't Make Me Think*, p.51 — a replacement must be self-evident with no learning curve, or add value worth the curve (p.47, 51). Search specifically must look like search, p.102 — no clever relabeling, no premature scope options.
 - *About Face*, p.430 and "Consistency doesn't imply rigidity." (p.431) — diverge in the spirit, not the letter, of the established pattern.
-**Objective test.** For any new/changed pattern: (a) does a platform convention or top-5-by-traffic competitor already use this pattern in this location — yes/no; (b) if no, a written rationale exists (not "we like it"); (c) a structural redesign of an existing product ships with an opt-in/preview/revert path for ≥1 release cycle. Any (a)+(b) double-no, or (c)-no on a structural change, fails. Pre-ship prediction test for model-violating behaviors: ask users to predict what the control will do BEFORE using it — most users predicting the OLD behavior = revert or add explicit onboarding/signifiers (UP p.155).
+**Objective test.** For any new/changed pattern: (a) does a platform convention or top-5-by-traffic competitor already use this pattern in this location — yes/no; (b) if no, a written rationale exists (not "we like it"); (c) a structural redesign of an existing product ships with an opt-in/preview/revert path for ≥1 release cycle. Any (a)+(b) double-no, or (c)-no on a structural change, fails. Pre-ship prediction test for model-violating behaviors: ask users to predict what the control will do BEFORE using it — most users predicting the OLD behavior = revert or add explicit onboarding/signifiers (UP p.155). (d) Where the platform supplies the menu, sheet, tab bar, header or navigator, the product uses the real one; rebuilding such chrome in script = flag unless a written rationale names what the native one cannot do. (e) A pattern carried to another platform is translated, never transplanted: a tab bar becomes a navigation bar, rail or drawer; an action sheet becomes a bottom sheet or dialog; an edge-swipe back becomes the predictive back of the target.
 **✗ WRONG.** Settings search moved to a floating bottom-right icon with no rationale, shipped to 100% in one release; swipe-left silently remapped from delete to archive — trained users silently archive mail they meant to delete.
 **✓ RIGHT.** Search stays in the top bar; the variant ships as an opt-in beta first; the remap either keeps the trained gesture or signposts the new mapping with a distinct color/icon during the gesture itself.
 **Crop.** LU-01, UP-13, UP-24.
@@ -19,7 +19,7 @@ What looks interactive, what each control promises, how actions are ranked and r
 - **0** — ≥2 double-no pattern mismatches (no convention/competitor match, no rationale) AND a structural redesign shipped to 100% with no opt-in/preview/revert *(source: Laws of UX — Jakob's Law p.1,4 Snapchat case; About Face p.430)*.
 - **2** — exactly 1 double-no pattern with no rationale; redesigns, if any, still shipped with no staged path *(DMMT p.51)*.
 - **4** — no double-no patterns remain, but a structural redesign (if present) ships with no staged disclosure at all *(LU p.4-5 contrast case)*.
-- **5 — THRESHOLD:** every new/changed pattern either matches a platform convention/top-5 competitor in that location, or carries a written specific rationale *(DMMT p.51; About Face p.430)*.
+- **5 — THRESHOLD:** every new/changed pattern either matches a platform convention/top-5 competitor in that location, or carries a written specific rationale *(DMMT p.51; About Face p.430)*. A menu, sheet, tab bar or navigator that the platform supplies is the platform's own, or carries a written rationale *(source: expo/skills, vercel-labs/agent-skills, pbakaus/impeccable)*.
 - **6** — + any structural redesign discloses the departure somewhere (release note, settings), even if only away from point of use *(LU p.5 YouTube case, partial)*.
 - **7** — + structural redesigns ship with an opt-in/preview/revert path for ≥1 release cycle *(LU p.4-5, YouTube vs Snapchat)*.
 - **8** — + trained-gesture/behavior remaps are signposted during the gesture itself (distinct color/icon/label) rather than only in a settings note *(UP — Mental Model p.155 mechanism)*.
@@ -177,6 +177,7 @@ Score = highest rung whose condition + all below hold. N/A if no instances on th
 **Rule.** Beyond a handful of universal glyphs, icon-only actions fail; and where the pending operation is knowable, the label states it ("Undo Typing", "Add [person] to Contacts") — specific, yet MINIMAL: verbose multi-clause labels are their own noise. A committing button reads as a verb and its object ("Save invoice", "Delete 3 files") `[derived]`; a label that says nothing about its act ("OK", "Submit", "Confirm", "Yes", "No", "Learn more", "Click here", "Read more", "Discover", "Explore", a bare "More") sends the reader back to the question to learn what the button does. A "More" menu that holds the overflow of named actions stays. A keyboard shortcut shown on screen is drawn as a keycap.
 **Grounding.**
 - *Laws of UX*, p.49 — the heart/star glyphs alone span favorite/like/bookmark/rate/featured; once an interface is abstracted this far, it no longer shows which actions are available (p.48). Label anything beyond home/search/back/close/menu (p.49).
+- Counted blind `[derived]`: 2 of 5 dashboards picked by one demanding person, against 0 of 40 others. The main button names its object or its moment ("Send at nine", "Hold North Shore").
 - *Designing Interfaces* (Smart Menu Items), p.402 On undo specifically, dynamic labels are critical here, since they say what will happen (p.421) — users have no mental model of the undo stack.
 - *Don't Make Me Think*, p.77 — the minimality bound: extra label words are scanning noise.
 - Outside sources for the added barred labels and the keycap drawing: taste-skill and unslop (credit: Damir Sokolovsky, unslop, CC BY 4.0).
@@ -331,13 +332,31 @@ Score = highest rung whose condition + all below hold. N/A if no instances on th
 ### AFFORD-16 — Direct manipulation follows the finger
 **Rule.** A dragged element tracks the pointer one to one and settles by its release speed. It never fights the page or a second finger, and every gesture also works by click and keyboard.
 **Grounding.** Outside sources, no book: Emil Kowalski's interface skills (drag, flick, spring and hold), impeccable, and Vercel's interface guidelines (touch action and cancel paths).
-**Objective test.** (1) Drag slowly: the element never trails the pointer. (2) A flick faster than about 0.11px per ms dismisses a short drag. (3) Past an edge the element follows at about one fifth of the pointer's travel. (4) Release settles with a spring seeded by the release speed; two flicks land differently. (5) The backdrop of a dragged sheet follows its position. (6) A second finger is ignored; cancel, lost capture, release outside and window blur all end the drag cleanly. (7) A custom gesture declares its axis (`touch-action`). (8) A tap cancels when dragged off; a drag picks its direction after about 10px. (9) A hold-to-confirm fills linearly in about 2s and snaps back in about 200ms. (10) A snap target comes from the projected rest point. (11) A drag selects no text, and the content stays selectable at rest. (12) Every gesture also works by click and keyboard (DENS-8).
+**Objective test.** (1) Drag slowly: the element never trails the pointer. (2) A flick faster than about 0.11px per ms dismisses a short drag. (3) Past an edge the element follows at about one fifth of the pointer's travel. (4) Release settles with a spring seeded by the release speed; two flicks land differently. (5) The backdrop of a dragged sheet follows its position. (6) A second finger is ignored; cancel, lost capture, release outside and window blur all end the drag cleanly. (7) A custom gesture declares its axis (`touch-action`). (8) A tap cancels when dragged off; a drag picks its direction after about 10px. (9) A hold-to-confirm fills linearly in about 2s and snaps back in about 200ms. (10) A snap target comes from the projected rest point. (11) A drag selects no text, and the content stays selectable at rest. (12) Every gesture also works by click and keyboard (DENS-8). (13) A gesture handler, and the touch-action that goes with it, applies to the surface that needs it and never to the page. A swipe along the scroll axis across a custom control scrolls the page and does not drive the control. A custom horizontal swipe over main content, which collides with system gestures = flag.
 **✗ WRONG.** A sheet that lags the finger and jumps when a second finger lands.
 **✓ RIGHT.** The sheet tracks the finger and flicks away on a short fast swipe.
 **Crop.** none.
 **Score — grounded ladder (0→10).**
 - **0 — ✗:** the dragged element trails the pointer, or a gesture is the only way to do its action.
-- **5 — THRESHOLD:** the element tracks the pointer one to one. A second finger and every cancel path end the drag cleanly. Every gesture also works by click and keyboard.
+- **5 — THRESHOLD:** the element tracks the pointer one to one. A second finger and every cancel path end the drag cleanly. Every gesture also works by click and keyboard. Its gesture handler stands on its own surface only, and a swipe along the page's scroll axis scrolls the page *(source: jakubkrehel/skills, nextlevelbuilder/ui-ux-pro-max-skill, pbakaus/impeccable)*.
 - **10 — ✓** every item of the test holds on every gesture of the product. A flick settles by its release speed, and a snap lands on the projected rest point.
 Score = highest rung whose condition AND every rung below it hold. N/A if no instances on the surface.
 **Weight.** med (2): outside sources only (Emil Kowalski, impeccable, Vercel); no book weight line.
+
+### AFFORD-17 — Shortcuts stay out of the way
+**Rule.** A shortcut of one key does nothing while a person types, and it can be switched off. Each shortcut stands beside its command, in the signs of the keyboard of that person.
+**Grounding.** Outside sources, no book:
+- emilkowalski/skills (MIT): a single key is ignored while a field has the cursor or another key is held.
+- addyosmani/web-quality-skills (MIT): a shortcut of one key can be switched off or changed.
+- vercel-labs/web-interface-guidelines (MIT): shortcuts work on other key layouts and show the signs of the platform.
+- Mechanism: a person who writes "archive" must not archive anything, and voice control types whole words at once.
+**Objective test.** Put the cursor into each text field and press every shortcut key: only letters appear. Find the switch that turns them off. Each shortcut is shown in the menu line or in the note of its control. Press each one once: an act that cannot be undone still asks first (ERR-5).
+**✗ WRONG.** The letter "e" archives a mail while the person writes the answer.
+**✓ RIGHT.** The same key works on the list, stays silent in the answer, and stands beside "Archive" in the menu.
+**Crop.** none.
+**Score — grounded ladder (0→10).**
+- **0 — ✗:** a key typed into a field starts an act `[derived]`.
+- **5 — THRESHOLD:** no shortcut fires while a person types, and each one is shown beside its command `[derived]`.
+- **10 — ✓** one key opens the list of all shortcuts, and a person may change them `[derived]`.
+Score = highest rung whose condition + all below hold. N/A if no instances on the surface.
+**Weight.** med (2): for tools that people use all day.

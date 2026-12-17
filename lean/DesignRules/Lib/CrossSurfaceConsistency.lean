@@ -236,7 +236,7 @@ def XCON_7 : Rule := {
   title := "Persistent chrome is a stability promise"
   sections := [
     { kind := .rule, label := "Rule.",
-      head := [.text " Global navigation (site ID, sections, ", .val .xconUtilityItems 0 [.sep "≤", .num 0], .text " utilities, search) appears in the same place, style, and item set on every screen (focused task flows — checkout, registration — excepted)."] },
+      head := [.text " Global navigation (site ID, sections, ", .val .xconUtilityItems 0 [.sep "≤", .num 0], .text " utilities, search) appears in the same place, style, and item set on every screen (focused task flows — checkout, registration — excepted). Help, contact and chat stand in the same order on every page that shows them (addyosmani/web-quality-skills, MIT)."] },
     { kind := .grounding, label := "Grounding.",
       lines := [
       .bullet [.text "*Don't Make Me Think* (p.97, p.101): Site ID, Sections, Utilities, Search — with the constraint: the persistent navigation fits only four or five utilities, the ones needed most; more get lost in the crowd. Mechanism: navigation that stays put on every page is what lets users stop re-orienting; crowding utilities destroys the very findability the chrome exists to provide."] ] },

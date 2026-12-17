@@ -474,8 +474,66 @@ def LAY_13 : Rule := {
   gap := [""]
 }
 
+def LAY_14 : Rule := {
+  id := .LAY_14
+  title := "Chips and badges keep their words"
+  sections := [
+    { kind := .rule, label := "Rule.",
+      head := [.text " A badge stays whole on one line, and the name beside it gives way. A set of chips wraps, or shows the first ones and a button with the number of the rest. No chip is cut and none runs out of its box."] },
+    { kind := .grounding, label := "Grounding.",
+      head := [.text " Outside sources, no book:"],
+      lines := [
+      .bullet [.text "nextlevelbuilder/ui-ux-pro-max-skill (MIT): a set of chips wraps or hides its rest behind a button that works, and a badge is never cut."],
+      .bullet [.text "emilkowalski/skills (MIT): a line with many tags shows a few and the number of the rest."],
+      .bullet [.text "Mechanism: a badge is read as one sign. Half a badge is a wrong word."]] },
+    { kind := .test, label := "Objective test.",
+      head := [.text " Give one item twelve tags and the longest label that the product allows, in the narrowest column and at double text size. Each badge is whole, the name is cut before it (", .ref .TABLE_1, .text "), and the button with the number opens the rest by the keyboard too. A badge tells a state and does nothing; a chip is a value or an act and looks pressable (", .ref .AFFORD_2, .text ")."] },
+    { kind := .wrong, label := "✗ WRONG.",
+      head := [.text " A line four rows high, full of tags, with the last one cut at the edge."] },
+    { kind := .right, label := "✓ RIGHT.",
+      head := [.text " Three tags and \"", .num .example "+9", .text "\"."] },
+    { kind := .crop, label := "Crop.",
+      head := [.text " none."] },
+    { kind := .score, label := "Score — grounded ladder (0→10).",
+      lines := [
+      .rung false 0 "0 — ✗:" [.text " a label is cut or runs out of its box `[derived]`."],
+      .rung false 5 "5 — THRESHOLD:" [.text " every badge is whole and every set of chips wraps or counts its rest `[derived]`."],
+      .rung false 10 "10 — ✓" [.text " the tags shown first are the ones that the person filters by `[derived]`."],
+      .plain [.text "Score = highest rung whose condition + all below hold. N/A if no instances on the surface."]] },
+    { kind := .weight, label := "Weight.",
+      head := [.text " low (1): it shows with real data only."] } ]
+  gap := [""]
+}
+
+def LAY_15 : Rule := {
+  id := .LAY_15
+  title := "Orientation and tablets"
+  sections := [
+    { kind := .rule, label := "Rule.",
+      head := [.text " A layout does not lock to one orientation: in landscape it is rebuilt as panes side by side with repositioned controls, with nothing clipped or letterboxed, and a tablet gets two columns, side panels or master-detail. An orientation is fixed only when the task itself requires it, never to hide a layout defect."] },
+    { kind := .grounding, label := "Grounding.",
+      head := [.text " Derived: no book states it; three outside sources state it (addyosmani/web-quality-skills, nextlevelbuilder/ui-ux-pro-max-skill, pbakaus/impeccable). `[derived]` Mechanism: a person holds the device the way it rests, in a stand or on a desk; a layout that works in one orientation only shuts that person out."] },
+    { kind := .test, label := "Objective test.",
+      head := [.text " (a) Turn the phone to landscape on each screen: all content stays readable and every control reachable, with nothing clipped or letterboxed. (b) On a tablet width the layout holds at least ", .val .layoutTabletColumns 0 [.num 0], .text " columns, a side panel or master-detail where a list leads to a detail. (c) Count the orientation locks that no task demands: target ", .val .layoutOrientationLocks 0 [.num 0], .text "."] },
+    { kind := .wrong, label := "✗ WRONG.",
+      head := [.text " A phone app locked to portrait to hide a broken landscape; a tablet showing the phone layout stretched."] },
+    { kind := .right, label := "✓ RIGHT.",
+      head := [.text " Landscape puts the list and the detail side by side; the tablet follows the orientation."] },
+    { kind := .crop, label := "Crop.",
+      head := [.text " none."] },
+    { kind := .score, label := "Score — grounded ladder (0→10).",
+      lines := [
+      .rung false 0 "0 — ✗:" [.text " content is clipped or unreadable in one orientation `[derived]`."],
+      .rung false 5 "5 — THRESHOLD:" [.text " both orientations stay readable and operable, and no orientation lock lacks a task `[derived]`."],
+      .rung false 10 "10 — ✓" [.text " + landscape restructures into panes, and the tablet takes two columns or master-detail `[derived]`."],
+      .plain [.text "Score = highest rung whose condition AND every rung below it hold. N/A if no instances on the surface."]] },
+    { kind := .weight, label := "Weight.",
+      head := [.text " med (2): derived from outside sources; a locked or broken orientation shuts out people who cannot turn the device."] } ]
+  gap := [""]
+}
+
 def doc : Doc := {
   file := "layout-balance-composition.md"
-  blocks := [prose1, .rule LAY_1, .rule LAY_2, .rule LAY_3, .rule LAY_4, .rule LAY_5, .rule LAY_6, .rule LAY_7, .rule LAY_8, .rule LAY_9, .rule LAY_10, .rule LAY_11, .rule LAY_12, .rule LAY_13] }
+  blocks := [prose1, .rule LAY_1, .rule LAY_2, .rule LAY_3, .rule LAY_4, .rule LAY_5, .rule LAY_6, .rule LAY_7, .rule LAY_8, .rule LAY_9, .rule LAY_10, .rule LAY_11, .rule LAY_12, .rule LAY_13, .rule LAY_14, .rule LAY_15] }
 
 end DesignRules.Lib.LayoutBalanceComposition

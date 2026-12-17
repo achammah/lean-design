@@ -32,7 +32,7 @@ Needs the Lean toolchain named in `lean-toolchain` (install it with `elan`).
 lake env lean --run Main.lean ../rules
 ```
 
-This writes the 25 rule files into `../rules/` (198 rules, 0 loose numbers).
+This writes the 31 rule files into `../rules/` (270 rules, 0 loose numbers).
 
 ## Layout
 

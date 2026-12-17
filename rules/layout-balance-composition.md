@@ -292,3 +292,34 @@ Score = highest rung whose condition AND every rung below it hold. N/A if no ins
 - **10 — ✓** every fixed bar, toast and sheet reads as drawn for the device: clear of the notch, the home bar and the corners, with its background still reaching the edge `[derived]`.
 Score = highest rung whose condition AND every rung below it hold. N/A if no instances on the surface.
 **Weight.** med (2) — derived from outside sources (impeccable, Emil Kowalski, Vercel); no book weight line.
+
+### LAY-14 — Chips and badges keep their words
+**Rule.** A badge stays whole on one line, and the name beside it gives way. A set of chips wraps, or shows the first ones and a button with the number of the rest. No chip is cut and none runs out of its box.
+**Grounding.** Outside sources, no book:
+- nextlevelbuilder/ui-ux-pro-max-skill (MIT): a set of chips wraps or hides its rest behind a button that works, and a badge is never cut.
+- emilkowalski/skills (MIT): a line with many tags shows a few and the number of the rest.
+- Mechanism: a badge is read as one sign. Half a badge is a wrong word.
+**Objective test.** Give one item twelve tags and the longest label that the product allows, in the narrowest column and at double text size. Each badge is whole, the name is cut before it (TABLE-1), and the button with the number opens the rest by the keyboard too. A badge tells a state and does nothing; a chip is a value or an act and looks pressable (AFFORD-2).
+**✗ WRONG.** A line four rows high, full of tags, with the last one cut at the edge.
+**✓ RIGHT.** Three tags and "+9".
+**Crop.** none.
+**Score — grounded ladder (0→10).**
+- **0 — ✗:** a label is cut or runs out of its box `[derived]`.
+- **5 — THRESHOLD:** every badge is whole and every set of chips wraps or counts its rest `[derived]`.
+- **10 — ✓** the tags shown first are the ones that the person filters by `[derived]`.
+Score = highest rung whose condition + all below hold. N/A if no instances on the surface.
+**Weight.** low (1): it shows with real data only.
+
+### LAY-15 — Orientation and tablets
+**Rule.** A layout does not lock to one orientation: in landscape it is rebuilt as panes side by side with repositioned controls, with nothing clipped or letterboxed, and a tablet gets two columns, side panels or master-detail. An orientation is fixed only when the task itself requires it, never to hide a layout defect.
+**Grounding.** Derived: no book states it; three outside sources state it (addyosmani/web-quality-skills, nextlevelbuilder/ui-ux-pro-max-skill, pbakaus/impeccable). `[derived]` Mechanism: a person holds the device the way it rests, in a stand or on a desk; a layout that works in one orientation only shuts that person out.
+**Objective test.** (a) Turn the phone to landscape on each screen: all content stays readable and every control reachable, with nothing clipped or letterboxed. (b) On a tablet width the layout holds at least 2 columns, a side panel or master-detail where a list leads to a detail. (c) Count the orientation locks that no task demands: target 0.
+**✗ WRONG.** A phone app locked to portrait to hide a broken landscape; a tablet showing the phone layout stretched.
+**✓ RIGHT.** Landscape puts the list and the detail side by side; the tablet follows the orientation.
+**Crop.** none.
+**Score — grounded ladder (0→10).**
+- **0 — ✗:** content is clipped or unreadable in one orientation `[derived]`.
+- **5 — THRESHOLD:** both orientations stay readable and operable, and no orientation lock lacks a task `[derived]`.
+- **10 — ✓** + landscape restructures into panes, and the tablet takes two columns or master-detail `[derived]`.
+Score = highest rung whose condition AND every rung below it hold. N/A if no instances on the surface.
+**Weight.** med (2): derived from outside sources; a locked or broken orientation shuts out people who cannot turn the device.

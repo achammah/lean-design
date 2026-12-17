@@ -103,7 +103,17 @@ inductive Quantity where
   | svgScenePrimitives | svgSceneSizeFloor | imageWashAlpha | imageOpacity | phoneCropSafeWidth | softShadowLayerAlpha | modalBackdropDim | colourFieldBlobBlur
   | glassFillLight | glassFillDark | glassBackdropBlur | photoBarOpacity | showcaseGradientStops | showcaseGrain | areaChartFill | radiusTagMediumScale
   | radiusControlMediumScale | radiusCardMediumScale | radiusPanelMediumScale | radiusControlSmallScale | radiusCardSmallScale | radiusCardLargeScale | iconRenderedSizeSet
-  | cardPaddingSpacious | sectionGapSpacious | fontWeightsHeavySetting | iconStrokeSetting
+  | cardPaddingSpacious | sectionGapSpacious | fontWeightsHeavySetting | iconStrokeSetting | oklchLightnessOfMidToneFill | chromaticHuesPerScreen | hueMergeAngle
+  | markMeaningReadTime | gradientSurfacesPerScreen | contentColumnsPhone | contentColumnsTablet | contentColumnsDesktop | sideMenuWidthShare | footBarPlaces
+  | setViewsPerScreenSmall | setViewsPerScreenDesktop | openLayerCount | pressesToTheSourceOfAClaim | stressedPartsPerDiagram | shortestPieceOfABentLine
+  | soundsOrTicksPerAct | shortestLifeOfAWaitingSign | hueDistanceOfAStatusFromTheAccent | iconStrokeBesideBoldText | iconSizeToFontSizeRatio | iconSizeBesideBodyText
+  | iconSizeBesideSubheadText | iconSizeBesideHeadingText | iconNativeGrid | lockTraitsKept | lockBorrowedDetails | chartColourRoles | tokensUsedOutOfRole
+  | hueNamedSemanticTokens | rawColourLiteralsInComponents | componentsReadingPrimitiveColour | mainLandmarksPerPage | unlabelledRepeatedLandmarks | exitUpwardMove
+  | exitBlur | exitRecipeDuration | exitRecipeEnterDuration | textSwapMove | dropdownMove | drawerTravelShare | listRowSlide | listRowEnterDuration | listRowCollapseDuration
+  | listStaggerStep | staggeredItemCount | chunkStaggerStep | wordStaggerStep | chunkEntranceRise | chunkEntranceBlur | chunkEntranceDuration | motionDurationTokens
+  | motionDistanceTokens | smallContainerCrossfadeShift | popoverStartScale | modalStartScale | overlayEnterDuration | overlayExitDuration | motionReplaySpeed
+  | motionFramesPerReview | motionCaptureRate | opticalGlyphShift | virtualisedListItems | longListTestRows | pagesSharingDocumentTitle | tabletColumns
+  | unneededOrientationLocks | criticalFontsWithoutPreload | springBounce | springResponse | springStiffness | springDamping
   deriving DecidableEq
 
 inductive ValueId where
@@ -203,7 +213,17 @@ inductive ValueId where
   | depthSoftShadowAlphaMax | depthSoftShadowAlpha | depthModalDim | settingFieldBlobCount | settingFieldBlobBlur | settingFieldReach | settingGlassFill
   | settingGlassFillDark | settingGlassBlur | settingPhotoBarOpacity | settingGradientHueSpan | settingShowcaseGradientStops | settingShowcaseGrain | settingAreaFill
   | settingRadiusTagMedium | settingRadiusControlMedium | settingRadiusCardMedium | settingRadiusPanelMedium | settingRadiusControlSmall | settingRadiusCardSmall
-  | settingRadiusCardLarge | settingIconSizes | typoWeightsHeavy | settingIconStroke
+  | settingRadiusCardLarge | settingIconSizes | typoWeightsHeavy | settingIconStroke | colorMidToneFill | colorScreenHues | colorHueMerge | dataMarkMeaningSeconds
+  | craftGradientSurfaces | choicePhoneColumns | choiceTabletColumns | choiceDesktopColumns | choiceMenuShare | choiceFootPlaces | choiceViewsSmall | choiceViewsDesktop
+  | choiceOpenLayers | assistSourcePresses | diagramStressedParts | diagramLineBend | feedTicksPerAct | feedLoaderMinimum | colorStatusHueDistance | craftIconStrokeBold
+  | craftIconSizeToText | craftIconSizeBodyText | craftIconSizeSubheadText | craftIconSizeHeadingText | craftIconNativeGrids | craftLockTraits | craftLockBorrowed
+  | colorChartRoles | colorTokensOutOfRole | colorHueNamedSemantics | colorRawLiteralsInComponents | colorComponentsReadingPrimitives | a11yMainLandmarks
+  | a11yUnlabelledRepeatedLandmarks | feedExitRise | feedExitBlur | feedExitDuration | feedExitEnterDuration | feedTextSwapShift | feedDropdownShift | feedDrawerTravelMax
+  | feedRowSlide | feedRowEnterDuration | feedRowCollapseDuration | feedListStaggerMax | feedStaggeredItemsMax | feedChunkStagger | feedWordStagger | feedChunkRise
+  | feedChunkBlur | feedChunkDuration | feedTokenDurations | feedTokenDistances | feedSmallContainerShift | feedPopoverStartScale | feedModalStartScale
+  | feedOverlayEnterDuration | feedOverlayExitDuration | methSlowReplaySpeed | methMotionFrames | methCaptureFps | typoOpticalShift | perfListVirtualiseFrom
+  | perfListTestRows | navPagesSharingTitle | layoutTabletColumns | layoutOrientationLocks | perfCriticalFontsUnloaded | feedSpringBounce | feedSpringResponse
+  | feedSpringStiffness | feedSpringDamping
   deriving DecidableEq
 
 structure Value where
@@ -846,6 +866,78 @@ def ValueId.get : ValueId → Value
   | .settingIconSizes => { q := .iconRenderedSizeSet, scope := .any, rel := .oneOf, forms := [[16, 20, 24, 28, 32, 40, 48]], unit := "px", what := "rendered icon sizes when the record names an icon set" }
   | .typoWeightsHeavy => { q := .fontWeightsHeavySetting, scope := .appScreen, rel := .oneOf, forms := [[400, 500], [700]], unit := "", what := "weights of the Heavy weight range: two weights for text, and one for headings" }
   | .settingIconStroke => { q := .iconStrokeSetting, scope := .any, rel := .between, forms := [[1, 5, 2]], unit := "px", what := "the one icon stroke width the record names for the whole product" }
+  | .colorMidToneFill => { q := .oklchLightnessOfMidToneFill, scope := .any, rel := .between, forms := [[60, 85]], unit := "%", what := "OKLCH lightness band of a saturated fill that holds no text" }
+  | .colorScreenHues => { q := .chromaticHuesPerScreen, scope := .appScreen, rel := .atMost, forms := [[4]], unit := "", what := "distinct chromatic hues on one app screen under the restrained colour strategy: the accent and the state hues" }
+  | .colorHueMerge => { q := .hueMergeAngle, scope := .any, rel := .atMost, forms := [[20]], unit := "°", what := "hue distance within which two colours count as one hue" }
+  | .dataMarkMeaningSeconds => { q := .markMeaningReadTime, scope := .any, rel := .atMost, forms := [[5]], unit := "s", what := "time a reader takes to state what one mark of a visual is and what it measures" }
+  | .craftGradientSurfaces => { q := .gradientSurfacesPerScreen, scope := .appScreen, rel := .atMost, forms := [[1]], unit := "", what := "gradient surfaces on one app screen (gradient fill, gradient ring, coloured glow), each repeated element counted once" }
+  | .choicePhoneColumns => { q := .contentColumnsPhone, scope := .phone, rel := .exactly, forms := [[1]], unit := "", what := "columns of content on a phone" }
+  | .choiceTabletColumns => { q := .contentColumnsTablet, scope := .any, rel := .atMost, forms := [[2]], unit := "", what := "columns of content on a tablet" }
+  | .choiceDesktopColumns => { q := .contentColumnsDesktop, scope := .appScreen, rel := .atMost, forms := [[3]], unit := "", what := "columns of content on a desktop beside the menu" }
+  | .choiceMenuShare => { q := .sideMenuWidthShare, scope := .appScreen, rel := .between, forms := [[13, 22]], unit := "%", what := "share of the window width that a side menu of words takes on a desktop" }
+  | .choiceFootPlaces => { q := .footBarPlaces, scope := .phone, rel := .between, forms := [[3, 5]], unit := "", what := "places in a bar at the foot of a phone" }
+  | .choiceViewsSmall => { q := .setViewsPerScreenSmall, scope := .phone, rel := .atMost, forms := [[2]], unit := "", what := "different ways to draw a set on one phone or tablet screen" }
+  | .choiceViewsDesktop => { q := .setViewsPerScreenDesktop, scope := .appScreen, rel := .atMost, forms := [[3]], unit := "", what := "different ways to draw a set on one desktop screen" }
+  | .choiceOpenLayers => { q := .openLayerCount, scope := .any, rel := .atMost, forms := [[1]], unit := "", what := "layers open over a page at one time" }
+  | .assistSourcePresses => { q := .pressesToTheSourceOfAClaim, scope := .any, rel := .atMost, forms := [[1]], unit := "", what := "presses from a generated claim to its source" }
+  | .diagramStressedParts => { q := .stressedPartsPerDiagram, scope := .any, rel := .atMost, forms := [[2]], unit := "", what := "parts of a diagram that carry emphasis" }
+  | .diagramLineBend => { q := .shortestPieceOfABentLine, scope := .any, rel := .atLeast, forms := [[16]], unit := "px", what := "length of the middle piece of a bent line in a diagram" }
+  | .feedTicksPerAct => { q := .soundsOrTicksPerAct, scope := .any, rel := .atMost, forms := [[1]], unit := "", what := "sounds or ticks of the device for one act of the person" }
+  | .feedLoaderMinimum => { q := .shortestLifeOfAWaitingSign, scope := .any, rel := .atLeast, forms := [[300]], unit := "ms", what := "time a sign of waiting stays once it has appeared" }
+  | .colorStatusHueDistance => { q := .hueDistanceOfAStatusFromTheAccent, scope := .any, rel := .atLeast, forms := [[15]], unit := "°", what := "distance in hue between a status colour and the accent" }
+  | .craftIconStrokeBold => { q := .iconStrokeBesideBoldText, scope := .any, rel := .exactly, forms := [[2, 5]], unit := "px", what := "stroke width of an icon beside bold text" }
+  | .craftIconSizeToText => { q := .iconSizeToFontSizeRatio, scope := .any, rel := .between, forms := [[1, 1, 25]], unit := "×", what := "size of an inline icon as a multiple of the font size beside it" }
+  | .craftIconSizeBodyText => { q := .iconSizeBesideBodyText, scope := .any, rel := .exactly, forms := [[16]], unit := "px", what := "rendered icon size beside body text" }
+  | .craftIconSizeSubheadText => { q := .iconSizeBesideSubheadText, scope := .any, rel := .between, forms := [[18, 20]], unit := "px", what := "rendered icon size beside a subhead" }
+  | .craftIconSizeHeadingText => { q := .iconSizeBesideHeadingText, scope := .any, rel := .between, forms := [[20, 24]], unit := "px", what := "rendered icon size beside a heading" }
+  | .craftIconNativeGrids => { q := .iconNativeGrid, scope := .any, rel := .oneOf, forms := [[16, 20, 24]], unit := "px", what := "native pixel grids an icon set is drawn on" }
+  | .craftLockTraits => { q := .lockTraitsKept, scope := .any, rel := .between, forms := [[3, 5]], unit := "", what := "traits a reference lock says must survive" }
+  | .craftLockBorrowed => { q := .lockBorrowedDetails, scope := .any, rel := .between, forms := [[1, 2]], unit := "", what := "details a reference lock borrows from the reference" }
+  | .colorChartRoles => { q := .chartColourRoles, scope := .any, rel := .exactly, forms := [[5]], unit := "", what := "chart colour roles a theme names" }
+  | .colorTokensOutOfRole => { q := .tokensUsedOutOfRole, scope := .any, rel := .exactly, forms := [[0]], unit := "", what := "colour tokens used for a role other than their own" }
+  | .colorHueNamedSemantics => { q := .hueNamedSemanticTokens, scope := .any, rel := .exactly, forms := [[0]], unit := "", what := "semantic colour tokens whose name holds a hue" }
+  | .colorRawLiteralsInComponents => { q := .rawColourLiteralsInComponents, scope := .any, rel := .exactly, forms := [[0]], unit := "", what := "colour literals (hex, rgb, a palette step) inside component code" }
+  | .colorComponentsReadingPrimitives => { q := .componentsReadingPrimitiveColour, scope := .any, rel := .exactly, forms := [[0]], unit := "", what := "components that read a primitive colour instead of a semantic token" }
+  | .a11yMainLandmarks => { q := .mainLandmarksPerPage, scope := .any, rel := .exactly, forms := [[1]], unit := "", what := "main landmarks on one page" }
+  | .a11yUnlabelledRepeatedLandmarks => { q := .unlabelledRepeatedLandmarks, scope := .any, rel := .exactly, forms := [[0]], unit := "", what := "landmarks of a repeated type that carry no distinguishing label" }
+  | .feedExitRise => { q := .exitUpwardMove, scope := .any, rel := .exactly, forms := [[12]], unit := "px", what := "fixed upward move of an exit" }
+  | .feedExitBlur => { q := .exitBlur, scope := .any, rel := .exactly, forms := [[4]], unit := "px", what := "blur of an exit" }
+  | .feedExitDuration => { q := .exitRecipeDuration, scope := .any, rel := .exactly, forms := [[150]], unit := "ms", what := "duration of the small exit recipe" }
+  | .feedExitEnterDuration => { q := .exitRecipeEnterDuration, scope := .any, rel := .exactly, forms := [[300]], unit := "ms", what := "duration of the enter that the small exit recipe pairs with" }
+  | .feedTextSwapShift => { q := .textSwapMove, scope := .any, rel := .exactly, forms := [[4]], unit := "px", what := "move of a text swap" }
+  | .feedDropdownShift => { q := .dropdownMove, scope := .any, rel := .between, forms := [[8, 32]], unit := "px", what := "move of a dropdown or tooltip" }
+  | .feedDrawerTravelMax => { q := .drawerTravelShare, scope := .any, rel := .atMost, forms := [[70]], unit := "%", what := "travel of a drawer or side panel as a share of its own size" }
+  | .feedRowSlide => { q := .listRowSlide, scope := .any, rel := .between, forms := [[4, 8]], unit := "px", what := "slide of a list row that enters" }
+  | .feedRowEnterDuration => { q := .listRowEnterDuration, scope := .any, rel := .about, forms := [[200]], unit := "ms", what := "duration of a list row entering" }
+  | .feedRowCollapseDuration => { q := .listRowCollapseDuration, scope := .any, rel := .about, forms := [[180]], unit := "ms", what := "duration of a list row leaving by collapse" }
+  | .feedListStaggerMax => { q := .listStaggerStep, scope := .any, rel := .atMost, forms := [[50]], unit := "ms", what := "delay per item when a list enters" }
+  | .feedStaggeredItemsMax => { q := .staggeredItemCount, scope := .any, rel := .about, forms := [[8]], unit := "", what := "items of one list that stagger at most" }
+  | .feedChunkStagger => { q := .chunkStaggerStep, scope := .any, rel := .exactly, forms := [[100]], unit := "ms", what := "delay between semantic chunks of a staged entrance" }
+  | .feedWordStagger => { q := .wordStaggerStep, scope := .any, rel := .exactly, forms := [[80]], unit := "ms", what := "delay between the words of a split headline" }
+  | .feedChunkRise => { q := .chunkEntranceRise, scope := .any, rel := .exactly, forms := [[12]], unit := "px", what := "rise of a chunk in a staged entrance" }
+  | .feedChunkBlur => { q := .chunkEntranceBlur, scope := .any, rel := .exactly, forms := [[4]], unit := "px", what := "starting blur of a chunk in a staged entrance" }
+  | .feedChunkDuration => { q := .chunkEntranceDuration, scope := .any, rel := .exactly, forms := [[300]], unit := "ms", what := "duration of a chunk in a staged entrance" }
+  | .feedTokenDurations => { q := .motionDurationTokens, scope := .any, rel := .oneOf, forms := [[120, 200, 320]], unit := "ms", what := "fast, default and slow duration tokens" }
+  | .feedTokenDistances => { q := .motionDistanceTokens, scope := .any, rel := .oneOf, forms := [[4, 8, 16]], unit := "px", what := "distance tokens of motion" }
+  | .feedSmallContainerShift => { q := .smallContainerCrossfadeShift, scope := .any, rel := .exactly, forms := [[8]], unit := "px", what := "shift that goes with a cross-fade in a small container" }
+  | .feedPopoverStartScale => { q := .popoverStartScale, scope := .any, rel := .between, forms := [[0, 95, 0, 97]], unit := "", what := "start scale of a popover or tooltip entrance" }
+  | .feedModalStartScale => { q := .modalStartScale, scope := .any, rel := .between, forms := [[0, 96, 0, 99]], unit := "", what := "start scale of a modal or panel entrance" }
+  | .feedOverlayEnterDuration => { q := .overlayEnterDuration, scope := .any, rel := .about, forms := [[200]], unit := "ms", what := "duration of an overlay fading in" }
+  | .feedOverlayExitDuration => { q := .overlayExitDuration, scope := .any, rel := .about, forms := [[150]], unit := "ms", what := "duration of an overlay fading out" }
+  | .methSlowReplaySpeed => { q := .motionReplaySpeed, scope := .any, rel := .exactly, forms := [[10]], unit := "%", what := "speed of the slowed replay of a motion" }
+  | .methMotionFrames => { q := .motionFramesPerReview, scope := .any, rel := .between, forms := [[4, 6]], unit := "frames", what := "frames sampled across the phases of one motion" }
+  | .methCaptureFps => { q := .motionCaptureRate, scope := .any, rel := .about, forms := [[5]], unit := "fps", what := "rate of the low-size frame capture of a motion" }
+  | .typoOpticalShift => { q := .opticalGlyphShift, scope := .any, rel := .between, forms := [[0, 5, 1]], unit := "px", what := "shift of an asymmetric glyph such as a play triangle toward its point" }
+  | .perfListVirtualiseFrom => { q := .virtualisedListItems, scope := .any, rel := .atLeast, forms := [[50]], unit := "items", what := "list length from which rows are virtualised or drawn near the screen only" }
+  | .perfListTestRows => { q := .longListTestRows, scope := .any, rel := .atLeast, forms := [[1000]], unit := "rows", what := "rows a long list is tested with" }
+  | .navPagesSharingTitle => { q := .pagesSharingDocumentTitle, scope := .any, rel := .exactly, forms := [[0]], unit := "", what := "pages that share one document title with another page" }
+  | .layoutTabletColumns => { q := .tabletColumns, scope := .any, rel := .atLeast, forms := [[2]], unit := "", what := "columns of a tablet layout" }
+  | .layoutOrientationLocks => { q := .unneededOrientationLocks, scope := .any, rel := .exactly, forms := [[0]], unit := "", what := "orientation locks that no task demands" }
+  | .perfCriticalFontsUnloaded => { q := .criticalFontsWithoutPreload, scope := .any, rel := .exactly, forms := [[0]], unit := "", what := "critical fonts that are not preloaded" }
+  | .feedSpringBounce => { q := .springBounce, scope := .any, rel := .between, forms := [[0, 1, 0, 3]], unit := "", what := "bounce of a spring that follows a released gesture" }
+  | .feedSpringResponse => { q := .springResponse, scope := .any, rel := .between, forms := [[0, 3, 0, 4]], unit := "s", what := "settle time of a default spring" }
+  | .feedSpringStiffness => { q := .springStiffness, scope := .any, rel := .about, forms := [[500]], unit := "", what := "stiffness of a spring that settles cleanly" }
+  | .feedSpringDamping => { q := .springDamping, scope := .any, rel := .about, forms := [[30]], unit := "", what := "damping of a spring that settles cleanly" }
 
 def ValueId.all : List ValueId := [
   .affordTopCompetitors, .affordStagedReleaseCycles, .affordNonHoverDifferentiators, .affordStyleDimensionsDiffer, .affordStyleDimensionsDifferTarget, .affordStateChannelsTarget,
@@ -1163,7 +1255,79 @@ def ValueId.all : List ValueId := [
   .settingRadiusCardLarge,
   .settingIconSizes,
   .typoWeightsHeavy,
-  .settingIconStroke
+  .settingIconStroke,
+  .colorMidToneFill,
+  .colorScreenHues,
+  .colorHueMerge,
+  .dataMarkMeaningSeconds,
+  .craftGradientSurfaces,
+  .choicePhoneColumns,
+  .choiceTabletColumns,
+  .choiceDesktopColumns,
+  .choiceMenuShare,
+  .choiceFootPlaces,
+  .choiceViewsSmall,
+  .choiceViewsDesktop,
+  .choiceOpenLayers,
+  .assistSourcePresses,
+  .diagramStressedParts,
+  .diagramLineBend,
+  .feedTicksPerAct,
+  .feedLoaderMinimum,
+  .colorStatusHueDistance,
+  .craftIconStrokeBold,
+  .craftIconSizeToText,
+  .craftIconSizeBodyText,
+  .craftIconSizeSubheadText,
+  .craftIconSizeHeadingText,
+  .craftIconNativeGrids,
+  .craftLockTraits,
+  .craftLockBorrowed,
+  .colorChartRoles,
+  .colorTokensOutOfRole,
+  .colorHueNamedSemantics,
+  .colorRawLiteralsInComponents,
+  .colorComponentsReadingPrimitives,
+  .a11yMainLandmarks,
+  .a11yUnlabelledRepeatedLandmarks,
+  .feedExitRise,
+  .feedExitBlur,
+  .feedExitDuration,
+  .feedExitEnterDuration,
+  .feedTextSwapShift,
+  .feedDropdownShift,
+  .feedDrawerTravelMax,
+  .feedRowSlide,
+  .feedRowEnterDuration,
+  .feedRowCollapseDuration,
+  .feedListStaggerMax,
+  .feedStaggeredItemsMax,
+  .feedChunkStagger,
+  .feedWordStagger,
+  .feedChunkRise,
+  .feedChunkBlur,
+  .feedChunkDuration,
+  .feedTokenDurations,
+  .feedTokenDistances,
+  .feedSmallContainerShift,
+  .feedPopoverStartScale,
+  .feedModalStartScale,
+  .feedOverlayEnterDuration,
+  .feedOverlayExitDuration,
+  .methSlowReplaySpeed,
+  .methMotionFrames,
+  .methCaptureFps,
+  .typoOpticalShift,
+  .perfListVirtualiseFrom,
+  .perfListTestRows,
+  .navPagesSharingTitle,
+  .layoutTabletColumns,
+  .layoutOrientationLocks,
+  .perfCriticalFontsUnloaded,
+  .feedSpringBounce,
+  .feedSpringResponse,
+  .feedSpringStiffness,
+  .feedSpringDamping
 ]
 
 end DesignRules

@@ -6,12 +6,12 @@ Walk these 35 lines on a screen before anybody sees it. A mark that is present i
 
 | # | The mark | It is no mark when (the lock line or the picked setting that opens it) | Owned by |
 |---|---|---|---|
-| 1 | A cream, beige or warm paper ground | the picked look or the brand names it | COLOR-10 |
+| 1 | A cream, beige, sand or warm paper ground | the person's own words or their brand ask for it, quoted in the record; a look the designer picks never opens it | COLOR-10 |
 | 2 | A coloured edge down the left or right side of a card, a row, a panel or an alert, drawn by a border, an inset shadow, a pseudo-element or a gradient stop | never: no lock line and no setting opens it (CRAFT-11). The bar that marks the current page of a navigation is not this mark (NAV-5), nor a line along the top of a card | CRAFT-5 |
 | 3 | A full sentence where a label belongs | it is an error text, an empty state or a confirmation | COPY-1 |
 | 4 | A spoken style by default ("Here is what changed", "Your shop") | the product's voice is chosen and written down (COPY-4) | COPY-3 |
 | 5 | Numbers on things that have no order ("01 Overview", "Step 1") | the order carries information: a sequence the person follows | COPY-6 |
-| 6 | Many colours with no job | each colour has ONE job, and the accent is spent on the main action, the selection and the states; more colours only where the record picks the colour strategy (S01) or the accent hues (S03) | COLOR-3 |
+| 6 | Many colours with no job: count the hues of the screen (one hue at other lightness counts once; greys apart; a disc of initials counts) | each colour has ONE job, and the accent is spent on the main action, the selection and the states; the count stays within the bound of COLOR-3, raised only where the record picks the colour strategy (S01) or the accent hues (S03) | COLOR-3 |
 | 7 | Big text, or a headline sentence at the entrance of a working screen | it is the page title or the figure of a tile at about 2 times the body text, or the ONE figure of the screen at 4 to 6 times | TYPE-1, HIER-5 |
 | 8 | A bland, empty screen: a title over one plain table | each fact a reader compares is also drawn as a small picture | CRAFT-6 |
 | 9 | One product's page in other colours | nobody says "the same page in other colours" beside that product | CRAFT-12 |
@@ -21,7 +21,7 @@ Walk these 35 lines on a screen before anybody sees it. A mark that is present i
 | 13 | A grid of same-size cards, each with an icon tile, a heading and two lines | the items are true peers, shown as a list or a table; or each card shows a real figure and a small picture of it | LAY-11 |
 | 14 | A small label above a heading | the line carries a fact the heading lacks (a date, a count, a state, the parent it belongs to), or it is a group label of a side bar or a column head in small spaced capitals; with the figure label case picked (S16), also the label of the one main figure | HIER-12, TYPE-1 |
 | 15 | An emoji as an icon | never: one icon set, one stroke | CRAFT-13 |
-| 16 | A gradient on a panel, a button or text; glass, glow or blur as decoration | a soft gradient sits in a product mark, an avatar or the columns of a chart; glass and blur when the lock names them, for example the glass setting (S05); a gradient fill, a glow or a colour field only when the record picks its setting (S07, S06, S02). A gradient text never | CRAFT-5, DEPTH-4, TYPE-8, CRAFT-11 |
+| 16 | A gradient on a panel, a button or text; glass, glow or blur as decoration; more than one gradient surface on one screen (a gradient fill, a gradient ring, a glow in a colour) | ONE soft gradient surface sits in a product mark, the avatars or the columns of a chart; glass and blur when the lock names them, for example the glass setting (S05); a gradient fill, a glow or a colour field only when the record picks its setting (S07, S06, S02). A gradient text never | CRAFT-5, DEPTH-4, TYPE-8, CRAFT-11 |
 | 17 | The big-figure template: a huge number, a small label, three small stats, an accent | the figure stands in its tile with its history or its derivation | DATA-2 |
 | 18 | Chips in several columns of one row | ONE soft chip per row, in the state column | FEED-9 |
 | 19 | The usual sample names and filler ("Item 1", "Test user", lorem text); the default cast: Priya, Okafor, Marcus, Dana, Aisha; Acme, Northwind, Kestrel, Halcyon, Lumen | the content is real, or shaped like the product's world | DATA-12 |
@@ -42,7 +42,7 @@ Walk these 35 lines on a screen before anybody sees it. A mark that is present i
 | 34 | A blinking caret outside an input or a real stream | it marks an input or a stream that runs now | FEED-9 |
 | 35 | A decorative dot or glyph beside a label or a heading that carries no state | the dot shows a real state (FEED-9) | FEED-9, CRAFT-13 |
 
-Four things are NOT marks, because each shows a real fact: a tile that shows a real figure with its small chart, a state chip with an icon, a ring that shows a real score, a disc with a person's initials.
+Four things are NOT marks, because each shows a real fact: a tile that shows a real figure with its small chart, a state chip with an icon, a ring that shows a real score, a disc with a person's initials beside the person's name. Initials discs in place of names are a fault (TABLE-1).
 
 ✗ "The screen is clean" written in the differences, with no walk of the list: a cream ground and a sentence in a column head reach the reader.
 ✓ Marks: line 3, the column head What the supplier wrote is a sentence, changed to Supplier note; no other line applies.

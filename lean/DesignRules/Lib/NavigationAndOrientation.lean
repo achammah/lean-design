@@ -301,8 +301,66 @@ def NAV_9 : Rule := {
   gap := [""]
 }
 
+def NAV_10 : Rule := {
+  id := .NAV_10
+  title := "The title of the window names the place"
+  sections := [
+    { kind := .rule, label := "Rule.",
+      head := [.text " The title of the window names the item first, then its place, then the product. It changes with every page, also where the page changes without a reload, and the focus then goes to the new heading."] },
+    { kind := .grounding, label := "Grounding.",
+      head := [.text " Outside sources, no book:"],
+      lines := [
+      .bullet [.text "jakubkrehel/skills (MIT): the title goes from the most exact to the least, and a change of page moves the focus to the new heading."],
+      .bullet [.text "vercel-labs/web-interface-guidelines (MIT): each page names its own item, never one title for the whole product."],
+      .bullet [.text "Mechanism: a person with twelve tabs sees only the first two words of each."]] },
+    { kind := .test, label := "Objective test.",
+      head := [.text " Open five pages of the product in five tabs: each is told apart by its first two words. Go from page to page by the menu: the title changes each time. The history of the browser reads as a list of places. A count of what waits may stand in front."] },
+    { kind := .wrong, label := "✗ WRONG.",
+      head := [.text " Five tabs that all read \"Atlas, the platform for modern teams\"."] },
+    { kind := .right, label := "✓ RIGHT.",
+      head := [.text " \"North Shop, Customers, Atlas\"."] },
+    { kind := .crop, label := "Crop.",
+      head := [.text " none."] },
+    { kind := .score, label := "Score — grounded ladder (0→10).",
+      lines := [
+      .rung false 0 "0 — ✗:" [.text " all pages share one title `[derived]`."],
+      .rung false 5 "5 — THRESHOLD:" [.text " each page names its item first, and the title changes with the page `[derived]`."],
+      .rung false 10 "10 — ✓" [.text " the history of the browser alone leads back to any item by its name `[derived]`."],
+      .plain [.text "Score = highest rung whose condition + all below hold. N/A if no instances on the surface."]] },
+    { kind := .weight, label := "Weight.",
+      head := [.text " low (1): small, and met by everyone who works in tabs."] } ]
+  gap := [""]
+}
+
+def NAV_11 : Rule := {
+  id := .NAV_11
+  title := "Document title"
+  sections := [
+    { kind := .rule, label := "Rule.",
+      head := [.text " Each page has its own descriptive document title that names the current context, so tabs, history entries and assistive tools tell pages apart."] },
+    { kind := .grounding, label := "Grounding.",
+      head := [.text " Derived: no book states it; three outside sources state it (addyosmani/agent-skills, addyosmani/web-quality-skills, vercel-labs/agent-skills). `[derived]` Mechanism: the title is the first thing a screen reader speaks on arrival and the only label of a tab or history entry; a shared title makes pages indistinguishable there."] },
+    { kind := .test, label := "Objective test.",
+      head := [.text " Read the title of every page of the flow: count the pages that share a title with another page, target ", .val .navPagesSharingTitle 0 [.num 0], .text ". Each title names the page and, where it helps, the product or section; a title of the product name alone = flag."] },
+    { kind := .wrong, label := "✗ WRONG.",
+      head := [.text " Every page titled with the product name; a tab strip of identical labels."] },
+    { kind := .right, label := "✓ RIGHT.",
+      head := [.text " Titles such as Billing settings, then the product name; each tab reads differently."] },
+    { kind := .crop, label := "Crop.",
+      head := [.text " none."] },
+    { kind := .score, label := "Score — grounded ladder (0→10).",
+      lines := [
+      .rung false 0 "0 — ✗:" [.text " every page carries the same title, or none `[derived]`."],
+      .rung false 5 "5 — THRESHOLD:" [.text " no two pages share a title `[derived]`."],
+      .rung false 10 "10 — ✓" [.text " + each title names the page and its context, and it changes with the state that changes the page `[derived]`."],
+      .plain [.text "Score = highest rung whose condition AND every rung below it hold. N/A if no instances on the surface."]] },
+    { kind := .weight, label := "Weight.",
+      head := [.text " med (2): derived from outside sources; the title is the label of every tab and history entry."] } ]
+  gap := [""]
+}
+
 def doc : Doc := {
   file := "navigation-and-orientation.md"
-  blocks := [prose1, .rule NAV_1, .rule NAV_2, .rule NAV_3, .rule NAV_4, .rule NAV_5, .rule NAV_6, .rule NAV_7, .rule NAV_8, .rule NAV_9] }
+  blocks := [prose1, .rule NAV_1, .rule NAV_2, .rule NAV_3, .rule NAV_4, .rule NAV_5, .rule NAV_6, .rule NAV_7, .rule NAV_8, .rule NAV_9, .rule NAV_10, .rule NAV_11] }
 
 end DesignRules.Lib.NavigationAndOrientation

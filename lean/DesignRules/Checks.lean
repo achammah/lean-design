@@ -28,7 +28,7 @@ def ladderOk (r : Rule) : Bool :=
   !r.has .score || (rising l && l.head? == some 0 && l.getLast? == some 10 && l.contains 5)
 
 /-- The library holds 198 rules. -/
-theorem rule_count : allRules.length = 231 := by decide +kernel
+theorem rule_count : allRules.length = 270 := by decide +kernel
 
 /-- Every id of `RuleId` is the id of exactly one rule, in the order of the files. -/
 theorem every_id_once : ids allRules = RuleId.all := by decide +kernel
@@ -60,7 +60,7 @@ theorem unknown_label : ids (allRules.filter (·.has .other)) = [.CRAFT_11, .PER
 
 /-- The count of references from a rule to a rule. Each one names a constructor of `RuleId`,
     so none can point at a rule that does not exist. -/
-theorem reference_count : ((allRules.map (·.refs.length)).foldl (· + ·) 0) = 476 := by decide +kernel
+theorem reference_count : ((allRules.map (·.refs.length)).foldl (· + ·) 0) = 506 := by decide +kernel
 
 /-! ## Values
 

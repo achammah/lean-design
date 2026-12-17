@@ -175,3 +175,34 @@ Score = highest rung whose condition + all below hold. N/A if no instances on th
 - **10** — ✓ a live overview-plus-viewport inset stays visible DURING the detail view (not just reachable via a button) with the focus marked, matching the layering type a reviewer couldn't swap without degrading the content's structure *(DI #14 "9–10"; Universal Principles Layering "9–10")*.
 Score = highest rung whose condition + all below hold. N/A if no instances on the surface (no drill-down/zoom interaction).
 **Weight.** med (2) — Designing Interfaces #14 med and Universal Principles Layering med; unanimous.
+
+### NAV-10 — The title of the window names the place
+**Rule.** The title of the window names the item first, then its place, then the product. It changes with every page, also where the page changes without a reload, and the focus then goes to the new heading.
+**Grounding.** Outside sources, no book:
+- jakubkrehel/skills (MIT): the title goes from the most exact to the least, and a change of page moves the focus to the new heading.
+- vercel-labs/web-interface-guidelines (MIT): each page names its own item, never one title for the whole product.
+- Mechanism: a person with twelve tabs sees only the first two words of each.
+**Objective test.** Open five pages of the product in five tabs: each is told apart by its first two words. Go from page to page by the menu: the title changes each time. The history of the browser reads as a list of places. A count of what waits may stand in front.
+**✗ WRONG.** Five tabs that all read "Atlas, the platform for modern teams".
+**✓ RIGHT.** "North Shop, Customers, Atlas".
+**Crop.** none.
+**Score — grounded ladder (0→10).**
+- **0 — ✗:** all pages share one title `[derived]`.
+- **5 — THRESHOLD:** each page names its item first, and the title changes with the page `[derived]`.
+- **10 — ✓** the history of the browser alone leads back to any item by its name `[derived]`.
+Score = highest rung whose condition + all below hold. N/A if no instances on the surface.
+**Weight.** low (1): small, and met by everyone who works in tabs.
+
+### NAV-11 — Document title
+**Rule.** Each page has its own descriptive document title that names the current context, so tabs, history entries and assistive tools tell pages apart.
+**Grounding.** Derived: no book states it; three outside sources state it (addyosmani/agent-skills, addyosmani/web-quality-skills, vercel-labs/agent-skills). `[derived]` Mechanism: the title is the first thing a screen reader speaks on arrival and the only label of a tab or history entry; a shared title makes pages indistinguishable there.
+**Objective test.** Read the title of every page of the flow: count the pages that share a title with another page, target 0. Each title names the page and, where it helps, the product or section; a title of the product name alone = flag.
+**✗ WRONG.** Every page titled with the product name; a tab strip of identical labels.
+**✓ RIGHT.** Titles such as Billing settings, then the product name; each tab reads differently.
+**Crop.** none.
+**Score — grounded ladder (0→10).**
+- **0 — ✗:** every page carries the same title, or none `[derived]`.
+- **5 — THRESHOLD:** no two pages share a title `[derived]`.
+- **10 — ✓** + each title names the page and its context, and it changes with the state that changes the page `[derived]`.
+Score = highest rung whose condition AND every rung below it hold. N/A if no instances on the surface.
+**Weight.** med (2): derived from outside sources; the title is the label of every tab and history entry.

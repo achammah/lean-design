@@ -23,7 +23,7 @@ def EMPTY_1 : Rule := {
     { kind := .grounding, label := "Grounding.",
       head := [.text " Refactoring UI, p.236 The failure scene is drawn concretely: after spending long on realistic sample data, an excited user opens the new item in the nav only to see a bare \"No contacts found.\" (pp.234–235) On dead supporting UI, p.236 Mechanism: the zero state is the moment of maximum motivation and minimum content — designing it as an afterthought converts an excited first click into a letdown, while dead filter/sort/search controls advertise actions that cannot do anything yet."] },
     { kind := .test, label := "Objective test.",
-      head := [.text " Render every list/table/dashboard view with zero data and inspect what appears. Fail = a bare text string (\"No X found\") with no icon/illustration and no CTA button, OR a fully-rendered filter bar / sort control / search input still visible above the empty body (dead chrome with nothing to act on). Pass = an icon or illustration + encouraging copy + one prominent CTA to create the first item, with all content-dependent controls (filter/sort/search tabs) hidden until content exists. `[derived]` Name the kind of each empty view (first use, cleared, no results, no permission, error): the copy says which it is, and its one action fits the kind; \"No data\" with no kind and no action = fail; a create button on a no-permission state = fail; a search with no hits keeps its search field. Render a new account with no data: any \"all good\" wording or a green state = fail. Only a view the person cleared may say there is nothing to do. An error empty state names its failure class (", .ref .ERR_3, .text "), and a failed fetch is said once for the screen, never one empty state per card."] },
+      head := [.text " Render every list/table/dashboard view with zero data and inspect what appears. Fail = a bare text string (\"No X found\") with no icon/illustration and no CTA button, OR a fully-rendered filter bar / sort control / search input still visible above the empty body (dead chrome with nothing to act on). Pass = an icon or illustration + encouraging copy + one prominent CTA to create the first item, with all content-dependent controls (filter/sort/search tabs) hidden until content exists. `[derived]` Name the kind of each empty view (first use, cleared, no results, no permission, error): the copy says which it is, and its one action fits the kind; \"No data\" with no kind and no action = fail; a create button on a no-permission state = fail; a search with no hits keeps its search field. Render a new account with no data: any \"all good\" wording or a green state = fail. Only a view the person cleared may say there is nothing to do. An error empty state names its failure class (", .ref .ERR_3, .text "), and a failed fetch is said once for the screen, never one empty state per card. While the first load runs, the empty state never shows (expo/skills, MIT)."] },
     { kind := .wrong, label := "✗ WRONG.",
       head := [.text " A messaging app's new \"Contacts\" feature, when empty, shows only a centered grey \"No contacts found.\" text string — no icon, no button, no next step; a discount-codes admin panel, when empty, still renders its full \"All / Active / Scheduled / Expired\" filter tab bar and a search box above the blank body; a search with no hits shows the first-use picture and \"Create your first invoice\". \"Nothing urgent today\" on a new account that has connected nothing."] },
     { kind := .right, label := "✓ RIGHT.",
@@ -146,8 +146,38 @@ def EMPTY_4 : Rule := {
   gap := [""]
 }
 
+def EMPTY_5 : Rule := {
+  id := .EMPTY_5
+  title := "A right is asked for at the moment of need"
+  sections := [
+    { kind := .rule, label := "Rule.",
+      head := [.text " The question of the system for the camera, the place, the contacts or notices comes only after an act that needs it, and after one sentence that says what the person gains. A no leaves a way that works."] },
+    { kind := .grounding, label := "Grounding.",
+      head := [.text " Outside sources, no book:"],
+      lines := [
+      .bullet [.text "expo/skills (MIT): a screen of the app explains first, and the question never comes by itself at the start."],
+      .bullet [.text "Mechanism: the system asks once. A no given at the start, before the person knows the product, is hard to turn back."]] },
+    { kind := .test, label := "Objective test.",
+      head := [.text " Start the product as a new person: no question of the system appears before the first act that needs it. At that act, one sentence says what it is for. Answer no: the task still has a way, such as typing the address by hand, and the way to change the answer is shown there."] },
+    { kind := .wrong, label := "✗ WRONG.",
+      head := [.text " Three questions of the system before the first screen."] },
+    { kind := .right, label := "✓ RIGHT.",
+      head := [.text " \"Scan a receipt\" is pressed; one sentence; then the question for the camera; after a no, \"Add a photo\" still works."] },
+    { kind := .crop, label := "Crop.",
+      head := [.text " none."] },
+    { kind := .score, label := "Score — grounded ladder (0→10).",
+      lines := [
+      .rung false 0 "0 — ✗:" [.text " the system asks at the start, with no reason given `[derived]`."],
+      .rung false 5 "5 — THRESHOLD:" [.text " each question follows the act that needs it and one sentence of reason `[derived]`."],
+      .rung false 10 "10 — ✓" [.text " the product works without the right, and says what it would add `[derived]`."],
+      .plain [.text "Score = highest rung whose condition + all below hold. N/A if no instances on the surface."]] },
+    { kind := .weight, label := "Weight.",
+      head := [.text " med (2): on phones, and for notices in a browser."] } ]
+  gap := [""]
+}
+
 def doc : Doc := {
   file := "empty-states-and-onboarding.md"
-  blocks := [prose1, .rule EMPTY_1, .rule EMPTY_2, .rule EMPTY_3, .rule EMPTY_4] }
+  blocks := [prose1, .rule EMPTY_1, .rule EMPTY_2, .rule EMPTY_3, .rule EMPTY_4, .rule EMPTY_5] }
 
 end DesignRules.Lib.EmptyStatesAndOnboarding

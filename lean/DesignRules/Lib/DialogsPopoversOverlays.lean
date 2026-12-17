@@ -27,7 +27,7 @@ def DLG_1 : Rule := {
       .bullet [.text "*About Face* (p.339): the Omnigraffle inline-rename example (Fig. 14-5) replaces a Properties dialog for a frequent task — the positive form of \"primary interactions in the primary window.\""],
       .plain [.text "  - Mechanism: the harmonious-interaction list (p.251) — \"Keep necessary tools close at hand\" — and it is better to make users ask for configuration now and then than to make them reject the configuration interface nearly every time (pp.263–264): frequency decides where an interaction lives."] ] },
     { kind := .test, label := "Objective test.",
-      head := [.text " For each task a persona performs more than ~once per session, count whether completing it requires opening a modal dialog: any such HIGH-frequency task gated behind a modal = flag; a genuinely rare/dangerous/confusing task gated behind a modal = pass. Target: ", .val .dialogModalTasksPerSession 0 [.num 0], .text " more-than-once-per-session tasks requiring a modal. `[derived]` For each modal of the surface: could the task complete in place, or in a side panel with its list still visible? Yes = flag (a modal by reflex)."] },
+      head := [.text " For each task a persona performs more than ~once per session, count whether completing it requires opening a modal dialog: any such HIGH-frequency task gated behind a modal = flag; a genuinely rare/dangerous/confusing task gated behind a modal = pass. Target: ", .val .dialogModalTasksPerSession 0 [.num 0], .text " more-than-once-per-session tasks requiring a modal. `[derived]` For each modal of the surface: could the task complete in place, or in a side panel with its list still visible? Yes = flag (a modal by reflex). Each layer type has one job: a push to go deeper in a hierarchy; a modal for a self-contained task that can be abandoned; a form sheet with detents for a short interruption; nothing between tabs; a side sheet for details, filters, settings and navigation; a dialog for a focused task or a short form; an alert dialog (the native alert) to confirm destruction or any consequential act; a bottom drawer on phones; a hover card for quick information; an anchored menu or popover for content opened by a click. A custom centred dialog used to compose or to pick = flag; a sheet or an anchored menu takes that job."] },
     { kind := .wrong, label := "✗ WRONG.",
       head := [.text " Renaming a record — a task users do many times a day — requires opening a modal Properties dialog, clicking into a text field inside it, and clicking OK to close it. Opening a record from a list throws a centered modal over the list the user was comparing."] },
     { kind := .right, label := "✓ RIGHT.",
@@ -41,7 +41,7 @@ def DLG_1 : Rule := {
       .rung false 4 "4" [.text " — inline editing exists for the frequent case but with no visible affordance (hover cue/pencil) — must be known to be found ", .source "*(About Face p.339, Fig.14-5 mechanism)*", .text "."],
       .rung false 5 "5 — THRESHOLD:" [.text " no high-frequency task is gated behind a modal; only genuinely rare/dangerous/confusing tasks use dialogs ", .source "*(About Face p.625; scoring #28 rung 5-6 — the book's stated target)*", .text "."],
       .rung false 6 "6" [.text " — + each frequently-edited value is editable in place with a visible affordance ", .source "*(About Face p.339 mechanism — discoverability of the inline path)*", .text "."],
-      .rung false 8 "8" [.text " — + common variants of frequent tasks also complete inline, not just the trivial case ", .source "*(About Face pp.263-264 — \"ask explicitly one time in ten\" frequency principle, applied to variant coverage)*", .text "; a detail or an edit that needs its list opens in place or in a panel beside it, not in a modal ", .source "*([derived])*", .text "."],
+      .rung false 8 "8" [.text " — + common variants of frequent tasks also complete inline, not just the trivial case ", .source "*(About Face pp.263-264 — \"ask explicitly one time in ten\" frequency principle, applied to variant coverage)*", .text "; a detail or an edit that needs its list opens in place or in a panel beside it, not in a modal ", .source "*([derived])*", .text ". each overlay does the one job of its type ", .source "*(source: expo/skills, nextlevelbuilder/ui-ux-pro-max-skill, shadcn-ui/ui)*", .text "."],
       .rung false 10 "10" [.text " — frequent tasks are fully inline with zero dialog involvement for the task class, as in the Omnigraffle inline rename ", .source "*(About Face p.339, Fig.14-5; scoring #28 rung 9-10)*", .text "."],
       .plain [.text "Score = highest rung whose condition + all below hold. N/A if no instances on the surface."] ] },
     { kind := .weight, label := "Weight.",
@@ -278,7 +278,7 @@ def DLG_8 : Rule := {
       .plain [.text "  - Mechanism: an overlay that launches work but offers no immediate-effect cancel converts a secondary surface into a trap the user must wait out."],
       .bullet [.text "*Krug* (p.101): Home one click away — the whole-app form of the same guarantee: from anywhere, one visible action returns the user to safe ground."] ] },
     { kind := .test, label := "Objective test.",
-      head := [.text " (", .num .marker "1", .text ") Cancel/back/close visible above the fold in every overlay/wizard step — ", .val .dialogStepsWithoutExit 0 [.num 0], .text " steps without one. (", .num .marker "2", .text ") Any operation running ", .val .dialogCancelableOpSeconds 0 [.sep ">", .num 0, .sep "s"], .text " or blocking interaction has a Cancel adjacent to its progress indicator that takes effect within ", .val .dialogCancelEffectSeconds 0 [.sep "≤", .num 0], .text " seconds with a visible confirming status change (per ", .ref .ERR_6, .text "). (", .num .marker "3", .text ") Any overlay state reachable at ", .val .dialogDeepStateLevels 0 [.sep "≥", .num 0], .text " levels of depth (or via deep-link/search) carries a clickable ancestor chain — ", .val .dialogWayfindingOnDeep 0 [.num 0], .text " wayfinding elements on such a state = fail. (", .num .marker "4", .text ") Scroll to the end of a modal, drawer or sheet and keep scrolling: the page behind does not move (`overscroll-behavior: contain`). An app shell under a desktop pointer does not rubber-band."] },
+      head := [.text " (", .num .marker "1", .text ") Cancel/back/close visible above the fold in every overlay/wizard step — ", .val .dialogStepsWithoutExit 0 [.num 0], .text " steps without one. (", .num .marker "2", .text ") Any operation running ", .val .dialogCancelableOpSeconds 0 [.sep ">", .num 0, .sep "s"], .text " or blocking interaction has a Cancel adjacent to its progress indicator that takes effect within ", .val .dialogCancelEffectSeconds 0 [.sep "≤", .num 0], .text " seconds with a visible confirming status change (per ", .ref .ERR_6, .text "). (", .num .marker "3", .text ") Any overlay state reachable at ", .val .dialogDeepStateLevels 0 [.sep "≥", .num 0], .text " levels of depth (or via deep-link/search) carries a clickable ancestor chain — ", .val .dialogWayfindingOnDeep 0 [.num 0], .text " wayfinding elements on such a state = fail. (", .num .marker "4", .text ") Scroll to the end of a modal, drawer or sheet and keep scrolling: the page behind does not move (`overscroll-behavior: contain`). An app shell under a desktop pointer does not rubber-band. (", .num .marker "5", .text ") A modal sends focus to a control inside on open (the safest action for a destructive confirmation), keeps Tab cycling within itself (Shift reverses), closes on Escape, leaves the page behind inert, and on close gives focus back to whatever opened it, or to its nearest container."] },
     { kind := .wrong, label := "✗ WRONG.",
       head := [.text " A wizard step with no cancel or back, so the only exit is completing the flow; a deep-linked settings pane showing only its own title with no path up; a 10-second operation launched from a modal with no cancel at all. A drawer whose last scroll drags the page behind it."] },
     { kind := .right, label := "✓ RIGHT.",
@@ -290,7 +290,7 @@ def DLG_8 : Rule := {
       .rung false 0 "0" [.text " — a wizard/overlay step has no cancel or back control at all (the only exit is completing the flow), OR an operation ", .val .dialogCancelableOpSeconds 0 [.sep ">", .num 0, .sep "s"], .text " launched from an overlay has no Cancel/Stop control at all ", .source "*(source: Designing Interfaces pp.415-416 Cancelability rung 0, p.194 Escape Hatch rung 0; scoring #22 rung 0, #1 rung 0)*", .text "."],
       .rung false 2 "2" [.text " — a Cancel control exists on the operation but takes noticeably ", .val .dialogCancelEffectSeconds 0 [.sep ">", .num 0, .sep "s"], .text " to take visible effect, or leaves ambiguous side effects; deep states show wayfinding text but it isn't clickable ", .source "*(Designing Interfaces p.416; scoring #22 rung 3, #1 rung — degraded wayfinding)*", .text "."],
       .rung false 4 "4" [.text " — a Cancel/back/close control is visible above the fold in every step, and the ", .val .dialogDeepStateLevels 0 [.sep "≥", .num 0], .text "-level-deep state has SOME clickable ancestor chain, but at least one link doesn't resolve to its real ancestor ", .source "*(Designing Interfaces p.194 mechanism; Krug p.101)*", .text "."],
-      .rung false 5 "5 — THRESHOLD:" [.text " Cancel/back/close visible above the fold in every overlay/wizard step; every operation ", .val .dialogCancelableOpSeconds 0 [.sep ">", .num 0, .sep "s"], .text " has a Cancel adjacent to its progress indicator halting within ", .val .dialogCancelEffectSeconds 0 [.sep "≤", .num 0, .sep "s"], .text " with a visible confirming status change; every ", .val .dialogDeepStateLevels 0 [.sep "≥", .num 0], .text "-level-deep or deep-linked state carries a clickable, correctly-resolving ancestor chain; zero trap states ", .source "*(Designing Interfaces pp.194, 415-416; Krug p.101; scoring #22 rung 5-6, #1 rung 5-6 — both objective-test floors)*", .text ". Scrolling past the end of an overlay moves nothing behind it."],
+      .rung false 5 "5 — THRESHOLD:" [.text " Cancel/back/close visible above the fold in every overlay/wizard step; every operation ", .val .dialogCancelableOpSeconds 0 [.sep ">", .num 0, .sep "s"], .text " has a Cancel adjacent to its progress indicator halting within ", .val .dialogCancelEffectSeconds 0 [.sep "≤", .num 0, .sep "s"], .text " with a visible confirming status change; every ", .val .dialogDeepStateLevels 0 [.sep "≥", .num 0], .text "-level-deep or deep-linked state carries a clickable, correctly-resolving ancestor chain; zero trap states ", .source "*(Designing Interfaces pp.194, 415-416; Krug p.101; scoring #22 rung 5-6, #1 rung 5-6 — both objective-test floors)*", .text ". Scrolling past the end of an overlay moves nothing behind it. A modal takes focus inside on open, cycles Tab within itself, leaves the background inert and hands focus back on close ", .source "*(source: addyosmani/agent-skills, addyosmani/web-quality-skills, ibelick/skills, jakubkrehel/skills, nextlevelbuilder/ui-ux-pro-max-skill)*", .text "."],
       .rung false 7 "7" [.text " — threshold met, plus multiple concurrent cancelable operations each expose an unambiguous, specifically-labeled per-operation cancel ", .source "*(Designing Interfaces p.416; scoring #22 rung 7-8)*", .text "."],
       .rung false 9 "9" [.text " — threshold + concurrent-cancel met, plus the breadcrumb/ancestor chain is a prominent, first-class component (not buried) integrated with search/filter state ", .source "*(Designing Interfaces p.194, Fig.3-57; scoring #1 rung 9-10)*", .text "."],
       .rung false 10 "10" [.text " — full discipline: instant zero-side-effect cancellation demonstrated across all concurrent operations (per Google Play/Adobe CC), first-class integrated wayfinding, and zero trap states anywhere in the product ", .source "*(Designing Interfaces pp.194, 416-417, Fig.8-24/25; Krug p.101)*", .text "."],
@@ -309,7 +309,7 @@ def DLG_9 : Rule := {
     { kind := .grounding, label := "Grounding.",
       head := [.text " Outside sources, no book: Emil Kowalski's interface skills (tooltip delay, toast timing) and impeccable (hover intent). The toast values follow a common library default."] },
     { kind := .test, label := "Objective test.",
-      head := [.text " (", .num .marker "1", .text ") Hover three toolbar icons in turn: the second and third tooltips show in the first frame. (", .num .marker "2", .text ") A hover preview opens only after the pointer rests on its trigger; leaving closes it with no delay. (", .num .marker "3", .text ") A toast with no action leaves after ", .val .dialogToastSeconds 0 [.sep "about ", .num 0, .sep " seconds"], .text ". A toast stays longer only while it carries an action, such as Undo (", .ref .ERR_4, .text "). At most ", .val .dialogToastStackMax 0 [.num 0], .text " toasts stack."] },
+      head := [.text " (", .num .marker "1", .text ") Hover three toolbar icons in turn: the second and third tooltips show in the first frame. (", .num .marker "2", .text ") A hover preview opens only after the pointer rests on its trigger; leaving closes it with no delay. (", .num .marker "3", .text ") A toast with no action leaves after ", .val .dialogToastSeconds 0 [.sep "about ", .num 0, .sep " seconds"], .text ". A toast stays longer only while it carries an action, such as Undo (", .ref .ERR_4, .text "). At most ", .val .dialogToastStackMax 0 [.num 0], .text " toasts stack. (", .num .marker "4", .text ") A toast timer pauses while the pointer rests on it, while it holds focus and while the tab is hidden; the gaps between stacked toasts are filled so a hover holds across them. A toast with an action and an error toast stay until dismissed or until the cause is fixed, and no critical information lives only in a timed toast."] },
     { kind := .wrong, label := "✗ WRONG.",
       head := [.text " A preview that pops open as the pointer crosses a list; every toolbar tooltip waits again; five toasts pile up and none leaves."] },
     { kind := .right, label := "✓ RIGHT.",
@@ -320,15 +320,48 @@ def DLG_9 : Rule := {
       lines := [
       .rung false 0 "0 — ✗:" [.text " a hover preview opens as the pointer crosses its trigger, or a toast with no action never leaves on its own."],
       .rung false 5 "5 — THRESHOLD:" [.text " tooltips after the first open at once. A hover preview waits for a rest and closes with no delay. A toast with no action leaves after ", .val .dialogToastSeconds 0 [.sep "about ", .num 0, .sep " seconds"], .text "."],
-      .rung false 10 "10 — ✓" [.text " the threshold holds on every surface, at most ", .val .dialogToastStackMax 0 [.num 0], .text " toasts stack, and a toast stays past its time only while it carries an action."],
+      .rung false 10 "10 — ✓" [.text " the threshold holds on every surface, at most ", .val .dialogToastStackMax 0 [.num 0], .text " toasts stack, and a toast stays past its time only while it carries an action. its timer pauses on hover, focus and a hidden tab, and an action or error toast stays ", .source "*(source: emilkowalski/skills, jakubkrehel/skills, nextlevelbuilder/ui-ux-pro-max-skill)*", .text "."],
       .plain [.text "Score = highest rung whose condition AND every rung below it hold. N/A if no instances on the surface."]] },
     { kind := .weight, label := "Weight.",
       head := [.text " med (2): outside sources only (Emil Kowalski, impeccable); no book weight line."] } ]
   gap := [""]
 }
 
+def DLG_10 : Rule := {
+  id := .DLG_10
+  title := "A dialog takes the keyboard and gives it back"
+  sections := [
+    { kind := .rule, label := "Rule.",
+      head := [.text " An open dialog holds the keyboard: the focus moves in, Tab stays in, Escape closes the top layer alone, and the focus goes back to the control that opened it. The page behind stays where it was."] },
+    { kind := .grounding, label := "Grounding.",
+      head := [.text " Outside sources, no book:"],
+      lines := [
+      .bullet [.text "jakubkrehel/skills (MIT): the focus starts inside, on the safe act where something is destroyed, and returns at the end."],
+      .bullet [.text "ibelick/skills (MIT): the page behind keeps its place."],
+      .bullet [.text "nextlevelbuilder/ui-ux-pro-max-skill (MIT): Tab stays inside and Escape closes."],
+      .bullet [.text "addyosmani/agent-skills (MIT): the focus moves in and goes back."],
+      .bullet [.text "Mechanism: a person on the keyboard whose focus stays behind acts on a page that they cannot see."]] },
+    { kind := .test, label := "Objective test.",
+      head := [.text " With the keyboard alone, open each dialog. The focus stands inside at once: on the first field, or on the safe act of a dialog that destroys something. Tab never reaches the page behind. With a menu open inside, Escape closes the menu first and the dialog at the next press. After that the focus stands on the control that opened it, or on its neighbour when it is gone. The page behind has not moved. A dialog taller than the window scrolls its body, and its acts stay in view."] },
+    { kind := .wrong, label := "✗ WRONG.",
+      head := [.text " A dialog opens, Tab walks through the menu of the page under it, and after Escape the page stands at its top."] },
+    { kind := .right, label := "✓ RIGHT.",
+      head := [.text " The cursor waits in the first field; Escape leads back to the button that opened the dialog."] },
+    { kind := .crop, label := "Crop.",
+      head := [.text " none."] },
+    { kind := .score, label := "Score — grounded ladder (0→10).",
+      lines := [
+      .rung false 0 "0 — ✗:" [.text " the focus stays on the page behind, or is lost after the dialog `[derived]`."],
+      .rung false 5 "5 — THRESHOLD:" [.text " the whole path works with the keyboard alone on every dialog and sheet `[derived]`."],
+      .rung false 10 "10 — ✓" [.text " stacked layers close one by one in the order in which they opened `[derived]`."],
+      .plain [.text "Score = highest rung whose condition + all below hold. N/A if no instances on the surface."]] },
+    { kind := .weight, label := "Weight.",
+      head := [.text " high (3): without it a person on the keyboard is lost."] } ]
+  gap := [""]
+}
+
 def doc : Doc := {
   file := "dialogs-popovers-overlays.md"
-  blocks := [prose1, .rule DLG_1, .rule DLG_2, .rule DLG_3, .rule DLG_4, .rule DLG_5, .rule DLG_6, .rule DLG_7, .rule DLG_8, .rule DLG_9] }
+  blocks := [prose1, .rule DLG_1, .rule DLG_2, .rule DLG_3, .rule DLG_4, .rule DLG_5, .rule DLG_6, .rule DLG_7, .rule DLG_8, .rule DLG_9, .rule DLG_10] }
 
 end DesignRules.Lib.DialogsPopoversOverlays

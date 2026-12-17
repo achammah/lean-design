@@ -449,8 +449,38 @@ def HIER_12 : Rule := {
   gap := [""]
 }
 
+def HIER_13 : Rule := {
+  id := .HIER_13
+  title := "A block title carries its scope beside it [derived]"
+  sections := [
+    { kind := .rule, label := "Rule.",
+      head := [.text " The title of a block is followed, on the same line, by its scope in paler and lighter text: the period, the place, the part or the unit. The title names the thing, the scope says which part of it is shown."] },
+    { kind := .grounding, label := "Grounding.",
+      head := [.text " No book states it; a count and its mechanism:"],
+      lines := [
+      .bullet [.text "Counted blind `[derived]`: ", .num .source "4", .text " of ", .num .source "5", .text " dashboards picked by one demanding person, against ", .num .source "1", .text " of ", .num .source "40", .text " others."],
+      .bullet [.text "Mechanism: a figure means nothing without its range. A range that stands only in a filter at the top of the page is missed, and a second line under the title costs height in every block."]] },
+    { kind := .test, label := "Objective test.",
+      head := [.text " Cover the filters. From the title line alone, say for each block with figures, a chart or a list which period, place or part it shows. A block whose scope cannot be told = fail. The scope stands beside the heading and never inside it, in the second text grey, at the size of the body text or one step under. A block that shows all there is needs none. It is no small label above the heading (", .ref .HIER_12, .text ")."] },
+    { kind := .wrong, label := "✗ WRONG.",
+      head := [.text " \"Revenue\" over a chart, with its period in a filter at the other end of the page."] },
+    { kind := .right, label := "✓ RIGHT.",
+      head := [.text " \"Revenue\" in strong ink, then \"last twelve weeks, all shops\" in grey on the same line."] },
+    { kind := .crop, label := "Crop.",
+      head := [.text " none."] },
+    { kind := .score, label := "Score — grounded ladder (0→10).",
+      lines := [
+      .rung false 0 "0 — ✗:" [.text " a figure or a chart whose period or part cannot be told `[derived]`."],
+      .rung false 5 "5 — THRESHOLD:" [.text " every block tells its scope on its title line, or shows all there is `[derived]`."],
+      .rung false 10 "10 — ✓" [.text " the scope follows the filter at once, and the same words stand in the export and in the note at the pointer `[derived]`."],
+      .plain [.text "Score = highest rung whose condition + all below hold. N/A if no instances on the surface."]] },
+    { kind := .weight, label := "Weight.",
+      head := [.text " med (2): on every overview and analysis."] } ]
+  gap := [""]
+}
+
 def doc : Doc := {
   file := "hierarchy-and-focal-order.md"
-  blocks := [prose1, .rule HIER_1, .rule HIER_2, .rule HIER_3, .rule HIER_4, .rule HIER_5, .rule HIER_6, .rule HIER_7, .rule HIER_8, .rule HIER_9, .rule HIER_10, .rule HIER_11, .rule HIER_12] }
+  blocks := [prose1, .rule HIER_1, .rule HIER_2, .rule HIER_3, .rule HIER_4, .rule HIER_5, .rule HIER_6, .rule HIER_7, .rule HIER_8, .rule HIER_9, .rule HIER_10, .rule HIER_11, .rule HIER_12, .rule HIER_13] }
 
 end DesignRules.Lib.HierarchyAndFocalOrder

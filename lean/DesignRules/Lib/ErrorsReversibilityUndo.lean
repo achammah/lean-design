@@ -60,7 +60,7 @@ def ERR_2 : Rule := {
       .bullet [.text "*Laws of UX (negativity bias)*, p.74. Mechanism: the post-submit rejection is the negative peak that dominates memory of the whole experience; inline validation before submit prevents the peak from ever occurring."],
       .bullet [.text "*Designing Interfaces:* co-located error messages let the user read the message and make the form corrections easily (Ch.10 Error Messages). Mechanism: message-to-field distance is correction cost."] ] },
     { kind := .test, label := "Objective test.",
-      head := [.text " (a) An invalid value triggers a visible state change once the field is left (blur), pre-submit, never at a keystroke while the person still types in it, and clears once the value is valid — no submit-and-reject cycle required. (b) No error is shown in a modal that must be dismissed to see the field, nor on a separate page requiring Back. (c) Each state-info class (validity, unsaved changes, out-of-range consequence) has a persistent inline cue — flag any class delivered exclusively via an interrupting dialog. (d) Type an invalid first character: no error shows until the field is left or the form submitted. (e) Submit with two errors: focus sits on the first invalid field, and one status line gives the count. (f) Leave a form with unsaved edits by a link, Back or a tab close: a prompt offers Stay and Leave."] },
+      head := [.text " (a) An invalid value triggers a visible state change once the field is left (blur), pre-submit, never at a keystroke while the person still types in it, and clears once the value is valid — no submit-and-reject cycle required. (b) No error is shown in a modal that must be dismissed to see the field, nor on a separate page requiring Back. (c) Each state-info class (validity, unsaved changes, out-of-range consequence) has a persistent inline cue — flag any class delivered exclusively via an interrupting dialog. (d) Type an invalid first character: no error shows until the field is left or the form submitted. (e) Submit with two errors: focus sits on the first invalid field, and one status line gives the count. (f) Leave a form with unsaved edits by a link, Back or a tab close: a prompt offers Stay and Leave. (g) Each hint and each error text is tied to its field by reference in the code, so a reader speaks it together with the control. The field is marked invalid while it fails and unmarked once fixed. A required field is exposed as required to assistive technology, by the native attribute plus one visible marker. An invalid or disabled field shows its state on two levels: the wrapper restyles the label and the helper text, while the control also exposes the state itself. An errored field draws its edge and ring in the danger colour and shows its message right under it. (h) A failed submit also yields one summary of all errors at the top, which states their count and links each item to its field; the summary may take focus, and the message at each field stays."] },
     { kind := .wrong, label := "✗ WRONG.",
       head := [.text " A password field silent until \"Create Account\" is clicked, then a full-page reload with a top banner listing errors far from their fields; clipping announced only after Print is pressed; an email field that turns red at the first keystroke."] },
     { kind := .right, label := "✓ RIGHT.",
@@ -72,10 +72,10 @@ def ERR_2 : Rule := {
       .rung false 0 "0" [.text " — feedback only after a full submit-and-reject cycle (page reload, top banner far from field) ", .source "*(source: Laws of UX p.74, #15 band-0; About Face p.653, print-clipping \"too little too late\")*", .text "."],
       .rung false 2 "2" [.text " — inline feedback exists but turns red mid-typing (at the first keystroke), or covers only some of the field's constraints ", .source "*(source: Laws of UX p.74, #15 band-3)*", .text "."],
       .rung false 3 "3" [.text " — a persistent inline cue exists but is subtle/easy to miss, and an interrupting dialog still also fires redundantly ", .source "*(source: About Face p.653, scoring #37 band-3)*", .text "."],
-      .rung false 5 "5 — THRESHOLD:" [.text " an invalid value triggers a visible state change once the field is left or the form submitted, never mid-typing; a failed submit takes focus to the first invalid field; no modal-dismiss or separate page required to see the field; message co-located with it ", .source "*(source: Laws of UX p.74, #15 band-5/6; About Face p.653, scoring #37 band-5/6; Designing Interfaces Ch.10, co-located error messages)*", .text "."],
+      .rung false 5 "5 — THRESHOLD:" [.text " an invalid value triggers a visible state change once the field is left or the form submitted, never mid-typing; a failed submit takes focus to the first invalid field; no modal-dismiss or separate page required to see the field; message co-located with it ", .source "*(source: Laws of UX p.74, #15 band-5/6; About Face p.653, scoring #37 band-5/6; Designing Interfaces Ch.10, co-located error messages)*", .text ". each hint and error is tied to its field by reference, and the field is marked invalid and exposes whether it is required ", .source "*(source: addyosmani/web-quality-skills, ibelick/skills, jakubkrehel/skills, nextlevelbuilder/ui-ux-pro-max-skill, shadcn-ui/ui, wshobson/agents)*", .text "."],
       .rung false 6 "6" [.text " — + itemized per-requirement pass/fail checklist, not a single binary valid/invalid toggle ", .source "*(source: Laws of UX p.74, #15 band-7/8)*", .text "."],
       .rung false 7 "7" [.text " — + the cue is actionable in place (click/right-click fix, no navigation) ", .source "*(source: About Face p.653, scoring #37 band-7/8)*", .text "."],
-      .rung false 8 "8" [.text " — + every state-info class present (validity, unsaved changes, out-of-range/impending consequence) has a persistent glanceable inline cue; none delivered exclusively via an interrupting dialog *[derived — About Face p.", .num .source "653", .text " mechanism generalized across state-info classes]*."],
+      .rung false 8 "8" [.text " — + every state-info class present (validity, unsaved changes, out-of-range/impending consequence) has a persistent glanceable inline cue; none delivered exclusively via an interrupting dialog *[derived — About Face p.", .num .source "653", .text " mechanism generalized across state-info classes]*. a failed submit also yields a summary with the count, each item a link to its field ", .source "*(source: addyosmani/agent-skills, addyosmani/web-quality-skills, nextlevelbuilder/ui-ux-pro-max-skill)*", .text "."],
       .rung false 10 "10" [.text " — continuous audit-as-you-go feedback across all classes — a live checklist of met rules, its errors held until the field is left, + always-visible preview guide — zero interrupting dialogs anywhere for this class of info ", .source "*(source: About Face pp.331,653, scoring #37 band-9/10; Laws of UX p.74, #15 band-9/10)*", .text "."],
       .plain [.text "Score = highest rung whose condition + all below hold. N/A if no instances on the surface."] ] },
     { kind := .weight, label := "Weight.",
@@ -160,7 +160,7 @@ def ERR_5 : Rule := {
       .bullet [.text "*Designing Interfaces (\"Preview\")*, p.404, p.405 Mechanism: previews prevent errors at the only moment prevention is free — before commitment."],
       .bullet [.text "*Laws of UX*, pp.127–128 A confirmation modal can add enough friction to trigger careful thinking and fewer mistakes (p.128) Mechanism: friction here is functional — it switches the user from automatic to evaluative processing exactly where a mistake is unrecoverable."] ] },
     { kind := .test, label := "Objective test.",
-      head := [.text " Every irreversible action: (a) an outcome preview (what/scope/N-affected) visible before the commit control is pressed — a text-only restatement with no visual/data preview fails the bar for visually-unpredictable actions; (b) ", .val .errConfirmSteps 0 [.sep "≥", .num 0], .text " explicit confirmation step (modal, re-type-to-confirm, paced review) between trigger and effect — the action must NOT complete on a single tap with zero intervening confirmation UI; (c) a visible completion acknowledgment after. `[derived]` (d) The title of the confirmation and its commit button both name the object and the count; \"Are you sure?\" with \"Yes\" or \"OK\" = fail (", .ref .AFFORD_9, .text ")."] },
+      head := [.text " Every irreversible action: (a) an outcome preview (what/scope/N-affected) visible before the commit control is pressed — a text-only restatement with no visual/data preview fails the bar for visually-unpredictable actions; (b) ", .val .errConfirmSteps 0 [.sep "≥", .num 0], .text " explicit confirmation step (modal, re-type-to-confirm, paced review) between trigger and effect — the action must NOT complete on a single tap with zero intervening confirmation UI; (c) a visible completion acknowledgment after. `[derived]` (d) The title of the confirmation and its commit button both name the object and the count; \"Are you sure?\" with \"Yes\" or \"OK\" = fail (", .ref .AFFORD_9, .text "). What the system can check by itself before such an act stands as a short list of named checks, and the act opens when the last one has passed `[derived]`."] },
     { kind := .wrong, label := "✗ WRONG.",
       head := [.text " \"Delete account\" firing silently and permanently on one tap; a bulk send with a bare \"Are you sure?\" and no recipient count or content preview."] },
     { kind := .right, label := "✓ RIGHT.",
@@ -309,8 +309,40 @@ def ERR_9 : Rule := {
   gap := [""]
 }
 
+def ERR_10 : Rule := {
+  id := .ERR_10
+  title := "Leaving never drops typed work"
+  sections := [
+    { kind := .rule, label := "Rule.",
+      head := [.text " Leaving a screen with changes that are not saved asks first, and names both ways: drop the changes, or go on editing. Where nothing changed, nothing is asked. A screen that saves by itself asks nothing and says that it saved."] },
+    { kind := .grounding, label := "Grounding.",
+      head := [.text " Outside sources, no book:"],
+      lines := [
+      .bullet [.text "jakubkrehel/skills (MIT): leaving a form with open changes asks first, and a redraw never resets a typed value."],
+      .bullet [.text "vercel-labs/web-interface-guidelines (MIT): a stray press on a link or the back key never drops what was typed."],
+      .bullet [.text "nextlevelbuilder/ui-ux-pro-max-skill (MIT): both answers are named, and the question stays away when nothing changed."],
+      .bullet [.text "Mechanism: the way out is one press and the work was many. ", .ref .ERR_9, .text " covers a reload; this rule covers the door."]] },
+    { kind := .test, label := "Objective test.",
+      head := [.text " Change one field, then leave by each way out: the menu, the back key, the cross, Escape, a press beside the dialog, the closing of the tab. Each one asks, or the draft is there on return. Put the old value back and leave: no question. Let fresh data arrive while a field is open: the typed value and the cursor stay."] },
+    { kind := .wrong, label := "✗ WRONG.",
+      head := [.text " A press beside the box closes it, and twenty typed lines are gone."] },
+    { kind := .right, label := "✓ RIGHT.",
+      head := [.text " \"Drop the changes\" and \"Go on editing\"; or a draft that saves by itself, with \"Saved\" beside its title."] },
+    { kind := .crop, label := "Crop.",
+      head := [.text " none."] },
+    { kind := .score, label := "Score — grounded ladder (0→10).",
+      lines := [
+      .rung false 0 "0 — ✗:" [.text " one way out drops typed work with no question `[derived]`."],
+      .rung false 5 "5 — THRESHOLD:" [.text " every way out asks or keeps a draft, and an untouched form closes at once `[derived]`."],
+      .rung false 10 "10 — ✓" [.text " the draft is kept by itself on every way out, so no question is needed at all `[derived]`."],
+      .plain [.text "Score = highest rung whose condition + all below hold. N/A if no instances on the surface."]] },
+    { kind := .weight, label := "Weight.",
+      head := [.text " high (3): the loss is the work of the person."] } ]
+  gap := [""]
+}
+
 def doc : Doc := {
   file := "errors-reversibility-undo.md"
-  blocks := [prose1, .rule ERR_1, .rule ERR_2, .rule ERR_3, .rule ERR_4, .rule ERR_5, .rule ERR_6, .rule ERR_7, .rule ERR_8, .rule ERR_9] }
+  blocks := [prose1, .rule ERR_1, .rule ERR_2, .rule ERR_3, .rule ERR_4, .rule ERR_5, .rule ERR_6, .rule ERR_7, .rule ERR_8, .rule ERR_9, .rule ERR_10] }
 
 end DesignRules.Lib.ErrorsReversibilityUndo

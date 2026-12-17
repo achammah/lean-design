@@ -441,7 +441,7 @@ def FORM_13 : Rule := {
     { kind := .grounding, label := "Grounding.",
       head := [.text " Outside sources, no book: impeccable, taste-skill and the Vercel agent skills; a form that loses its fields on a failure turns one error into lost work."] },
     { kind := .test, label := "Objective test.",
-      head := [.text " (", .num .marker "1", .text ") The submit button is never disabled at rest to hint at invalid input. (", .num .marker "2", .text ") Pressed, it shows progress and blocks a second request: click ", .val .formRapidSubmitClicks 0 [.num 0], .text " times fast, one request. (", .num .marker "3", .text ") A status line shows after ", .val .feedNoSpinnerUnder 0 [.num 0, .sep "ms"], .text ". (", .num .marker "4", .text ") Force a server error: every field keeps its value. (", .num .marker "5", .text ") Block the endpoint: no success text appears. (", .num .marker "6", .text ") The confirmation repeats the verb and object of the button and says when the reply comes."] },
+      head := [.text " (", .num .marker "1", .text ") The submit button is never disabled at rest to hint at invalid input. (", .num .marker "2", .text ") Pressed, it shows progress and blocks a second request: click ", .val .formRapidSubmitClicks 0 [.num 0], .text " times fast, one request. (", .num .marker "3", .text ") A status line shows after ", .val .feedNoSpinnerUnder 0 [.num 0, .sep "ms"], .text ". (", .num .marker "4", .text ") Force a server error: every field keeps its value. (", .num .marker "5", .text ") Block the endpoint: no success text appears. (", .num .marker "6", .text ") The confirmation repeats the verb and object of the button and says when the reply comes. (", .num .marker "7", .text ") While it works, the submit button shows a spinner beside its label, or its label turns into the act in progress (Saving); it ignores a repeat click and stays focusable. Success is announced politely (", .ref .A11Y_5, .text "); a failure moves focus to the first invalid field."] },
     { kind := .wrong, label := "✗ WRONG.",
       head := [.text " A greyed-out \"Submit\" that wipes the form on a timeout."] },
     { kind := .right, label := "✓ RIGHT.",
@@ -452,15 +452,109 @@ def FORM_13 : Rule := {
       lines := [
       .rung false 0 "0 — ✗:" [.text " a failed submit empties the form, or a success shows before the server answers."],
       .rung false 5 "5 — THRESHOLD:" [.text " the submit stays live at rest, sends one request under fast clicks, and every field keeps its value on a forced error."],
-      .rung false 10 "10 — ✓" [.text " the confirmation repeats the verb and object of the button and says when the reply comes."],
+      .rung false 10 "10 — ✓" [.text " the confirmation repeats the verb and object of the button and says when the reply comes. the working button shows a spinner, keeps or turns its label, stays focusable and announces success politely ", .source "*(source: jakubkrehel/skills, shadcn-ui/ui, vercel-labs/agent-skills)*", .text "."],
       .plain [.text "Score = highest rung whose condition AND every rung below it hold. N/A if no instances on the surface."]] },
     { kind := .weight, label := "Weight.",
       head := [.text " high (3): derived from outside sources; lost work is the costliest form failure."] } ]
   gap := [""]
 }
 
+def FORM_14 : Rule := {
+  id := .FORM_14
+  title := "The open keyboard hides nothing that is needed"
+  sections := [
+    { kind := .rule, label := "Rule.",
+      head := [.text " With the keyboard of a phone open, the field in use, its message and the act that sends it stay in view. The act answers the first tap."] },
+    { kind := .grounding, label := "Grounding.",
+      head := [.text " Outside sources, no book:"],
+      lines := [
+      .bullet [.text "expo/skills (MIT): the field and the act stay above the keyboard, and a bar follows the keyboard frame by frame."],
+      .bullet [.text "emilkowalski/skills (MIT): a field at the foot moves up, since the view gets shorter."],
+      .bullet [.text "Mechanism: the keyboard takes about half of the glass. A person who cannot see the field or the act closes it, finds it, and opens it again."]] },
+    { kind := .test, label := "Objective test.",
+      head := [.text " On the smallest phone that counts, open each form and stand in each field. The field, its label and its message are in view. The act is in view or one scroll away, and one tap sends: a first tap that only closes the keyboard = fail. A bar above the keyboard moves with it. Once in landscape too."] },
+    { kind := .wrong, label := "✗ WRONG.",
+      head := [.text " The last field and \"Pay\" lie under the keyboard."] },
+    { kind := .right, label := "✓ RIGHT.",
+      head := [.text " The form moves up; \"Pay\" stands right above the keyboard and works at the first tap."] },
+    { kind := .crop, label := "Crop.",
+      head := [.text " none."] },
+    { kind := .score, label := "Score — grounded ladder (0→10).",
+      lines := [
+      .rung false 0 "0 — ✗:" [.text " a person types into a field that they cannot see `[derived]`."],
+      .rung false 5 "5 — THRESHOLD:" [.text " field, message and act are in view with the keyboard open, in every form `[derived]`."],
+      .rung false 10 "10 — ✓" [.text " the act, the next field and the fitting kind of keyboard are all within reach of the thumb `[derived]`."],
+      .plain [.text "Score = highest rung whose condition + all below hold. N/A if no instances on the surface."]] },
+    { kind := .weight, label := "Weight.",
+      head := [.text " high (3): on every phone form."] } ]
+  gap := [""]
+}
+
+def FORM_15 : Rule := {
+  id := .FORM_15
+  title := "Signing in asks for no memory test"
+  sections := [
+    { kind := .rule, label := "Rule.",
+      head := [.text " Signing in never depends on remembering or retyping alone. A password manager and paste work, the password can be shown, and one other way stands beside it: a key of the device, a link by mail, or an account that the person already has."] },
+    { kind := .grounding, label := "Grounding.",
+      head := [.text " Outside sources, no book:"],
+      lines := [
+      .bullet [.text "nextlevelbuilder/ui-ux-pro-max-skill (MIT): paste and password managers work, a way without a password is offered, and the password can be shown."],
+      .bullet [.text "addyosmani/web-quality-skills (MIT): a way that needs no memory test is offered."],
+      .bullet [.text "The accessibility standard of the web asks the same under \"Accessible Authentication\"."],
+      .bullet [.text "Mechanism: a person who must copy a word letter by letter makes errors, and some cannot do it at all."]] },
+    { kind := .test, label := "Objective test.",
+      head := [.text " Let a password manager fill the form: both fields take it. Paste into every field, the code field too: a code of six signs lands at one paste. The control that shows the password has a name and a state. There is a way in with no password. No puzzle and no \"type the letters of this picture\"."] },
+    { kind := .wrong, label := "✗ WRONG.",
+      head := [.text " Six boxes for the code, each takes one typed digit, and paste is off."] },
+    { kind := .right, label := "✓ RIGHT.",
+      head := [.text " One field takes the whole code; \"Send me a link\" stands under it."] },
+    { kind := .crop, label := "Crop.",
+      head := [.text " none."] },
+    { kind := .score, label := "Score — grounded ladder (0→10).",
+      lines := [
+      .rung false 0 "0 — ✗:" [.text " paste is blocked, or a puzzle stands in the way `[derived]`."],
+      .rung false 5 "5 — THRESHOLD:" [.text " managers and paste work, the password can be shown, and one other way is offered `[derived]`."],
+      .rung false 10 "10 — ✓" [.text " a person who comes back is in with one touch `[derived]`."],
+      .plain [.text "Score = highest rung whose condition + all below hold. N/A if no instances on the surface."]] },
+    { kind := .weight, label := "Weight.",
+      head := [.text " high (3): the door of the product."] } ]
+  gap := [""]
+}
+
+def FORM_16 : Rule := {
+  id := .FORM_16
+  title := "Enter does what the field expects"
+  sections := [
+    { kind := .rule, label := "Rule.",
+      head := [.text " In a field of one line, Enter sends the form. In a field of several lines, Enter makes a new line, and the command key with Enter sends. While signs are being composed, Enter only confirms them."] },
+    { kind := .grounding, label := "Grounding.",
+      head := [.text " Outside sources, no book:"],
+      lines := [
+      .bullet [.text "vercel-labs/web-interface-guidelines (MIT): Enter sends from a field of one line; a field of several lines keeps Enter for itself."],
+      .bullet [.text "nextlevelbuilder/ui-ux-pro-max-skill (MIT): Enter that confirms a composed sign never sends."],
+      .bullet [.text "Mechanism: people press Enter without a look. One wrong meaning sends half a message, or does nothing."]] },
+    { kind := .test, label := "Objective test.",
+      head := [.text " Press Enter in each field of one line: the form is sent. Press it in each field of several lines: a new line. A message field may send with Enter when it says so beside it and Shift with Enter makes a new line. Type a word with a Japanese or Chinese input and confirm it with Enter: nothing is sent."] },
+    { kind := .wrong, label := "✗ WRONG.",
+      head := [.text " Enter does nothing in the search field, and sends the half-written note."] },
+    { kind := .right, label := "✓ RIGHT.",
+      head := [.text " Enter starts the search; in the note it makes a new line, and the keys that send stand beside the button."] },
+    { kind := .crop, label := "Crop.",
+      head := [.text " none."] },
+    { kind := .score, label := "Score — grounded ladder (0→10).",
+      lines := [
+      .rung false 0 "0 — ✗:" [.text " Enter sends unfinished text, or does nothing in a form of one field `[derived]`."],
+      .rung false 5 "5 — THRESHOLD:" [.text " Enter has its usual meaning in each field, and composed signs are never sent by accident `[derived]`."],
+      .rung false 10 "10 — ✓" [.text " the meaning of Enter is shown wherever it differs from the usual one `[derived]`."],
+      .plain [.text "Score = highest rung whose condition + all below hold. N/A if no instances on the surface."]] },
+    { kind := .weight, label := "Weight.",
+      head := [.text " med (2): small, and met many times a day."] } ]
+  gap := [""]
+}
+
 def doc : Doc := {
   file := "forms-and-controls.md"
-  blocks := [prose1, .rule FORM_1, .rule FORM_2, .rule FORM_3, .rule FORM_4, .rule FORM_5, .rule FORM_6, .rule FORM_7, .rule FORM_8, .rule FORM_9, .rule FORM_10, .rule FORM_11, .rule FORM_12, .rule FORM_13] }
+  blocks := [prose1, .rule FORM_1, .rule FORM_2, .rule FORM_3, .rule FORM_4, .rule FORM_5, .rule FORM_6, .rule FORM_7, .rule FORM_8, .rule FORM_9, .rule FORM_10, .rule FORM_11, .rule FORM_12, .rule FORM_13, .rule FORM_14, .rule FORM_15, .rule FORM_16] }
 
 end DesignRules.Lib.FormsAndControls

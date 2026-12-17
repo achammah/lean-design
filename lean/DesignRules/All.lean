@@ -27,6 +27,9 @@ import DesignRules.Lib.TypographySystems
 import DesignRules.Lib.AccessibilityAndSemantics
 import DesignRules.Lib.LanguageAndLocale
 import DesignRules.Lib.ShowcasePages
+import DesignRules.Lib.LayoutChoice
+import DesignRules.Lib.AssistantAndGeneratedContent
+import DesignRules.Lib.Diagrams
 
 namespace DesignRules
 
@@ -59,7 +62,10 @@ def docs : List Doc := [
   Lib.TypographySystems.doc,
   Lib.AccessibilityAndSemantics.doc,
   Lib.LanguageAndLocale.doc,
-  Lib.ShowcasePages.doc
+  Lib.ShowcasePages.doc,
+  Lib.LayoutChoice.doc,
+  Lib.AssistantAndGeneratedContent.doc,
+  Lib.Diagrams.doc
 ]
 
 /-- Every rule of the library, in the order of the files. -/

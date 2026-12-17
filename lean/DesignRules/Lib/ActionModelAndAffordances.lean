@@ -27,7 +27,7 @@ def AFFORD_1 : Rule := {
       .bullet [.text "*Don't Make Me Think*, p.51 — a replacement must be self-evident with no learning curve, or add value worth the curve (p.47, 51). Search specifically must look like search, p.102 — no clever relabeling, no premature scope options."],
       .bullet [.text "*About Face*, p.430 and \"Consistency doesn't imply rigidity.\" (p.431) — diverge in the spirit, not the letter, of the established pattern."] ] },
     { kind := .test, label := "Objective test.",
-      head := [.text " For any new/changed pattern: (a) does a platform convention or top-", .val .affordTopCompetitors 0 [.num 0], .text "-by-traffic competitor already use this pattern in this location — yes/no; (b) if no, a written rationale exists (not \"we like it\"); (c) a structural redesign of an existing product ships with an opt-in/preview/revert path for ", .val .affordStagedReleaseCycles 0 [.sep "≥", .num 0], .text " release cycle. Any (a)+(b) double-no, or (c)-no on a structural change, fails. Pre-ship prediction test for model-violating behaviors: ask users to predict what the control will do BEFORE using it — most users predicting the OLD behavior = revert or add explicit onboarding/signifiers (UP p.", .num .source "155", .text ")."] },
+      head := [.text " For any new/changed pattern: (a) does a platform convention or top-", .val .affordTopCompetitors 0 [.num 0], .text "-by-traffic competitor already use this pattern in this location — yes/no; (b) if no, a written rationale exists (not \"we like it\"); (c) a structural redesign of an existing product ships with an opt-in/preview/revert path for ", .val .affordStagedReleaseCycles 0 [.sep "≥", .num 0], .text " release cycle. Any (a)+(b) double-no, or (c)-no on a structural change, fails. Pre-ship prediction test for model-violating behaviors: ask users to predict what the control will do BEFORE using it — most users predicting the OLD behavior = revert or add explicit onboarding/signifiers (UP p.", .num .source "155", .text "). (d) Where the platform supplies the menu, sheet, tab bar, header or navigator, the product uses the real one; rebuilding such chrome in script = flag unless a written rationale names what the native one cannot do. (e) A pattern carried to another platform is translated, never transplanted: a tab bar becomes a navigation bar, rail or drawer; an action sheet becomes a bottom sheet or dialog; an edge-swipe back becomes the predictive back of the target."] },
     { kind := .wrong, label := "✗ WRONG.",
       head := [.text " Settings search moved to a floating bottom-right icon with no rationale, shipped to 100% in one release; swipe-left silently remapped from delete to archive — trained users silently archive mail they meant to delete."] },
     { kind := .right, label := "✓ RIGHT.",
@@ -39,7 +39,7 @@ def AFFORD_1 : Rule := {
       .rung false 0 "0" [.text " — ", .num .rung "≥2", .text " double-no pattern mismatches (no convention/competitor match, no rationale) AND a structural redesign shipped to ", .num .rung "100%", .text " with no opt-in/preview/revert ", .source "*(source: Laws of UX — Jakob's Law p.1,4 Snapchat case; About Face p.430)*", .text "."],
       .rung false 2 "2" [.text " — exactly ", .num .rung "1", .text " double-no pattern with no rationale; redesigns, if any, still shipped with no staged path ", .source "*(DMMT p.51)*", .text "."],
       .rung false 4 "4" [.text " — no double-no patterns remain, but a structural redesign (if present) ships with no staged disclosure at all ", .source "*(LU p.4-5 contrast case)*", .text "."],
-      .rung false 5 "5 — THRESHOLD:" [.text " every new/changed pattern either matches a platform convention/top-", .val .affordTopCompetitors 0 [.num 0], .text " competitor in that location, or carries a written specific rationale ", .source "*(DMMT p.51; About Face p.430)*", .text "."],
+      .rung false 5 "5 — THRESHOLD:" [.text " every new/changed pattern either matches a platform convention/top-", .val .affordTopCompetitors 0 [.num 0], .text " competitor in that location, or carries a written specific rationale ", .source "*(DMMT p.51; About Face p.430)*", .text ". A menu, sheet, tab bar or navigator that the platform supplies is the platform's own, or carries a written rationale ", .source "*(source: expo/skills, vercel-labs/agent-skills, pbakaus/impeccable)*", .text "."],
       .rung false 6 "6" [.text " — + any structural redesign discloses the departure somewhere (release note, settings), even if only away from point of use ", .source "*(LU p.5 YouTube case, partial)*", .text "."],
       .rung false 7 "7" [.text " — + structural redesigns ship with an opt-in/preview/revert path for ", .val .affordStagedReleaseCycles 0 [.sep "≥", .num 0], .text " release cycle ", .source "*(LU p.4-5, YouTube vs Snapchat)*", .text "."],
       .rung false 8 "8" [.text " — + trained-gesture/behavior remaps are signposted during the gesture itself (distinct color/icon/label) rather than only in a settings note ", .source "*(UP — Mental Model p.155 mechanism)*", .text "."],
@@ -296,6 +296,7 @@ def AFFORD_9 : Rule := {
     { kind := .grounding, label := "Grounding.",
       lines := [
       .bullet [.text "*Laws of UX*, p.49 — the heart/star glyphs alone span favorite/like/bookmark/rate/featured; once an interface is abstracted this far, it no longer shows which actions are available (p.48). Label anything beyond home/search/back/close/menu (p.49)."],
+      .bullet [.text "Counted blind `[derived]`: ", .num .source "2", .text " of ", .num .source "5", .text " dashboards picked by one demanding person, against ", .num .source "0", .text " of ", .num .source "40", .text " others. The main button names its object or its moment (\"Send at nine\", \"Hold North Shore\")."],
       .bullet [.text "*Designing Interfaces* (Smart Menu Items), p.402 On undo specifically, dynamic labels are critical here, since they say what will happen (p.421) — users have no mental model of the undo stack."],
       .bullet [.text "*Don't Make Me Think*, p.77 — the minimality bound: extra label words are scanning noise."],
       .bullet [.text "Outside sources for the added barred labels and the keycap drawing: taste-skill and unslop (credit: Damir Sokolovsky, unslop, CC BY 4.0)."] ] },
@@ -544,7 +545,7 @@ def AFFORD_16 : Rule := {
     { kind := .grounding, label := "Grounding.",
       head := [.text " Outside sources, no book: Emil Kowalski's interface skills (drag, flick, spring and hold), impeccable, and Vercel's interface guidelines (touch action and cancel paths)."] },
     { kind := .test, label := "Objective test.",
-      head := [.text " (", .num .marker "1", .text ") Drag slowly: the element never trails the pointer. (", .num .marker "2", .text ") A flick faster than ", .val .affordFlickVelocity 0 [.sep "about ", .num 0, .sep ".", .num 1, .sep "px per ms"], .text " dismisses a short drag. (", .num .marker "3", .text ") Past an edge the element follows at about one fifth of the pointer's travel. (", .num .marker "4", .text ") Release settles with a spring seeded by the release speed; two flicks land differently. (", .num .marker "5", .text ") The backdrop of a dragged sheet follows its position. (", .num .marker "6", .text ") A second finger is ignored; cancel, lost capture, release outside and window blur all end the drag cleanly. (", .num .marker "7", .text ") A custom gesture declares its axis (`touch-action`). (", .num .marker "8", .text ") A tap cancels when dragged off; a drag picks its direction after ", .val .affordDragDirectionPx 0 [.sep "about ", .num 0, .sep "px"], .text ". (", .num .marker "9", .text ") A hold-to-confirm fills linearly in ", .val .affordHoldConfirmSeconds 0 [.sep "about ", .num 0, .sep "s"], .text " and snaps back in ", .val .affordHoldSnapBackMs 0 [.sep "about ", .num 0, .sep "ms"], .text ". (", .num .marker "10", .text ") A snap target comes from the projected rest point. (", .num .marker "11", .text ") A drag selects no text, and the content stays selectable at rest. (", .num .marker "12", .text ") Every gesture also works by click and keyboard (", .ref .DENS_8, .text ")."] },
+      head := [.text " (", .num .marker "1", .text ") Drag slowly: the element never trails the pointer. (", .num .marker "2", .text ") A flick faster than ", .val .affordFlickVelocity 0 [.sep "about ", .num 0, .sep ".", .num 1, .sep "px per ms"], .text " dismisses a short drag. (", .num .marker "3", .text ") Past an edge the element follows at about one fifth of the pointer's travel. (", .num .marker "4", .text ") Release settles with a spring seeded by the release speed; two flicks land differently. (", .num .marker "5", .text ") The backdrop of a dragged sheet follows its position. (", .num .marker "6", .text ") A second finger is ignored; cancel, lost capture, release outside and window blur all end the drag cleanly. (", .num .marker "7", .text ") A custom gesture declares its axis (`touch-action`). (", .num .marker "8", .text ") A tap cancels when dragged off; a drag picks its direction after ", .val .affordDragDirectionPx 0 [.sep "about ", .num 0, .sep "px"], .text ". (", .num .marker "9", .text ") A hold-to-confirm fills linearly in ", .val .affordHoldConfirmSeconds 0 [.sep "about ", .num 0, .sep "s"], .text " and snaps back in ", .val .affordHoldSnapBackMs 0 [.sep "about ", .num 0, .sep "ms"], .text ". (", .num .marker "10", .text ") A snap target comes from the projected rest point. (", .num .marker "11", .text ") A drag selects no text, and the content stays selectable at rest. (", .num .marker "12", .text ") Every gesture also works by click and keyboard (", .ref .DENS_8, .text "). (", .num .marker "13", .text ") A gesture handler, and the touch-action that goes with it, applies to the surface that needs it and never to the page. A swipe along the scroll axis across a custom control scrolls the page and does not drive the control. A custom horizontal swipe over main content, which collides with system gestures = flag."] },
     { kind := .wrong, label := "✗ WRONG.",
       head := [.text " A sheet that lags the finger and jumps when a second finger lands."] },
     { kind := .right, label := "✓ RIGHT.",
@@ -554,7 +555,7 @@ def AFFORD_16 : Rule := {
     { kind := .score, label := "Score — grounded ladder (0→10).",
       lines := [
       .rung false 0 "0 — ✗:" [.text " the dragged element trails the pointer, or a gesture is the only way to do its action."],
-      .rung false 5 "5 — THRESHOLD:" [.text " the element tracks the pointer one to one. A second finger and every cancel path end the drag cleanly. Every gesture also works by click and keyboard."],
+      .rung false 5 "5 — THRESHOLD:" [.text " the element tracks the pointer one to one. A second finger and every cancel path end the drag cleanly. Every gesture also works by click and keyboard. Its gesture handler stands on its own surface only, and a swipe along the page's scroll axis scrolls the page ", .source "*(source: jakubkrehel/skills, nextlevelbuilder/ui-ux-pro-max-skill, pbakaus/impeccable)*", .text "."],
       .rung false 10 "10 — ✓" [.text " every item of the test holds on every gesture of the product. A flick settles by its release speed, and a snap lands on the projected rest point."],
       .plain [.text "Score = highest rung whose condition AND every rung below it hold. N/A if no instances on the surface."]] },
     { kind := .weight, label := "Weight.",
@@ -562,8 +563,40 @@ def AFFORD_16 : Rule := {
   gap := [""]
 }
 
+def AFFORD_17 : Rule := {
+  id := .AFFORD_17
+  title := "Shortcuts stay out of the way"
+  sections := [
+    { kind := .rule, label := "Rule.",
+      head := [.text " A shortcut of one key does nothing while a person types, and it can be switched off. Each shortcut stands beside its command, in the signs of the keyboard of that person."] },
+    { kind := .grounding, label := "Grounding.",
+      head := [.text " Outside sources, no book:"],
+      lines := [
+      .bullet [.text "emilkowalski/skills (MIT): a single key is ignored while a field has the cursor or another key is held."],
+      .bullet [.text "addyosmani/web-quality-skills (MIT): a shortcut of one key can be switched off or changed."],
+      .bullet [.text "vercel-labs/web-interface-guidelines (MIT): shortcuts work on other key layouts and show the signs of the platform."],
+      .bullet [.text "Mechanism: a person who writes \"archive\" must not archive anything, and voice control types whole words at once."]] },
+    { kind := .test, label := "Objective test.",
+      head := [.text " Put the cursor into each text field and press every shortcut key: only letters appear. Find the switch that turns them off. Each shortcut is shown in the menu line or in the note of its control. Press each one once: an act that cannot be undone still asks first (", .ref .ERR_5, .text ")."] },
+    { kind := .wrong, label := "✗ WRONG.",
+      head := [.text " The letter \"e\" archives a mail while the person writes the answer."] },
+    { kind := .right, label := "✓ RIGHT.",
+      head := [.text " The same key works on the list, stays silent in the answer, and stands beside \"Archive\" in the menu."] },
+    { kind := .crop, label := "Crop.",
+      head := [.text " none."] },
+    { kind := .score, label := "Score — grounded ladder (0→10).",
+      lines := [
+      .rung false 0 "0 — ✗:" [.text " a key typed into a field starts an act `[derived]`."],
+      .rung false 5 "5 — THRESHOLD:" [.text " no shortcut fires while a person types, and each one is shown beside its command `[derived]`."],
+      .rung false 10 "10 — ✓" [.text " one key opens the list of all shortcuts, and a person may change them `[derived]`."],
+      .plain [.text "Score = highest rung whose condition + all below hold. N/A if no instances on the surface."]] },
+    { kind := .weight, label := "Weight.",
+      head := [.text " med (2): for tools that people use all day."] } ]
+  gap := [""]
+}
+
 def doc : Doc := {
   file := "action-model-and-affordances.md"
-  blocks := [prose1, .rule AFFORD_1, .rule AFFORD_2, .rule AFFORD_3, .rule AFFORD_4, .rule AFFORD_5, .rule AFFORD_6, .rule AFFORD_7, .rule AFFORD_8, .rule AFFORD_9, .rule AFFORD_10, .rule AFFORD_11, .rule AFFORD_12, .rule AFFORD_13, .rule AFFORD_14, .rule AFFORD_15, .rule AFFORD_16] }
+  blocks := [prose1, .rule AFFORD_1, .rule AFFORD_2, .rule AFFORD_3, .rule AFFORD_4, .rule AFFORD_5, .rule AFFORD_6, .rule AFFORD_7, .rule AFFORD_8, .rule AFFORD_9, .rule AFFORD_10, .rule AFFORD_11, .rule AFFORD_12, .rule AFFORD_13, .rule AFFORD_14, .rule AFFORD_15, .rule AFFORD_16, .rule AFFORD_17] }
 
 end DesignRules.Lib.ActionModelAndAffordances

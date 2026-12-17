@@ -124,6 +124,7 @@ def SPACE_4 : Rule := {
     { kind := .grounding, label := "Grounding.",
       lines := [
       .bullet [.text "Refactoring UI, p.99 Its fixes: 20px between / 10px within a label-field pair (2:1); 6px icon-to-count / 36px to the next group (6:1); 36px between bullets / 24px within (1.5:1, the floor of the grouping) (pp.96–99)."],
+      .bullet [.text "Counted `[derived]`: on ", .num .source "442", .text " of ", .num .source "530", .text " whole screens the distance between two subjects is at least the distance inside one; on ", .num .source "284", .text " of ", .num .source "530", .text " it is half as much again or more."],
       .bullet [.text "Designing Interfaces, p.218 — the same floor from Gestalt: intra-group gap strictly smaller, a ≥2× ratio defensible (label-to-field 4px, group-to-group ≥24px)."],
       .bullet [.text "Universal Principles: proximity is among the strongest ways to show relatedness and generally beats competing cues such as similarity. (p.196) Mechanism: get spacing wrong and the misparse wins regardless of styling — a lack of proximity produces \"the perception of multiple, disparate chunks.\""] ] },
     { kind := .test, label := "Objective test.",

@@ -281,3 +281,19 @@ Score = highest rung whose condition AND all rungs below it hold. N/A if no inst
 
 Score = highest rung whose condition AND all rungs below it hold. N/A if no instances on the surface.
 **Weight.** med (derived principle with no direct expert weight line; seeded by HIER-8, med: one more emphasis device spent on nothing).
+
+### HIER-13 — A block title carries its scope beside it [derived]
+**Rule.** The title of a block is followed, on the same line, by its scope in paler and lighter text: the period, the place, the part or the unit. The title names the thing, the scope says which part of it is shown.
+**Grounding.** No book states it; a count and its mechanism:
+- Counted blind `[derived]`: 4 of 5 dashboards picked by one demanding person, against 1 of 40 others.
+- Mechanism: a figure means nothing without its range. A range that stands only in a filter at the top of the page is missed, and a second line under the title costs height in every block.
+**Objective test.** Cover the filters. From the title line alone, say for each block with figures, a chart or a list which period, place or part it shows. A block whose scope cannot be told = fail. The scope stands beside the heading and never inside it, in the second text grey, at the size of the body text or one step under. A block that shows all there is needs none. It is no small label above the heading (HIER-12).
+**✗ WRONG.** "Revenue" over a chart, with its period in a filter at the other end of the page.
+**✓ RIGHT.** "Revenue" in strong ink, then "last twelve weeks, all shops" in grey on the same line.
+**Crop.** none.
+**Score — grounded ladder (0→10).**
+- **0 — ✗:** a figure or a chart whose period or part cannot be told `[derived]`.
+- **5 — THRESHOLD:** every block tells its scope on its title line, or shows all there is `[derived]`.
+- **10 — ✓** the scope follows the filter at once, and the same words stand in the export and in the note at the pointer `[derived]`.
+Score = highest rung whose condition + all below hold. N/A if no instances on the surface.
+**Weight.** med (2): on every overview and analysis.

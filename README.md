@@ -9,7 +9,7 @@
 
 **Lean Design gives your Claude agent taste it can check.** Before it draws a screen, it reads the rules that fit that screen. Before it shows you the page, it walks each rule's test and fixes what fails.
 
-- **231 rules in 28 subjects:** colour, type, spacing, hierarchy, tables, forms, motion, empty states and more.
+- **270 rules in 31 subjects:** colour, type, spacing, hierarchy, tables, forms, motion, empty states and more.
 - **Every rule is testable:** each one has an objective test and a threshold, never a vague "make it clean".
 - **Proven consistent:** the rules are written in Lean 4, and the build proves that no two rules contradict.
 
@@ -37,7 +37,7 @@ Your word always wins over a rule.
 
 | Folder | What it holds |
 |---|---|
-| `rules/` | The 28 rule files, generated from the Lean source, and `machine-made-marks.md`, the 35 marks of a default look |
+| `rules/` | The 31 rule files, generated from the Lean source, and `machine-made-marks.md`, the 35 marks of a default look |
 | `skill/lean-design/` | The Claude Code skill |
 | `lean/` | The Lean 4 source and its proofs |
 | `app/` | A local app to browse the rules, with one animation per rule |
