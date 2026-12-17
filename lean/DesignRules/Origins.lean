@@ -1002,10 +1002,14 @@ def ruleOrigins : List (RuleId × String × String) := [
   (.TYPE_9, "new rule after TYPE-8", "additions-groups G440, 17 Dec 2026"),
   (.TYPE_8, "test.head", "additions-groups G441, 17 Dec 2026"),
   (.TYPE_8, "score.6", "additions-groups G441, 17 Dec 2026"),
-  (.FEED_10, "test.head", "additions-groups G250, owner's majority ruling 17 Dec 2026"),
-  (.FEED_10, "test.head", "additions-groups G250, owner's majority ruling 17 Dec 2026"),
-  (.FEED_10, "score.2", "additions-groups G250, owner's majority ruling 17 Dec 2026"),
-  (.COPY_8, "new rule after COPY-7", "owner, 13 Dec 2026 and 17 Dec 2026")
+  (.FEED_10, "test.head", "additions-groups G250, the version of 3 of 4 sources, 17 Dec 2026"),
+  (.FEED_10, "test.head", "additions-groups G250, the version of 3 of 4 sources, 17 Dec 2026"),
+  (.FEED_10, "score.2", "additions-groups G250, the version of 3 of 4 sources, 17 Dec 2026"),
+  (.COPY_8, "new rule after COPY-7", "judged screens, 13 and 17 Dec 2026"),
+  (.COPY_8, "grounding.0", "outside read: private word"),
+  (.COPY_8, "grounding.1", "outside read: private word"),
+  (.COPY_8, "test.head", "outside read: names a program that is not in this repository"),
+  (.COPY_8, "grounding.head", "outside read: the line claimed a source that the rule does not list")
 ]
 
 /-- A value added or changed: the value and the origin. -/
@@ -1347,8 +1351,8 @@ def valueOrigins : List (ValueId × String) := [
   (.feedSpringResponse, "additions-groups G250, 17 Dec 2026"),
   (.feedSpringStiffness, "additions-groups G250, 17 Dec 2026"),
   (.feedSpringDamping, "additions-groups G250, 17 Dec 2026"),
-  (.copySentenceLabelsMax, "owner, 17 Dec 2026, grade 1.8 of the clinic schedule"),
-  (.copyLabelWordsMax, "owner, 13 Dec 2026")
+  (.copySentenceLabelsMax, "a judged screen, 17 Dec 2026"),
+  (.copyLabelWordsMax, "a judged screen, 13 Dec 2026")
 ]
 
 end DesignRules
