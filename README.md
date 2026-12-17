@@ -9,7 +9,7 @@
 
 **Lean Design gives your Claude agent taste it can check.** Before it draws a screen, it reads the rules that fit that screen. Before it shows you the page, it walks each rule's test and fixes what fails.
 
-- **270 rules in 31 subjects:** colour, type, spacing, hierarchy, tables, forms, motion, empty states and more.
+- **271 rules in 31 subjects:** colour, type, spacing, hierarchy, tables, forms, motion, empty states and more.
 - **Every rule is testable:** each one has an objective test and a threshold, never a vague "make it clean".
 - **Proven consistent:** the rules are written in Lean 4, and the build proves that no two rules contradict.
 

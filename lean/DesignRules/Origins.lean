@@ -1004,7 +1004,8 @@ def ruleOrigins : List (RuleId × String × String) := [
   (.TYPE_8, "score.6", "additions-groups G441, 17 Dec 2026"),
   (.FEED_10, "test.head", "additions-groups G250, owner's majority ruling 17 Dec 2026"),
   (.FEED_10, "test.head", "additions-groups G250, owner's majority ruling 17 Dec 2026"),
-  (.FEED_10, "score.2", "additions-groups G250, owner's majority ruling 17 Dec 2026")
+  (.FEED_10, "score.2", "additions-groups G250, owner's majority ruling 17 Dec 2026"),
+  (.COPY_8, "new rule after COPY-7", "owner, 13 Dec 2026 and 17 Dec 2026")
 ]
 
 /-- A value added or changed: the value and the origin. -/
@@ -1345,7 +1346,9 @@ def valueOrigins : List (ValueId × String) := [
   (.feedSpringBounce, "additions-groups G250, 17 Dec 2026"),
   (.feedSpringResponse, "additions-groups G250, 17 Dec 2026"),
   (.feedSpringStiffness, "additions-groups G250, 17 Dec 2026"),
-  (.feedSpringDamping, "additions-groups G250, 17 Dec 2026")
+  (.feedSpringDamping, "additions-groups G250, 17 Dec 2026"),
+  (.copySentenceLabelsMax, "owner, 17 Dec 2026, grade 1.8 of the clinic schedule"),
+  (.copyLabelWordsMax, "owner, 13 Dec 2026")
 ]
 
 end DesignRules

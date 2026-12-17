@@ -268,8 +268,40 @@ def COPY_7 : Rule := {
   gap := [""]
 }
 
+def COPY_8 : Rule := {
+  id := .COPY_8
+  title := "A label is a name, never a sentence [derived]"
+  sections := [
+    { kind := .rule, label := "Rule.",
+      head := [.text " On an app screen, a label, a status and a heading are names of at most ", .val .copyLabelWordsMax 0 [.num 0], .text " words, with a figure beside the name, never inside a sentence; a screen holds ", .val .copySentenceLabelsMax 0 [.num 0], .text " labels that read as a sentence. Order shows by position, never by numbers in front of headings."] },
+    { kind := .grounding, label := "Grounding.",
+      head := [.text " Derived: the person who judges these screens named it twice, and one source entails it:"],
+      lines := [
+      .bullet [.text "The owner, on a screen of headings written as clauses: a label that reads as a sentence reads as written by a machine and makes the screen wordy."],
+      .bullet [.text "The owner, grading a staff schedule: a status line written as a sentence breaks the order of importance; he asked that a screen never hold a natural sentence."],
+      .plain [.text "Mechanism: a name is read at a glance and compared with its neighbours; a sentence must be read to its end, and its figure hides in the middle."]] },
+    { kind := .test, label := "Objective test.",
+      head := [.text " List every label, status, heading and tab of the screen. A short text with a count inside words, or a short line that ends with a full stop, reads as a sentence; the measuring check flags both (measures.py, sentence-label). More than ", .val .copySentenceLabelsMax 0 [.num 0], .text " = fail. Running text in a body, a help panel or a message is exempt."] },
+    { kind := .wrong, label := "✗ WRONG.",
+      head := [.text " A status line on a schedule that says five people are missing, written as a sentence in large type above the table."] },
+    { kind := .right, label := "✓ RIGHT.",
+      head := [.text " Missing 5, as a name and a figure in the bar above the table, in the size of the other labels."] },
+    { kind := .crop, label := "Crop.",
+      head := [.text " none."] },
+    { kind := .score, label := "Score — grounded ladder (0→10).",
+      lines := [
+      .rung false 0 "0 — ✗:" [.text " three or more labels on the screen read as sentences."],
+      .rung false 3 "3" [.text " one or two labels read as sentences."],
+      .rung false 5 "5 — THRESHOLD:" [.text " no label reads as a sentence; each is a name with its figure beside it."],
+      .rung false 8 "8" [.text " + no heading carries a number in front of it, and no line of explanation sits under a heading."],
+      .rung false 10 "10 — ✓" [.text " + every label holds at most three words, and the same thing has the same name on every screen."]] },
+    { kind := .weight, label := "Weight.",
+      head := [.text " high (3): the person who judges the screens rejected it twice, and it marks a screen as machine-made at first sight."] } ]
+  gap := [""]
+}
+
 def doc : Doc := {
   file := "copy-and-language.md"
-  blocks := [prose1, .rule COPY_1, .rule COPY_2, .rule COPY_3, .rule COPY_4, .rule COPY_5, .rule COPY_6, .rule COPY_7] }
+  blocks := [prose1, .rule COPY_1, .rule COPY_2, .rule COPY_3, .rule COPY_4, .rule COPY_5, .rule COPY_6, .rule COPY_7, .rule COPY_8] }
 
 end DesignRules.Lib.CopyAndLanguage

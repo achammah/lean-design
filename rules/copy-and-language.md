@@ -164,3 +164,21 @@ Score = highest rung whose condition + all below hold. N/A if no instances on th
 - **10** — every visible string names what the thing is or does in the product's own nouns; none could be pasted unchanged into another product (the substitution test of COPY-5, passed by body text too) *([derived])*.
 Score = highest rung whose condition + all below hold. N/A if no instances on the surface.
 **Weight.** med (2) — derived principle with no direct expert weight line; seeded by COPY-1 (high) and COPY-5 (low).
+
+### COPY-8 — A label is a name, never a sentence [derived]
+**Rule.** On an app screen, a label, a status and a heading are names of at most 3 words, with a figure beside the name, never inside a sentence; a screen holds 0 labels that read as a sentence. Order shows by position, never by numbers in front of headings.
+**Grounding.** Derived: the person who judges these screens named it twice, and one source entails it:
+- The owner, on a screen of headings written as clauses: a label that reads as a sentence reads as written by a machine and makes the screen wordy.
+- The owner, grading a staff schedule: a status line written as a sentence breaks the order of importance; he asked that a screen never hold a natural sentence.
+Mechanism: a name is read at a glance and compared with its neighbours; a sentence must be read to its end, and its figure hides in the middle.
+**Objective test.** List every label, status, heading and tab of the screen. A short text with a count inside words, or a short line that ends with a full stop, reads as a sentence; the measuring check flags both (measures.py, sentence-label). More than 0 = fail. Running text in a body, a help panel or a message is exempt.
+**✗ WRONG.** A status line on a schedule that says five people are missing, written as a sentence in large type above the table.
+**✓ RIGHT.** Missing 5, as a name and a figure in the bar above the table, in the size of the other labels.
+**Crop.** none.
+**Score — grounded ladder (0→10).**
+- **0 — ✗:** three or more labels on the screen read as sentences.
+- **3** one or two labels read as sentences.
+- **5 — THRESHOLD:** no label reads as a sentence; each is a name with its figure beside it.
+- **8** + no heading carries a number in front of it, and no line of explanation sits under a heading.
+- **10 — ✓** + every label holds at most three words, and the same thing has the same name on every screen.
+**Weight.** high (3): the person who judges the screens rejected it twice, and it marks a screen as machine-made at first sight.

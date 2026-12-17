@@ -28,7 +28,7 @@ def ladderOk (r : Rule) : Bool :=
   !r.has .score || (rising l && l.head? == some 0 && l.getLast? == some 10 && l.contains 5)
 
 /-- The library holds 198 rules. -/
-theorem rule_count : allRules.length = 270 := by decide +kernel
+theorem rule_count : allRules.length = 271 := by decide +kernel
 
 /-- Every id of `RuleId` is the id of exactly one rule, in the order of the files. -/
 theorem every_id_once : ids allRules = RuleId.all := by decide +kernel

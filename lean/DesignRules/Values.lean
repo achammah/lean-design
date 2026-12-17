@@ -113,7 +113,7 @@ inductive Quantity where
   | listStaggerStep | staggeredItemCount | chunkStaggerStep | wordStaggerStep | chunkEntranceRise | chunkEntranceBlur | chunkEntranceDuration | motionDurationTokens
   | motionDistanceTokens | smallContainerCrossfadeShift | popoverStartScale | modalStartScale | overlayEnterDuration | overlayExitDuration | motionReplaySpeed
   | motionFramesPerReview | motionCaptureRate | opticalGlyphShift | virtualisedListItems | longListTestRows | pagesSharingDocumentTitle | tabletColumns
-  | unneededOrientationLocks | criticalFontsWithoutPreload | springBounce | springResponse | springStiffness | springDamping
+  | unneededOrientationLocks | criticalFontsWithoutPreload | springBounce | springResponse | springStiffness | springDamping | sentenceLabelsPerScreen | wordsPerLabel
   deriving DecidableEq
 
 inductive ValueId where
@@ -223,7 +223,7 @@ inductive ValueId where
   | feedChunkBlur | feedChunkDuration | feedTokenDurations | feedTokenDistances | feedSmallContainerShift | feedPopoverStartScale | feedModalStartScale
   | feedOverlayEnterDuration | feedOverlayExitDuration | methSlowReplaySpeed | methMotionFrames | methCaptureFps | typoOpticalShift | perfListVirtualiseFrom
   | perfListTestRows | navPagesSharingTitle | layoutTabletColumns | layoutOrientationLocks | perfCriticalFontsUnloaded | feedSpringBounce | feedSpringResponse
-  | feedSpringStiffness | feedSpringDamping
+  | feedSpringStiffness | feedSpringDamping | copySentenceLabelsMax | copyLabelWordsMax
   deriving DecidableEq
 
 structure Value where
@@ -938,6 +938,8 @@ def ValueId.get : ValueId → Value
   | .feedSpringResponse => { q := .springResponse, scope := .any, rel := .between, forms := [[0, 3, 0, 4]], unit := "s", what := "settle time of a default spring" }
   | .feedSpringStiffness => { q := .springStiffness, scope := .any, rel := .about, forms := [[500]], unit := "", what := "stiffness of a spring that settles cleanly" }
   | .feedSpringDamping => { q := .springDamping, scope := .any, rel := .about, forms := [[30]], unit := "", what := "damping of a spring that settles cleanly" }
+  | .copySentenceLabelsMax => { q := .sentenceLabelsPerScreen, scope := .appScreen, rel := .atMost, forms := [[0]], unit := "labels", what := "labels on an app screen that read as a sentence" }
+  | .copyLabelWordsMax => { q := .wordsPerLabel, scope := .appScreen, rel := .atMost, forms := [[3]], unit := "words", what := "words in a label, its figure not counted" }
 
 def ValueId.all : List ValueId := [
   .affordTopCompetitors, .affordStagedReleaseCycles, .affordNonHoverDifferentiators, .affordStyleDimensionsDiffer, .affordStyleDimensionsDifferTarget, .affordStateChannelsTarget,
@@ -1327,7 +1329,9 @@ def ValueId.all : List ValueId := [
   .feedSpringBounce,
   .feedSpringResponse,
   .feedSpringStiffness,
-  .feedSpringDamping
+  .feedSpringDamping,
+  .copySentenceLabelsMax,
+  .copyLabelWordsMax
 ]
 
 end DesignRules

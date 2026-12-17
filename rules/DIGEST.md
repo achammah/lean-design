@@ -83,6 +83,7 @@ Read the entries of the files your screen matches. Open the full rule in its fil
 - **COPY-5 — Identity copy differentiates.** Titles/taglines/section names that would read equally true on a competitor's product are generic filler; THRESHOLD: substitution test fails — pasted onto a direct competitor's site, the tagline reads implausible there (claims a mechanism/benefit the competitor couldn't honestly state); word count within 4–12 words *(Krug p.125)*.
 - **COPY-6 — A number only where the order carries information [derived].** A number stands before a label only where the order carries information: steps the user takes in sequence, ranks, versions. THRESHOLD: every number before a label marks a real order (a sequence, a rank, a version); none stands by habit *([derived])*.
 - **COPY-7 — No default phrasing of generated text in visible text [derived].** Visible text says what the thing is and does. THRESHOLD: 0 listed sales words, 0 set phrases and 0 long dashes in the visible text of the view *([derived])*.
+- **COPY-8 — A label is a name, never a sentence [derived].** On an app screen, a label, a status and a heading are names of at most 3 words, with a figure beside the name, never inside a sentence; THRESHOLD: no label reads as a sentence; each is a name with its figure beside it.
 
 ## cross-surface-consistency.md
 
