@@ -1,0 +1,50 @@
+name: New rule
+description: Propose a rule that the library does not have.
+labels: ["new-rule"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        See CONTRIBUTING.md for what a rule needs. A rule has an objective test, never "make it clean".
+  - type: input
+    id: subject
+    attributes:
+      label: Subject file
+      description: The file in rules/ that should hold it, or "new file".
+      placeholder: spacing-systems.md
+    validations:
+      required: true
+  - type: textarea
+    id: rule
+    attributes:
+      label: Rule sentence
+      description: What the designer must do, in one or two sentences.
+    validations:
+      required: true
+  - type: textarea
+    id: test
+    attributes:
+      label: Objective test
+      description: A number with a unit, or a clear yes or no, that a reader can check on a page.
+    validations:
+      required: true
+  - type: textarea
+    id: examples
+    attributes:
+      label: Wrong and right example
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Source
+      description: Book and page. Do not paste a run of 9 words or more from it.
+    validations:
+      required: true
+  - type: textarea
+    id: overlap
+    attributes:
+      label: Related rules
+      description: Rule ids that cover the same ground, and why this one is still needed.
+    validations:
+      required: false

@@ -51,6 +51,10 @@ To browse the rules, serve the app folder and open it: `cd app && python3 -m htt
 
 `cd lean && lake build` checks the whole library. It proves three things, and only these: no two rules give opposite answers for the same case, every threshold has a type and a unit, and every reference points to a real rule. It does not prove that a page following the rules is beautiful. Your eye still judges that.
 
+## Contributing
+
+To report a fault in a rule, propose a new rule or send a change, read `CONTRIBUTING.md`.
+
 ## Credits
 
 The rules draw on published design books. They are cited by page and never quoted.

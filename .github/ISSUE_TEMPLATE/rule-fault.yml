@@ -1,0 +1,43 @@
+name: Fault in a rule
+description: A rule gives a wrong answer, contradicts another rule, or is unclear.
+labels: ["rule-fault"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        See CONTRIBUTING.md for what a good report holds.
+  - type: input
+    id: rule-id
+    attributes:
+      label: Rule id
+      description: For example SPACE-1.
+      placeholder: SPACE-1
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of fault
+      options:
+        - The test gives the wrong answer on a page
+        - Two rules disagree
+        - A threshold or number is off
+        - A source is cited wrongly
+        - The wording is unclear
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: what-is-wrong
+    attributes:
+      label: What is wrong
+      description: Quote or summarise what the rule says, then say what should hold instead.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Page or snippet that shows it
+      description: Optional. A short HTML snippet or a description of the screen.
+    validations:
+      required: false
