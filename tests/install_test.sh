@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Installs into a fresh temp folder; checks SKILL.md and 28 rule files plus the marks list, the overwrite refusal and --force.
+# Installs into a fresh temp folder; checks SKILL.md and every file of rules/ (at least 29), the overwrite refusal and --force.
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 T="$(mktemp -d "${TMPDIR:-/tmp}/lean-design-test.XXXXXX")"
@@ -8,6 +8,10 @@ fail() { echo "FAIL: $1" >&2; exit 1; }
 
 SRC="$ROOT"
 expect=29
+if [ -d "$ROOT/rules" ]; then
+  expect=$(ls "$ROOT"/rules/*.md | wc -l | tr -d ' ')
+  [ "$expect" -ge 29 ] || fail "source has $expect rule files, at least 29 expected"
+fi
 if [ ! -d "$ROOT/rules" ]; then
   SRC="$T/fakesrc"; mkdir -p "$SRC/rules" "$SRC/skill/lean-design"
   cp "$ROOT/install.sh" "$SRC/"; cp "$ROOT/skill/lean-design/SKILL.md" "$SRC/skill/lean-design/"

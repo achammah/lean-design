@@ -47,7 +47,7 @@ After the regeneration, `git status` shows the rule files that your change touch
 
 Two checks do not pass on every machine, so compare with a clean checkout before you blame your change:
 
-- `bash tests/install_test.sh` stops with `FAIL: source has 33 rule files, expected 29` on a clean checkout. The count inside the test is out of date. A change of yours is fine if it ends with the same line.
+- `bash tests/install_test.sh` ends with `PASS: SKILL.md and 33 rule files installed (expected 33)` on a clean checkout. The number follows the count of files in `rules/`.
 - `bash tools/measure/test.sh` needs the npm package `playwright-core` and its WebKit browser. Without them it prints `measure: cannot load playwright-core (set LEAN_PLAYWRIGHT)` and ends with `== 3 passed, 21 failed`. Install the package in your own environment to run it. Only a change to `tools/measure/` or `hooks/` needs it.
 
 ## Open the pull request
