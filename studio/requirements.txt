@@ -1,0 +1,6 @@
+numpy>=1.26
+pillow>=10
+opencv-python-headless>=4.9
+onnxruntime>=1.18
+rapidocr>=3.0
+pyobjc-framework-Vision>=10; sys_platform == "darwin"

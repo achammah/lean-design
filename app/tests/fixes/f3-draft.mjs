@@ -1,4 +1,4 @@
-// Functionality defect 3: a draft being typed survives a kind switch, a search and an Edit click on another note.
+// A draft being typed survives a kind switch, a search and an Edit click on another note.
 import { start } from './lib.mjs';
 const t = await start('f3-draft'); const { page: p, check } = t;
 await t.open(p, 'index.html'); await p.evaluate(() => localStorage.clear()); await t.open(p, 'index.html');

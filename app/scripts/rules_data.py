@@ -16,12 +16,13 @@ def version():
 GROUPS = {"AFFORD": "Actions", "CRAFT": "Craft", "COLOR": "Colour", "COPY": "Copy", "XCON": "Consistency", "DATA": "Data and money",
           "DENS": "Density", "DEPTH": "Depth", "DLG": "Dialogs", "EMPTY": "Empty states", "ERR": "Errors and undo",
           "FEED": "Feedback and motion", "FORM": "Forms", "GEST": "Grouping", "HIER": "Hierarchy", "LAY": "Layout",
-          "NAV": "Navigation", "PERF": "Speed", "METH": "Review method", "SPACE": "Spacing", "TABLE": "Tables and lists", "TYPE": "Typography"}
+          "NAV": "Navigation", "PERF": "Speed", "METH": "Review method", "SPACE": "Spacing", "TABLE": "Tables and lists", "TYPE": "Typography",
+          "CHOICE": "Layout choice", "SHOW": "Sites", "A11Y": "Accessibility", "LOC": "Languages", "GEN": "Assistant", "DIAG": "Diagrams", "COMP": "Component layout"}
 def rules():
     out = {}
     for f in sorted(glob.glob(os.path.join(RULES_DIR, "*.md"))):
         t = io.open(f, encoding="utf-8").read()
-        for m in re.finditer(r"^### ([A-Z]+-\d+) — (.*?)\n(.*?)(?=^### |\Z)", t, flags=re.M | re.S):
+        for m in re.finditer(r"^### ([A-Z0-9]+-\d+) — (.*?)\n(.*?)(?=^### |\Z)", t, flags=re.M | re.S):
             rid, title, body = m.group(1), m.group(2).strip(), m.group(3)
             def part(label):
                 p = re.search(r"^\*\*" + label + r"\.?\*\*\.?\s*(.*?)(?=^\*\*[^\n]{1,40}\*\*|\Z)", body, flags=re.M | re.S)
@@ -44,7 +45,8 @@ if __name__ == "__main__":
         for r in R.values(): counts[r["group"]] = counts.get(r["group"], 0) + 1
         ver = version()
         io.open(os.path.join(HERE, "data", "rules.js"), "w", encoding="utf-8").write("window.RULES_SRC = %s;\nwindow.GROUP_COUNTS = %s;\nwindow.RULE_TOTAL = %d;\nwindow.RULES_VERSION = %s;\n" % (json.dumps(R, ensure_ascii=False), json.dumps(counts, ensure_ascii=False), len(R), json.dumps(ver)))
-        print("wrote data/rules.js", len(R), "rules, version", ver)
+        io.open(os.path.join(HERE, "version"), "w", encoding="utf-8").write(ver + "\n")  # src/shell.js asks for `version` (relative) to see a new build; a static server must answer it, or the browser logs a 404
+        print("wrote data/rules.js", len(R), "rules, version", ver, "and version")
     elif sys.argv[1] == "sample":
         pick = {i: R[i] for i in sys.argv[3:]}
         counts = {}

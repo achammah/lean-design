@@ -7,8 +7,8 @@
   const NOTLOADED = "rules not loaded";
   const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
   const safe = (s) => String(s).replace(/^(\s*#{1,6}\s)/gm, "  $1"); // a note's own line "## ..." can never pass for a note block
-  const GROUPS = ["Hierarchy", "Layout", "Spacing", "Typography", "Colour", "Depth", "Grouping", "Density", "Actions", "Forms", "Tables and lists",
-    "Data and money", "Navigation", "Dialogs", "Feedback and motion", "Errors and undo", "Empty states", "Copy", "Consistency", "Craft", "Speed", "Review method"];
+  const GROUPS = ["Layout choice", "Component layout", "Hierarchy", "Layout", "Spacing", "Typography", "Colour", "Depth", "Grouping", "Density", "Actions", "Forms", "Tables and lists",
+    "Data and money", "Navigation", "Dialogs", "Feedback and motion", "Errors and undo", "Empty states", "Copy", "Assistant", "Diagrams", "Sites", "Accessibility", "Languages", "Consistency", "Craft", "Speed", "Review method"].filter((g) => Object.values(R).some((r) => r.group === g));
   const num = (id) => +id.split("-")[1];
   const ALL = GROUPS.flatMap((g) => Object.values(R).filter((r) => r.group === g).sort((a, b) => num(a.id) - num(b.id)).map((r) => r.id));
   const KEY = "design-rules.state", VERSION = window.RULES_VERSION || "unknown", PAGE = document.body.dataset.page;
@@ -61,7 +61,7 @@
       () => toast("Copy failed in this browser: select the text on the Notes screen"));
   }
   function stage(id) {
-    if (!S[id]) return `<div class="stage ph"><div class="stage-bar"><span class="verdict">Scene to draw</span></div><div class="scene"><div class="phbox"><i></i><i></i><i></i></div></div></div>`;
+    if (!S[id]) return "";
     return `<div class="stage is-right" data-stage="${id}" style="--period:${S[id].period}ms"><div class="stage-bar"><span class="verdict"><span class="v-w">${I.x} Wrong</span><span class="v-r">${I.check} Right</span></span>
       <span class="seg" role="group" aria-label="State shown"><button data-set="wrong" aria-pressed="false">Wrong</button><button data-set="right" aria-pressed="true">Right</button><button data-set="play" aria-pressed="false" aria-label="Play">${I.play}</button></span></div>
       <div class="scene" data-fill="${id}"></div><div class="clock"><i></i></div></div>`;
@@ -81,9 +81,11 @@
   }
   const shown = () => { const q = query.toLowerCase(); return ALL.filter((id) => (!q || (id + " " + R[id].title + " " + sentence(id) + " " + R[id].group).toLowerCase().includes(q))
     && (filter === "all" || (filter === "noted" ? count(id) > 0 : !st.seen.includes(id)))); };
+  // the parts of the design that a rule binds: the way from a rule to the atoms, components and templates
+  const USE = window.RULE_USE || {}; const usedBy = (id) => (USE[id] ? `<p class="binds"><span>Binds</span>${USE[id].slice(0, 8).map(([n, h]) => `<a href="design.html#/${h}">${esc(n)}</a>`).join("")}${USE[id].length > 8 ? `<em>and ${USE[id].length - 8} more</em>` : ""}</p>` : "");
   function item(x, i) {
-    return `<article class="item" data-item="${x}" style="--i:${Math.min(i, 7)}">${stage(x)}<div><span class="id">${x}</span><span class="mark seen" data-seen="${x}">${st.seen.includes(x) ? I.check + " Seen" : ""}</span>
-      <h3>${esc(clean(R[x].title))}</h3><p>${esc(sentence(x))}</p><dl class="ex"><dt>Wrong</dt><dd>${esc(first(R[x].wrong))}</dd><dt>Right</dt><dd>${esc(first(R[x].right))}</dd></dl>
+    return `<article class="item${S[x] ? "" : " words"}" data-item="${x}" style="--i:${Math.min(i, 7)}">${stage(x)}<div><span class="id">${x}</span>${R[x].new ? '<span class="newtag">New, proof not built yet</span>' : ""}<span class="mark seen" data-seen="${x}">${st.seen.includes(x) ? I.check + " Seen" : ""}</span>
+      <h3>${esc(clean(R[x].title))}</h3><p>${esc(sentence(x))}</p><dl class="ex"><dt>Wrong</dt><dd>${esc(first(R[x].wrong))}</dd><dt>Right</dt><dd>${esc(first(R[x].right))}</dd></dl>${usedBy(x)}
       <div class="acts"><button class="btn" data-compose="${x}">${I.note} Note${count(x) ? ` <span class="n">${count(x)}</span>` : ""}</button></div>
       <details class="full" data-full="${x}" ${fullOpen.has(x) ? "open" : ""}><summary>${I.next} Full text</summary><pre>${fullOpen.has(x) ? esc(R[x].full) : ""}</pre></details></div>
       ${open === x ? `<div class="compose">${noteBox(x)}</div>` : ""}</article>`;
@@ -101,7 +103,7 @@
     const list = shown(), cur = st.last && known(st.last) ? R[st.last].group : GROUPS[0];
     return `<div class="app vc">${side(cur)}<div class="main"><header class="top"><span class="crumbs"><b>Rules</b> / ${list.length === TOTAL ? TOTAL : list.length + " of " + TOTAL}</span>
       <span class="seg" role="group" aria-label="Filter">${[["all", "All"], ["noted", "With a note"], ["unseen", "Not seen"]].map(([v, t]) => `<button data-filter="${v}" aria-pressed="${filter === v}">${t}</button>`).join("")}</span>
-      <label class="search">${I.search}<input id="q" type="search" placeholder="Search 198 rules" value="${esc(query)}" aria-label="Search"></label></header>
+      <label class="search">${I.search}<input id="q" type="search" placeholder="Search ${TOTAL} rules" value="${esc(query)}" aria-label="Search"></label><a class="btn notes-l" href="notes.html">Notes</a></header>
       <div class="cols"><div class="list ${firstPaint ? "first" : ""}">${listHtml(list)}</div>
       <aside class="rail"><div class="head">Notes <span class="mark">${count()}</span><a class="btn" href="notes.html">Review</a><button class="btn${count() ? " pri" : ""}" data-copy>${I.copy} Copy all</button></div>
         <div class="body">${storageOk ? "" : '<p class="warn">This browser could not keep the latest notes after the page closes (storage blocked or full). Copy all still works.</p>'}${count() ? `<div class="notes">${st.notes.map((n) => `<div class="note"><div class="k"><b>${n.kind}</b><span>${esc(n.rule)}</span><button data-del="${n.n}" aria-label="Remove note">${I.x}</button></div>${n.neu ? `<p>${esc(first(n.neu))}</p>` : ""}${n.text ? `<p>${esc(n.text)}</p>` : ""}</div>`).join("")}</div>` : '<p class="empty">No note yet. A note on a rule appears here.</p>'}</div></aside></div></div></div>`;

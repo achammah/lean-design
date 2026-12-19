@@ -1,0 +1,11 @@
+/* Share the score of a site on X (js/share.js). The look is the page's own: the button as the tabs row's pill, the window as .ask. */
+.side.l .by .sharebtn { margin: 0 6px 4px auto; height: 28px; padding: 0 14px; align-self: center; border-bottom: 0; color: var(--text); font-size: 13px; }
+.side.l .by .sharebtn + .corrbtn { margin-left: 0; }
+.ask.shareask { width: min(560px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); overflow-y: auto; }
+.shareask .sharecard { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; border-radius: 12px; background: var(--raise); margin-bottom: 16px; }
+.shareask .sharepost { display: block; width: 100%; min-height: 76px; font-size: 14px; line-height: 1.4; border-radius: 12px; }
+.shareask .sharelink { display: block; margin-top: 8px; height: 36px; border-radius: 99px; font-size: 13px; }
+.shareask .shareacts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.shareask .shareacts .pill { height: 40px; padding: 0 18px; text-decoration: none; }
+.shareask form:not(:first-child) { margin-top: 16px; }
+.shareask .sharelink[hidden] { display: none; }

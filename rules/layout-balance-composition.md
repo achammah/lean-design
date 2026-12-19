@@ -313,7 +313,7 @@ Score = highest rung whose condition + all below hold. N/A if no instances on th
 ### LAY-15 — Orientation and tablets
 **Rule.** A layout does not lock to one orientation: in landscape it is rebuilt as panes side by side with repositioned controls, with nothing clipped or letterboxed, and a tablet gets two columns, side panels or master-detail. An orientation is fixed only when the task itself requires it, never to hide a layout defect.
 **Grounding.** Derived: no book states it; three outside sources state it (addyosmani/web-quality-skills, nextlevelbuilder/ui-ux-pro-max-skill, pbakaus/impeccable). `[derived]` Mechanism: a person holds the device the way it rests, in a stand or on a desk; a layout that works in one orientation only shuts that person out.
-**Objective test.** (a) Turn the phone to landscape on each screen: all content stays readable and every control reachable, with nothing clipped or letterboxed. (b) On a tablet width the layout holds at least 2 columns, a side panel or master-detail where a list leads to a detail. (c) Count the orientation locks that no task demands: target 0.
+**Objective test.** (a) Turn the phone to landscape on each screen: all content stays readable and every control reachable, with nothing clipped or letterboxed. (b) On a tablet width the layout holds at least 2 columns, a side panel or master-detail where a list leads to a detail. (c) Count the orientation locks that no task demands: target 0. Not measured on graded screens: none of the graded screens was graded on a phone or a tablet in two orientations.
 **✗ WRONG.** A phone app locked to portrait to hide a broken landscape; a tablet showing the phone layout stretched.
 **✓ RIGHT.** Landscape puts the list and the detail side by side; the tablet follows the orientation.
 **Crop.** none.
@@ -323,3 +323,56 @@ Score = highest rung whose condition + all below hold. N/A if no instances on th
 - **10 — ✓** + landscape restructures into panes, and the tablet takes two columns or master-detail `[derived]`.
 Score = highest rung whose condition AND every rung below it hold. N/A if no instances on the surface.
 **Weight.** med (2): derived from outside sources; a locked or broken orientation shuts out people who cannot turn the device.
+
+### LAY-16 — The page header stands at the top of the page
+**Rule.** The page header, with the name of the place and its acts, stands at the top of the page, under the top bar.
+**Grounding.** Measured, not derived from a book: a page header stands at the top on 343 of 391 (88%) of the page headers read. *(source: the real screens read for this library, counted by kind of part and by job of the screen)* Per job of the screen:
+- overview 64 of 64; table 37 of 38; analysis 21 of 21
+**Objective test.** Find the page header. It stands in the top third of the page. Count the page headers that stand lower: there should be none.
+**✗ WRONG.** The name of the place set under the content.
+**✓ RIGHT.** The page header as the first band of the page.
+**Crop.** none.
+**Score — grounded ladder (0→10).**
+- **0 — ✗:** the header stands lower than other content.
+- **5 — THRESHOLD:** the header stands at the top of the page.
+- **10 — ✓** + the main act stands at its right end.
+**Weight.** low (1): measured on screens that mostly follow the habit; it states a common place, not a proven benefit.
+
+### LAY-17 — The site footer stands at the foot of the page
+**Rule.** On a site, the footer is the last band, at the foot of the page.
+**Grounding.** Measured, not derived from a book: a footer stands at the foot on 39 of 42 (93%) of the footers read. *(source: the real screens read for this library, counted by kind of part and by job of the screen)*
+**Objective test.** Find the footer. Nothing of the page stands under it. Count the footers with content under them: there should be none.
+**✗ WRONG.** Links of the footer in the middle of the page.
+**✓ RIGHT.** The footer as the last band.
+**Crop.** none.
+**Score — grounded ladder (0→10).**
+- **0 — ✗:** the footer stands above other content.
+- **5 — THRESHOLD:** the footer is the last band.
+- **10 — ✓** + it holds the legal and contact links.
+**Weight.** low (1): measured on screens that mostly follow the habit; it states a common place, not a proven benefit.
+
+### LAY-18 — The status strip: time at the left, icons at the right
+**Rule.** A status strip of a device or a system stands at the top of the screen. The time stands at its left end and the signs (signal, battery) at its right end.
+**Grounding.** Measured, not derived from a book: a strip of system status stands at the top on 39 of 39 (100%) of those read and a strip of device status on 38 of 38 (100%); the time stands at the left on 37 of 39 (95%) and 32 of 38 (84%); the signs stand at the right on 38 of 39 (97%) and 37 of 38 (97%). *(source: the real screens read for this library, counted by kind of part and by job of the screen)*
+**Objective test.** Find the status strip. It touches the top edge. The time is its first piece and the signs are its last. Count the strips that differ: there should be none.
+**✗ WRONG.** A status strip with the time in the middle of a drawn phone and the signs at the left.
+**✓ RIGHT.** Time at the left, signs at the right, at the top edge.
+**Crop.** none.
+**Score — grounded ladder (0→10).**
+- **0 — ✗:** the strip stands lower or reverses its sides.
+- **5 — THRESHOLD:** the strip stands at the top, time left, signs right.
+- **10 — ✓** + the strip never covers a control.
+**Weight.** low (1): measured on screens that mostly follow the habit; it states a common place, not a proven benefit.
+
+### LAY-19 — The toolbar of a list and detail screen stands at the top
+**Rule.** On a screen of a list beside a detail, the toolbar stands at the top, above both.
+**Grounding.** Measured, not derived from a book: a toolbar stands at the top on 38 of 41 (93%) of the toolbars read on such screens. *(source: the real screens read for this library, counted by kind of part and by job of the screen)*
+**Objective test.** Find the toolbar. It stands in the top third of the screen. Count the toolbars that stand lower: there should be none.
+**✗ WRONG.** A toolbar set between the list and the detail.
+**✓ RIGHT.** A toolbar above the list and the detail.
+**Crop.** none.
+**Score — grounded ladder (0→10).**
+- **0 — ✗:** the toolbar stands lower than the list.
+- **5 — THRESHOLD:** the toolbar stands at the top.
+- **10 — ✓** + its tools act on the chosen item.
+**Weight.** low (1): measured on screens that mostly follow the habit; it states a common place, not a proven benefit.

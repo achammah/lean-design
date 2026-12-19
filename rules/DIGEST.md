@@ -42,7 +42,7 @@ Read the entries of the files your screen matches. Open the full rule in its fil
 - **CRAFT-4 — Systems produce polish; open-ended tuning produces drift.** Pre-commit to constrained scales (type, spacing, shadows, radii, opacity, palette) and pick FROM them by elimination (guess middle, compare neighbors, converge); THRESHOLD: a defined scale exists for the property being decided *(Refactoring UI p.28; RU-36 "5–6")*.
 - **CRAFT-5 — Small supercharged touches separate designed from assembled.** Icon lists instead of bullets, real pull-quote treatment and brand-colored controls, selection and caret — cheap, generic upgrades that inject intent without illustration skill. THRESHOLD: at least one supercharge technique is correctly applied — icon list, brand-colored inputs, a real pull-quote treatment, or (showcase page only) subtle background decoration — and no box carries a colored bar down its left or right side, by any means *(Refactoring UI p.220–230; RU-37 "5–6"; the side clause [derived])*.
 - **CRAFT-6 — Rich elements reward attention (propositional density).** Strong design packs multiple layered meanings into few visible elements (PD = deep/surface propositions > 1); THRESHOLD: PD > 1 — at least one surface element carries ≥2 independently articulable meanings, matching the book's Apple-logo baseline (PD≈2) *(Universal Principles p.190–191 "5–6")*.
-- **CRAFT-7 — Restraint is not plainness (wabi-sabi vs wabi-slobby).** Calm, spare, naturally-ordered simplicity is a legitimate refined aesthetic — but it must show evidence of CARE; THRESHOLD: the apparent simplicity is traceable to specific, statable compositional decisions — every element's placement has a rationale, passing the "could this just be unfinished?" test in the negative *(Universal Principles p.256–257 "5–6")*.
+- **CRAFT-7 — Restraint is not plainness (wabi-sabi vs wabi-slobby).** Calm, spare, naturally-ordered simplicity is a legitimate refined aesthetic — but it must show evidence of CARE; THRESHOLD: the apparent simplicity is traceable to specific, statable compositional decisions — every element's placement has a rationale, passing the "could this just be unfinished?" test in the negative, AND on an app screen no empty region takes 26% or more of the window *(Universal Principles p.256–257 "5–6")*.
 - **CRAFT-8 — Delight rides on a working core.** Flourish, animation, and surprise are bonuses atop a learnable, effective core — never a substitute; THRESHOLD: the flourish exists; core task completion is separately known to be fine, but the flourish itself was never isolated/tested *(Krug p.191 #26 "5–6")*.
 - **CRAFT-9 — Assets at their intended size; defensive containment.** Never scale assets past their intended rendering size: small icons blown up 2–4× go chunky (redraw for the size; THRESHOLD: no icon renders ≥2× its source-design size; the smallest embedded text in any scaled screenshot stays legible; images correctly use `background-size:cover`/`object-fit:cover` in fixed containers *(Refactoring UI p.208–215; RU-30/31 "5–6")*.
 - **CRAFT-10 — The self-audit question.** Standing calibration: in front of strong work, ask which move here would I not have thought of — and fold the move into the system. THRESHOLD: every logged reference carries ≥1 extracted move named as a reusable rule, not just "looks nice" *(Refactoring UI p.249; [derived] threshold)*.
@@ -73,6 +73,22 @@ Read the entries of the files your screen matches. Open the full rule in its fil
 - **COLOR-13 — Colour tokens named by role.** A colour token is named for the role it plays, never for its hue, in one grammar with one word per concept (text, bg, border, accent). THRESHOLD: no semantic name holds a hue, and no token is used outside its own role
 - **COLOR-14 — Components take colour from tokens.** A component takes its colour only through a role token or a theme class, never a literal hex value, a colour code or a palette step. THRESHOLD: no literal colour in any component: every colour is a role token or a theme class
 - **COLOR-15 — Colour names in tiers.** Colour names come in tiers: raw primitives named by hue and step, then semantic tokens named by purpose, and a component tier only for a true exception. THRESHOLD: two tiers exist and no component reads a primitive
+
+## component-layout.md
+
+- **COMP-1 — Build from named parts, level by level.** Name what you build with the five levels of atomic design: atoms, molecules, organisms, templates, pages. THRESHOLD: each component follows a named layout or says why it leaves it
+- **COMP-2 — One piece leads in each component.** In each component exactly 1 piece is the strongest, and it is the one that people know for this component: the value of a stat, the title of a page header, the price of a plan, the chosen tab. THRESHOLD: one piece leads in every component
+- **COMP-3 — The name of a block stands at its top left.** A block that has a name carries it at its top left: a chart, a table, a list, a form, a dialog. THRESHOLD: every named block has its name at the top left
+- **COMP-4 — What acts on a block stands at the right end of its first line.** The act of a block stands on the line of its title, at the right end. THRESHOLD: the act of each block stands at the right end of its first line
+- **COMP-5 — A figure has its label over it and its change under or beside it.** In a stat, the small label stands over the value. THRESHOLD: label, value, change, in this order, on every stat
+- **COMP-6 — An item starts with its sign and ends with its answer.** In a list, each item starts at the left with the sign that people recognise it by, then its name with at most one line under it, and ends at the right with the one fact that they look for. THRESHOLD: one kind of thing at each edge
+- **COMP-7 — A table has its names first and its heads always.** The first column holds the name of the record. THRESHOLD: names first, a head on each column, acts at the right end
+- **COMP-8 — A chart says what it shows before it shows it.** Over the plot stand, from the left, its title or its figure, and at the right the choice of the period. THRESHOLD: the title or the figure stands on top, and the choice at the right
+- **COMP-9 — A side menu goes from the product to the person.** From the top: the product or the workspace, then search, then the places, then at the foot the settings and the person. THRESHOLD: product, places, person, in this order
+- **COMP-10 — An alert reads from its sign to its act.** An alert has its sign at the left, its words in the middle, and its act or its close sign at the right. THRESHOLD: sign, words, act, on one line
+- **COMP-11 — An empty place says what will stand there and gives one act.** An empty state is, from the top: a sign or a drawing, a short title, one line of text, one act. THRESHOLD: sign, title, one line, one act
+- **COMP-12 — A plan shows its name, its price, its act and what it holds.** A plan is, from the top: the name, the price with its unit, the act, and the list of what it holds with a sign before each line. THRESHOLD: the same parts at the same heights on all plans
+- **COMP-13 — The first band of a site: title, one text, at most two acts.** From the top: the title, one text of a few lines, then the acts, the main one first. THRESHOLD: title, text, at most two acts, all in the first window
 
 ## copy-and-language.md
 
@@ -217,6 +233,7 @@ Read the entries of the files your screen matches. Open the full rule in its fil
 - **FORM-14 — The open keyboard hides nothing that is needed.** With the keyboard of a phone open, the field in use, its message and the act that sends it stay in view. THRESHOLD: field, message and act are in view with the keyboard open, in every form
 - **FORM-15 — Signing in asks for no memory test.** Signing in never depends on remembering or retyping alone. THRESHOLD: managers and paste work, the password can be shown, and one other way is offered
 - **FORM-16 — Enter does what the field expects.** In a field of one line, Enter sends the form. THRESHOLD: Enter has its usual meaning in each field, and composed signs are never sent by accident
+- **FORM-17 — The message field stands at the foot of a conversation.** In a conversation, the field where a person writes stands at the foot of the screen, and its send act and tools stand at its right end. THRESHOLD: the field stands at the foot.
 
 ## gestalt-grouping.md
 
@@ -267,6 +284,10 @@ Read the entries of the files your screen matches. Open the full rule in its fil
 - **LAY-13 — Safe areas on phones.** Fixed bars, toasts and sheets on a phone stay clear of the notch, the home bar and the rounded corners. THRESHOLD: every fixed element pads by the safe-area inset, and every control sits inside the safe area on a notched window
 - **LAY-14 — Chips and badges keep their words.** A badge stays whole on one line, and the name beside it gives way. THRESHOLD: every badge is whole and every set of chips wraps or counts its rest
 - **LAY-15 — Orientation and tablets.** A layout does not lock to one orientation: in landscape it is rebuilt as panes side by side with repositioned controls, with nothing clipped or letterboxed, and a tablet gets two columns, side panels or master-detail. THRESHOLD: both orientations stay readable and operable, and no orientation lock lacks a task
+- **LAY-16 — The page header stands at the top of the page.** The page header, with the name of the place and its acts, stands at the top of the page, under the top bar. THRESHOLD: the header stands at the top of the page.
+- **LAY-17 — The site footer stands at the foot of the page.** On a site, the footer is the last band, at the foot of the page. THRESHOLD: the footer is the last band.
+- **LAY-18 — The status strip: time at the left, icons at the right.** A status strip of a device or a system stands at the top of the screen. THRESHOLD: the strip stands at the top, time left, signs right.
+- **LAY-19 — The toolbar of a list and detail screen stands at the top.** On a screen of a list beside a detail, the toolbar stands at the top, above both. THRESHOLD: the toolbar stands at the top.
 
 ## layout-choice.md
 
@@ -293,6 +314,12 @@ Read the entries of the files your screen matches. Open the full rule in its fil
 - **NAV-9 — Focus plus context on drill-down.** Zooming/drilling retains an echo of the whole — an overview inset with a viewport rectangle, a breadcrumb, dimmed-but-visible surroundings — so precision never costs bearings; THRESHOLD: both (a) a position-in-whole indicator and (b) a one-action return control are present; the layering type used matches the content's actual relationship type (hierarchical → nested/collapsible; sequential → linear map) *(DI #14 "7–8"; Universal Principles Layering "5–6")*.
 - **NAV-10 — The title of the window names the place.** The title of the window names the item first, then its place, then the product. THRESHOLD: each page names its item first, and the title changes with the page
 - **NAV-11 — Document title.** Each page has its own descriptive document title that names the current context, so tabs, history entries and assistive tools tell pages apart. THRESHOLD: no two pages share a title
+- **NAV-12 — The top bar stands at the top of the screen.** A top bar stands at the top edge of the screen, above the page. THRESHOLD: the bar stands at the top edge.
+- **NAV-13 — A side menu stands at the left edge.** A side menu stands at the left edge of the screen, full height beside the page. THRESHOLD: the menu stands at the left edge.
+- **NAV-14 — A bottom menu stands at the foot of the screen.** A bar of main places used on a phone stands at the foot of the screen, within reach of the thumb. THRESHOLD: the bar stands at the foot edge.
+- **NAV-15 — The path to the place stands at the top.** A path of places (breadcrumb) stands near the top of the screen, above the page title. THRESHOLD: the path stands at the top.
+- **NAV-16 — The search field stands at the top.** A search field stands in the top third of the screen, in the top bar or just under it. THRESHOLD: the search field stands at the top.
+- **NAV-17 — The logo stands at the left end of the top bar.** On a site, the logo stands at the left end of the top bar, before the links. THRESHOLD: the logo is the first piece at the left.
 
 ## performance-and-speed.md
 
@@ -337,7 +364,7 @@ Read the entries of the files your screen matches. Open the full rule in its fil
 
 ## tables-and-lists.md
 
-- **TABLE-1 — Rows scannable, differentiated, never horizontally scrolled.** Long text-only lists need per-row visual differentiators (icons/thumbnails/previews); THRESHOLD: a visual differentiator (icon/thumbnail/avatar/chip) exists per row on every qualifying list, AND no text-list item requires horizontal scroll to read fully (spreadsheet-class frozen-header tables exempt) *(About Face #27 "5-6"; p.602, p.606)*.
+- **TABLE-1 — Rows scannable, differentiated, never horizontally scrolled.** Long text-only lists need per-row visual differentiators (icons/thumbnails/previews); THRESHOLD: a visual differentiator (icon/thumbnail/avatar/chip) exists per row on every qualifying list, AND no text-list item requires horizontal scroll to read fully (spreadsheet-class frozen-header tables exempt), AND in every set of ≥3 like items each name stands on at most 1 item
 - **TABLE-2 — Default order tells the story (or hides it).** Choose the default sort for meaning (severity/magnitude/recency); THRESHOLD: a sort control exists for at least the numeric column of primary interest *(Designing Interfaces #15 "5-6")*.
 - **TABLE-3 — Position effects: start and end are prime slots.** First and last items get disproportionate recall and pick-rate; THRESHOLD: the item sits at position 1 or the final position, OR (if mid-list) carries a von-Restorff-style distinctive treatment compensating for position *(Universal Principles "Serial Position Effects" "5-6"; p.221 ballot-position stake)*.
 - **TABLE-4 — Cells can group; columns aren't sacred.** Related data (name+role, amount+type) can share one visually-hierarchical cell, cutting column count and adding scannability; THRESHOLD: no non-sortable, naturally-paired field sits in a separate flat equal-weight column (all such pairs merged, or none exist) *(Refactoring UI p.244)*.
@@ -345,6 +372,7 @@ Read the entries of the files your screen matches. Open the full rule in its fil
 - **TABLE-6 — List chrome only when there's something to act on.** Filter bars, sort controls, and search boxes over an empty (or trivially small) list are dead chrome; THRESHOLD: no filter bar, sort control, tab row, or search box is visible above any empty list body *(Refactoring UI p.236 discounts-panel demonstration)*.
 - **TABLE-7 — Selection is a first-class state [derived].** In master-detail patterns the selected row/item is unmistakably marked (≥2 simultaneous cues, never one subtle shade) and its selection visibly drives the detail region — the list item and its detail read as one connected unit. THRESHOLD: the selected item carries ≥2 independent visual cues vs siblings (of: fill, a full outline, weight, icon, size), AND a visible device (shared accent color, aligned/continuous edge, pointer) ties the selected row to the detail pane *(Krug #15 "7-8" for cue count; Universal Principles "Uniform Connectedness" "5-6" for the tie; About Face p.596 "duty... to inform users of their current state")*.
 - **TABLE-8 — Choose several, act once.** A list on which people do the same act line after line lets them choose several lines and act once. THRESHOLD: several lines are chosen, counted and changed at once, with undo
+- **TABLE-9 — A fact list sets the label at the left and the value at the right.** In a list of facts (label with value), the label stands at the left end of the line and its value at the right end. THRESHOLD: label left, value right.
 
 ## typography-systems.md
 

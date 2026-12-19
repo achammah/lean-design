@@ -341,7 +341,7 @@ def NAV_11 : Rule := {
     { kind := .grounding, label := "Grounding.",
       head := [.text " Derived: no book states it; three outside sources state it (addyosmani/agent-skills, addyosmani/web-quality-skills, vercel-labs/agent-skills). `[derived]` Mechanism: the title is the first thing a screen reader speaks on arrival and the only label of a tab or history entry; a shared title makes pages indistinguishable there."] },
     { kind := .test, label := "Objective test.",
-      head := [.text " Read the title of every page of the flow: count the pages that share a title with another page, target ", .val .navPagesSharingTitle 0 [.num 0], .text ". Each title names the page and, where it helps, the product or section; a title of the product name alone = flag."] },
+      head := [.text " Read the title of every page of the flow: count the pages that share a title with another page, target ", .val .navPagesSharingTitle 0 [.num 0], .text ". Each title names the page and, where it helps, the product or section; a title of the product name alone = flag. Not measured on graded screens: each graded screen is one page, so no two titles can be compared."] },
     { kind := .wrong, label := "✗ WRONG.",
       head := [.text " Every page titled with the product name; a tab strip of identical labels."] },
     { kind := .right, label := "✓ RIGHT.",
@@ -359,8 +359,168 @@ def NAV_11 : Rule := {
   gap := [""]
 }
 
+def NAV_12 : Rule := {
+  id := .NAV_12
+  title := "The top bar stands at the top of the screen"
+  sections := [
+    { kind := .rule, label := "Rule.",
+      head := [.text " A top bar stands at the top edge of the screen, above the page. It carries the place the person is in and the way to the rest of the product, and nothing else takes its position."] },
+    { kind := .grounding, label := "Grounding.",
+      head := [.text " Measured, not derived from a book: a top bar stands at the top on ", .num .source "1071", .text " of ", .num .source "1096", .text " (", .num .source "98%", .text ") of the top bars read. ", .source "*(source: the real screens read for this library, counted by kind of part and by job of the screen)*", .text " Per job of the screen:"],
+      lines := [
+      .bullet [.text "overview ", .num .source "94", .text " of ", .num .source "94", .text "; showcase ", .num .source "85", .text " of ", .num .source "87", .text "; table ", .num .source "55", .text " of ", .num .source "55", .text "; record ", .num .source "43", .text " of ", .num .source "43", .text "; editor ", .num .source "42", .text " of ", .num .source "42", .text "; gallery ", .num .source "41", .text " of ", .num .source "41", .text "; conversation ", .num .source "39", .text " of ", .num .source "39", .text "; steps ", .num .source "28", .text " of ", .num .source "28", .text "; analysis ", .num .source "26", .text " of ", .num .source "26", .text "; layers ", .num .source "26", .text " of ", .num .source "26", .text "; feed ", .num .source "23", .text " of ", .num .source "23", .text "; form ", .num .source "21", .text " of ", .num .source "21"]] },
+    { kind := .test, label := "Objective test.",
+      head := [.text " Find the top bar. It touches the top edge, with no band of content above it. Count the top bars that stand lower or at a side: there should be none."] },
+    { kind := .wrong, label := "✗ WRONG.",
+      head := [.text " A top bar placed under the page title, or at the foot of the screen."] },
+    { kind := .right, label := "✓ RIGHT.",
+      head := [.text " The top bar is the first band, at the top edge, on every job of the screen."] },
+    { kind := .crop, label := "Crop.",
+      head := [.text " none."] },
+    { kind := .score, label := "Score — grounded ladder (0→10).",
+      lines := [
+      .rung false 0 "0 — ✗:" [.text " the bar stands under other content or at the foot."],
+      .rung false 5 "5 — THRESHOLD:" [.text " the bar stands at the top edge."],
+      .rung false 10 "10 — ✓" [.text " + the same bar and the same place on every screen of the flow."]] },
+    { kind := .weight, label := "Weight.",
+      head := [.text " low (1): measured on screens that mostly follow the habit; it states a common place, not a proven benefit."] } ]
+  gap := [""]
+}
+
+def NAV_13 : Rule := {
+  id := .NAV_13
+  title := "A side menu stands at the left edge"
+  sections := [
+    { kind := .rule, label := "Rule.",
+      head := [.text " A side menu stands at the left edge of the screen, full height beside the page."] },
+    { kind := .grounding, label := "Grounding.",
+      head := [.text " Measured, not derived from a book: a side menu stands at the left on ", .num .source "467", .text " of ", .num .source "512", .text " (", .num .source "91%", .text ") of the side menus read. ", .source "*(source: the real screens read for this library, counted by kind of part and by job of the screen)*", .text " Per job of the screen:"],
+      lines := [
+      .bullet [.text "overview ", .num .source "86", .text " of ", .num .source "88", .text "; table ", .num .source "33", .text " of ", .num .source "34", .text "; editor ", .num .source "25", .text " of ", .num .source "28", .text "; analysis ", .num .source "24", .text " of ", .num .source "24"]] },
+    { kind := .test, label := "Objective test.",
+      head := [.text " Find the side menu. It touches the left edge and spans the height of the page. Count the side menus that stand at the right or inside the page: there should be none."] },
+    { kind := .wrong, label := "✗ WRONG.",
+      head := [.text " A side menu in the middle of the page, or at the right edge, with no reason."] },
+    { kind := .right, label := "✓ RIGHT.",
+      head := [.text " The side menu at the left edge, full height."] },
+    { kind := .crop, label := "Crop.",
+      head := [.text " none."] },
+    { kind := .score, label := "Score — grounded ladder (0→10).",
+      lines := [
+      .rung false 0 "0 — ✗:" [.text " the menu stands inside the page or at the right."],
+      .rung false 5 "5 — THRESHOLD:" [.text " the menu stands at the left edge."],
+      .rung false 10 "10 — ✓" [.text " + the menu has the same width and place on every screen of the flow."]] },
+    { kind := .weight, label := "Weight.",
+      head := [.text " low (1): measured on screens that mostly follow the habit; it states a common place, not a proven benefit."] } ]
+  gap := [""]
+}
+
+def NAV_14 : Rule := {
+  id := .NAV_14
+  title := "A bottom menu stands at the foot of the screen"
+  sections := [
+    { kind := .rule, label := "Rule.",
+      head := [.text " A bar of main places used on a phone stands at the foot of the screen, within reach of the thumb."] },
+    { kind := .grounding, label := "Grounding.",
+      head := [.text " Measured, not derived from a book: a bottom menu stands at the foot on ", .num .source "112", .text " of ", .num .source "124", .text " (", .num .source "90%", .text ") of the bottom menus read. ", .source "*(source: the real screens read for this library, counted by kind of part and by job of the screen)*"] },
+    { kind := .test, label := "Objective test.",
+      head := [.text " Find the bottom menu. It touches the bottom edge. Count the bottom menus that stand higher: there should be none."] },
+    { kind := .wrong, label := "✗ WRONG.",
+      head := [.text " The main places of a phone app set in a bar at the top."] },
+    { kind := .right, label := "✓ RIGHT.",
+      head := [.text " Three to five main places in a bar at the foot."] },
+    { kind := .crop, label := "Crop.",
+      head := [.text " none."] },
+    { kind := .score, label := "Score — grounded ladder (0→10).",
+      lines := [
+      .rung false 0 "0 — ✗:" [.text " the main places of a phone stand at the top or in the middle."],
+      .rung false 5 "5 — THRESHOLD:" [.text " the bar stands at the foot edge."],
+      .rung false 10 "10 — ✓" [.text " + it stays in place when the page scrolls."]] },
+    { kind := .weight, label := "Weight.",
+      head := [.text " low (1): measured on screens that mostly follow the habit; it states a common place, not a proven benefit."] } ]
+  gap := [""]
+}
+
+def NAV_15 : Rule := {
+  id := .NAV_15
+  title := "The path to the place stands at the top"
+  sections := [
+    { kind := .rule, label := "Rule.",
+      head := [.text " A path of places (breadcrumb) stands near the top of the screen, above the page title."] },
+    { kind := .grounding, label := "Grounding.",
+      head := [.text " Measured, not derived from a book: a path stands at the top on ", .num .source "43", .text " of ", .num .source "47", .text " (", .num .source "91%", .text ") of the paths read. ", .source "*(source: the real screens read for this library, counted by kind of part and by job of the screen)*"] },
+    { kind := .test, label := "Objective test.",
+      head := [.text " Find the path. It stands in the top third of the screen and above the page title. Count the paths that stand lower: there should be none."] },
+    { kind := .wrong, label := "✗ WRONG.",
+      head := [.text " A path set under the content."] },
+    { kind := .right, label := "✓ RIGHT.",
+      head := [.text " The path above the page title."] },
+    { kind := .crop, label := "Crop.",
+      head := [.text " none."] },
+    { kind := .score, label := "Score — grounded ladder (0→10).",
+      lines := [
+      .rung false 0 "0 — ✗:" [.text " the path stands under the content."],
+      .rung false 5 "5 — THRESHOLD:" [.text " the path stands at the top."],
+      .rung false 10 "10 — ✓" [.text " + each place of the path leads back to it."]] },
+    { kind := .weight, label := "Weight.",
+      head := [.text " low (1): measured on screens that mostly follow the habit; it states a common place, not a proven benefit."] } ]
+  gap := [""]
+}
+
+def NAV_16 : Rule := {
+  id := .NAV_16
+  title := "The search field stands at the top"
+  sections := [
+    { kind := .rule, label := "Rule.",
+      head := [.text " A search field stands in the top third of the screen, in the top bar or just under it."] },
+    { kind := .grounding, label := "Grounding.",
+      head := [.text " Measured, not derived from a book: a search field stands at the top on ", .num .source "72", .text " of ", .num .source "86", .text " (", .num .source "84%", .text ") of the search fields read. ", .source "*(source: the real screens read for this library, counted by kind of part and by job of the screen)*"] },
+    { kind := .test, label := "Objective test.",
+      head := [.text " Find the search field. It stands in the top third of the screen. Count the search fields that stand lower: there should be none."] },
+    { kind := .wrong, label := "✗ WRONG.",
+      head := [.text " A search field at the foot of a long page."] },
+    { kind := .right, label := "✓ RIGHT.",
+      head := [.text " A search field in the top bar."] },
+    { kind := .crop, label := "Crop.",
+      head := [.text " none."] },
+    { kind := .score, label := "Score — grounded ladder (0→10).",
+      lines := [
+      .rung false 0 "0 — ✗:" [.text " the search field stands low on the page."],
+      .rung false 5 "5 — THRESHOLD:" [.text " the search field stands at the top."],
+      .rung false 10 "10 — ✓" [.text " + the same place on every screen of the flow."]] },
+    { kind := .weight, label := "Weight.",
+      head := [.text " low (1): measured on screens that mostly follow the habit; it states a common place, not a proven benefit."] } ]
+  gap := [""]
+}
+
+def NAV_17 : Rule := {
+  id := .NAV_17
+  title := "The logo stands at the left end of the top bar"
+  sections := [
+    { kind := .rule, label := "Rule.",
+      head := [.text " On a site, the logo stands at the left end of the top bar, before the links."] },
+    { kind := .grounding, label := "Grounding.",
+      head := [.text " Measured, not derived from a book: the logo stands at the left end on ", .num .source "71", .text " of ", .num .source "87", .text " (", .num .source "82%", .text ") of the top bars of showcase pages read. ", .source "*(source: the real screens read for this library, counted by kind of part and by job of the screen)*"] },
+    { kind := .test, label := "Objective test.",
+      head := [.text " On a showcase page read the top bar from the left. The logo is the first piece. Count the top bars with the logo elsewhere: there should be none."] },
+    { kind := .wrong, label := "✗ WRONG.",
+      head := [.text " A logo in the middle with links at both sides, on a page with no reason for it."] },
+    { kind := .right, label := "✓ RIGHT.",
+      head := [.text " Logo at the left, links in the middle, one act at the right."] },
+    { kind := .crop, label := "Crop.",
+      head := [.text " none."] },
+    { kind := .score, label := "Score — grounded ladder (0→10).",
+      lines := [
+      .rung false 0 "0 — ✗:" [.text " the logo stands in the middle or at the right with no reason."],
+      .rung false 5 "5 — THRESHOLD:" [.text " the logo is the first piece at the left."],
+      .rung false 10 "10 — ✓" [.text " + the logo leads to the home page."]] },
+    { kind := .weight, label := "Weight.",
+      head := [.text " low (1): measured on screens that mostly follow the habit; it states a common place, not a proven benefit."] } ]
+  gap := [""]
+}
+
 def doc : Doc := {
   file := "navigation-and-orientation.md"
-  blocks := [prose1, .rule NAV_1, .rule NAV_2, .rule NAV_3, .rule NAV_4, .rule NAV_5, .rule NAV_6, .rule NAV_7, .rule NAV_8, .rule NAV_9, .rule NAV_10, .rule NAV_11] }
+  blocks := [prose1, .rule NAV_1, .rule NAV_2, .rule NAV_3, .rule NAV_4, .rule NAV_5, .rule NAV_6, .rule NAV_7, .rule NAV_8, .rule NAV_9, .rule NAV_10, .rule NAV_11, .rule NAV_12, .rule NAV_13, .rule NAV_14, .rule NAV_15, .rule NAV_16, .rule NAV_17] }
 
 end DesignRules.Lib.NavigationAndOrientation

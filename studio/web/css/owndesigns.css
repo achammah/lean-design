@@ -1,0 +1,10 @@
+/* the panel "Your designs" on the Tune page */
+.town { display: grid; gap: 8px; margin-top: 8px; } .town.tdover { outline: 1px dashed var(--line-strong); outline-offset: 6px; }
+.town h2.tmh { margin: 8px 0 0; }
+.town .tdnote { margin: 0; font-size: var(--t1); color: var(--text-faint); }
+.town .tdl { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 8px; }
+.town .tdl li { display: grid; grid-template-rows: 64px auto auto; gap: 4px; min-width: 0; font-size: var(--t1); color: var(--text-soft); }
+.town .tdl img { width: 100%; height: 64px; object-fit: cover; border-radius: 6px; background: var(--line); }
+.town .tdl span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.town .tdrm { justify-self: start; height: 28px; padding: 0; border: 0; background: none; color: var(--text-faint); font: inherit; font-size: var(--t1); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; } .town .tdrm:hover { color: var(--text); }
+.town .tdadd { justify-self: start; } .town .tdadd:disabled { opacity: .5; cursor: default; }

@@ -514,7 +514,7 @@ def LAY_15 : Rule := {
     { kind := .grounding, label := "Grounding.",
       head := [.text " Derived: no book states it; three outside sources state it (addyosmani/web-quality-skills, nextlevelbuilder/ui-ux-pro-max-skill, pbakaus/impeccable). `[derived]` Mechanism: a person holds the device the way it rests, in a stand or on a desk; a layout that works in one orientation only shuts that person out."] },
     { kind := .test, label := "Objective test.",
-      head := [.text " (a) Turn the phone to landscape on each screen: all content stays readable and every control reachable, with nothing clipped or letterboxed. (b) On a tablet width the layout holds at least ", .val .layoutTabletColumns 0 [.num 0], .text " columns, a side panel or master-detail where a list leads to a detail. (c) Count the orientation locks that no task demands: target ", .val .layoutOrientationLocks 0 [.num 0], .text "."] },
+      head := [.text " (a) Turn the phone to landscape on each screen: all content stays readable and every control reachable, with nothing clipped or letterboxed. (b) On a tablet width the layout holds at least ", .val .layoutTabletColumns 0 [.num 0], .text " columns, a side panel or master-detail where a list leads to a detail. (c) Count the orientation locks that no task demands: target ", .val .layoutOrientationLocks 0 [.num 0], .text ". Not measured on graded screens: none of the graded screens was graded on a phone or a tablet in two orientations."] },
     { kind := .wrong, label := "✗ WRONG.",
       head := [.text " A phone app locked to portrait to hide a broken landscape; a tablet showing the phone layout stretched."] },
     { kind := .right, label := "✓ RIGHT.",
@@ -532,8 +532,114 @@ def LAY_15 : Rule := {
   gap := [""]
 }
 
+def LAY_16 : Rule := {
+  id := .LAY_16
+  title := "The page header stands at the top of the page"
+  sections := [
+    { kind := .rule, label := "Rule.",
+      head := [.text " The page header, with the name of the place and its acts, stands at the top of the page, under the top bar."] },
+    { kind := .grounding, label := "Grounding.",
+      head := [.text " Measured, not derived from a book: a page header stands at the top on ", .num .source "343", .text " of ", .num .source "391", .text " (", .num .source "88%", .text ") of the page headers read. ", .source "*(source: the real screens read for this library, counted by kind of part and by job of the screen)*", .text " Per job of the screen:"],
+      lines := [
+      .bullet [.text "overview ", .num .source "64", .text " of ", .num .source "64", .text "; table ", .num .source "37", .text " of ", .num .source "38", .text "; analysis ", .num .source "21", .text " of ", .num .source "21"]] },
+    { kind := .test, label := "Objective test.",
+      head := [.text " Find the page header. It stands in the top third of the page. Count the page headers that stand lower: there should be none."] },
+    { kind := .wrong, label := "✗ WRONG.",
+      head := [.text " The name of the place set under the content."] },
+    { kind := .right, label := "✓ RIGHT.",
+      head := [.text " The page header as the first band of the page."] },
+    { kind := .crop, label := "Crop.",
+      head := [.text " none."] },
+    { kind := .score, label := "Score — grounded ladder (0→10).",
+      lines := [
+      .rung false 0 "0 — ✗:" [.text " the header stands lower than other content."],
+      .rung false 5 "5 — THRESHOLD:" [.text " the header stands at the top of the page."],
+      .rung false 10 "10 — ✓" [.text " + the main act stands at its right end."]] },
+    { kind := .weight, label := "Weight.",
+      head := [.text " low (1): measured on screens that mostly follow the habit; it states a common place, not a proven benefit."] } ]
+  gap := [""]
+}
+
+def LAY_17 : Rule := {
+  id := .LAY_17
+  title := "The site footer stands at the foot of the page"
+  sections := [
+    { kind := .rule, label := "Rule.",
+      head := [.text " On a site, the footer is the last band, at the foot of the page."] },
+    { kind := .grounding, label := "Grounding.",
+      head := [.text " Measured, not derived from a book: a footer stands at the foot on ", .num .source "39", .text " of ", .num .source "42", .text " (", .num .source "93%", .text ") of the footers read. ", .source "*(source: the real screens read for this library, counted by kind of part and by job of the screen)*"] },
+    { kind := .test, label := "Objective test.",
+      head := [.text " Find the footer. Nothing of the page stands under it. Count the footers with content under them: there should be none."] },
+    { kind := .wrong, label := "✗ WRONG.",
+      head := [.text " Links of the footer in the middle of the page."] },
+    { kind := .right, label := "✓ RIGHT.",
+      head := [.text " The footer as the last band."] },
+    { kind := .crop, label := "Crop.",
+      head := [.text " none."] },
+    { kind := .score, label := "Score — grounded ladder (0→10).",
+      lines := [
+      .rung false 0 "0 — ✗:" [.text " the footer stands above other content."],
+      .rung false 5 "5 — THRESHOLD:" [.text " the footer is the last band."],
+      .rung false 10 "10 — ✓" [.text " + it holds the legal and contact links."]] },
+    { kind := .weight, label := "Weight.",
+      head := [.text " low (1): measured on screens that mostly follow the habit; it states a common place, not a proven benefit."] } ]
+  gap := [""]
+}
+
+def LAY_18 : Rule := {
+  id := .LAY_18
+  title := "The status strip: time at the left, icons at the right"
+  sections := [
+    { kind := .rule, label := "Rule.",
+      head := [.text " A status strip of a device or a system stands at the top of the screen. The time stands at its left end and the signs (signal, battery) at its right end."] },
+    { kind := .grounding, label := "Grounding.",
+      head := [.text " Measured, not derived from a book: a strip of system status stands at the top on ", .num .source "39", .text " of ", .num .source "39", .text " (", .num .source "100%", .text ") of those read and a strip of device status on ", .num .source "38", .text " of ", .num .source "38", .text " (", .num .source "100%", .text "); the time stands at the left on ", .num .source "37", .text " of ", .num .source "39", .text " (", .num .source "95%", .text ") and ", .num .source "32", .text " of ", .num .source "38", .text " (", .num .source "84%", .text "); the signs stand at the right on ", .num .source "38", .text " of ", .num .source "39", .text " (", .num .source "97%", .text ") and ", .num .source "37", .text " of ", .num .source "38", .text " (", .num .source "97%", .text "). ", .source "*(source: the real screens read for this library, counted by kind of part and by job of the screen)*"] },
+    { kind := .test, label := "Objective test.",
+      head := [.text " Find the status strip. It touches the top edge. The time is its first piece and the signs are its last. Count the strips that differ: there should be none."] },
+    { kind := .wrong, label := "✗ WRONG.",
+      head := [.text " A status strip with the time in the middle of a drawn phone and the signs at the left."] },
+    { kind := .right, label := "✓ RIGHT.",
+      head := [.text " Time at the left, signs at the right, at the top edge."] },
+    { kind := .crop, label := "Crop.",
+      head := [.text " none."] },
+    { kind := .score, label := "Score — grounded ladder (0→10).",
+      lines := [
+      .rung false 0 "0 — ✗:" [.text " the strip stands lower or reverses its sides."],
+      .rung false 5 "5 — THRESHOLD:" [.text " the strip stands at the top, time left, signs right."],
+      .rung false 10 "10 — ✓" [.text " + the strip never covers a control."]] },
+    { kind := .weight, label := "Weight.",
+      head := [.text " low (1): measured on screens that mostly follow the habit; it states a common place, not a proven benefit."] } ]
+  gap := [""]
+}
+
+def LAY_19 : Rule := {
+  id := .LAY_19
+  title := "The toolbar of a list and detail screen stands at the top"
+  sections := [
+    { kind := .rule, label := "Rule.",
+      head := [.text " On a screen of a list beside a detail, the toolbar stands at the top, above both."] },
+    { kind := .grounding, label := "Grounding.",
+      head := [.text " Measured, not derived from a book: a toolbar stands at the top on ", .num .source "38", .text " of ", .num .source "41", .text " (", .num .source "93%", .text ") of the toolbars read on such screens. ", .source "*(source: the real screens read for this library, counted by kind of part and by job of the screen)*"] },
+    { kind := .test, label := "Objective test.",
+      head := [.text " Find the toolbar. It stands in the top third of the screen. Count the toolbars that stand lower: there should be none."] },
+    { kind := .wrong, label := "✗ WRONG.",
+      head := [.text " A toolbar set between the list and the detail."] },
+    { kind := .right, label := "✓ RIGHT.",
+      head := [.text " A toolbar above the list and the detail."] },
+    { kind := .crop, label := "Crop.",
+      head := [.text " none."] },
+    { kind := .score, label := "Score — grounded ladder (0→10).",
+      lines := [
+      .rung false 0 "0 — ✗:" [.text " the toolbar stands lower than the list."],
+      .rung false 5 "5 — THRESHOLD:" [.text " the toolbar stands at the top."],
+      .rung false 10 "10 — ✓" [.text " + its tools act on the chosen item."]] },
+    { kind := .weight, label := "Weight.",
+      head := [.text " low (1): measured on screens that mostly follow the habit; it states a common place, not a proven benefit."] } ]
+  gap := [""]
+}
+
 def doc : Doc := {
   file := "layout-balance-composition.md"
-  blocks := [prose1, .rule LAY_1, .rule LAY_2, .rule LAY_3, .rule LAY_4, .rule LAY_5, .rule LAY_6, .rule LAY_7, .rule LAY_8, .rule LAY_9, .rule LAY_10, .rule LAY_11, .rule LAY_12, .rule LAY_13, .rule LAY_14, .rule LAY_15] }
+  blocks := [prose1, .rule LAY_1, .rule LAY_2, .rule LAY_3, .rule LAY_4, .rule LAY_5, .rule LAY_6, .rule LAY_7, .rule LAY_8, .rule LAY_9, .rule LAY_10, .rule LAY_11, .rule LAY_12, .rule LAY_13, .rule LAY_14, .rule LAY_15, .rule LAY_16, .rule LAY_17, .rule LAY_18, .rule LAY_19] }
 
 end DesignRules.Lib.LayoutBalanceComposition

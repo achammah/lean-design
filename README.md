@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/banner.gif" alt="Lean Design: one screen drawn, checked against the rules, fixed and passed, then back to the draft." width="100%"></p>
+<p align="center"><img src="assets/banner-2.gif" alt="Lean Design: one screen drawn, checked against the rules, fixed and passed, then back to the draft." width="100%"></p>
 
 <p align="center">
 <a href="#install">Install</a> ·
@@ -9,7 +9,7 @@
 
 **Lean Design gives your Claude agent taste it can check.** Before it draws a screen, it reads the rules that fit that screen. Before it shows you the page, it walks each rule's test and fixes what fails.
 
-- **271 rules in 31 subjects:** colour, type, spacing, hierarchy, tables, forms, motion, empty states and more.
+- **296 rules in 29 subjects:** colour, type, spacing, hierarchy, tables, forms, motion, empty states and more.
 - **Every rule is testable:** each one has an objective test and a threshold, never a vague "make it clean".
 - **Proven consistent:** the rules are written in Lean 4, and the build proves that no two rules contradict.
 
@@ -37,13 +37,13 @@ Your word always wins over a rule.
 
 | Folder | What it holds |
 |---|---|
-| `rules/` | The 31 rule files, generated from the Lean source, and `machine-made-marks.md`, the 35 marks of a default look |
+| `rules/` | The 32 rule files, generated from the Lean source, and `machine-made-marks.md`, the 35 marks of a default look |
 | `skill/lean-design/` | The Claude Code skill |
 | `lean/` | The Lean 4 source and its proofs |
 | `app/` | A local app to browse the rules, with one animation per rule |
 | `hooks/` | An optional hook: it reminds the agent to run the check after it writes a screen file |
 | `tools/measure/` | The measuring check: opens a page in a headless browser and measures spacing, type, contrast, edges, tap targets and emoji; `hooks/check-measures.py` blocks a page whose measures fail |
-| `assets/banner/` | The banner animation: `motion.html?play` plays it live; `make-gif.mjs` renders it to `assets/banner.gif` |
+| `assets/banner/` | The banner animation: `motion.html?play` plays it live; `make-gif.mjs` renders it to `assets/banner-2.gif` |
 
 To browse the rules, serve the app folder and open it: `cd app && python3 -m http.server 8000`, then http://localhost:8000.
 

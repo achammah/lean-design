@@ -1,0 +1,8 @@
+// Your screen beside the best graded screen, at the same scale: sharp, then blurred and in grey (what the eye meets first).
+// Usage: BAR_PAGE=<address of the graded page> LEAN_PLAYWRIGHT=<path> node compare.cjs <address of your page> <name>   writes crit/<name>-board.png, -mine.png, -zoom.png
+const {webkit}=require(process.env.LEAN_PLAYWRIGHT || 'playwright-core');const fs=require('fs');
+(async()=>{const U=process.argv[2],n=process.argv[3],b=await webkit.launch();const R=process.env.BAR_PAGE; fs.mkdirSync('crit',{recursive:true});
+const c=await b.newContext({viewport:{width:1500,height:895},deviceScaleFactor:2});for(const [u,f] of [[U,'mine'],[R,'ref']]){const p=await c.newPage();await p.goto(u);await p.waitForTimeout(1500);await p.screenshot({path:`crit/${n}-${f}.png`});await p.close();}
+const d=x=>'data:image/png;base64,'+fs.readFileSync(`crit/${n}-${x}.png`).toString('base64');const p=await b.newPage({viewport:{width:1840,height:1120}});
+await p.setContent(`<body style="margin:0;background:#777;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px">${['mine','ref'].map(x=>`<img src="${d(x)}" style="width:100%">`).join('')}${['mine','ref'].map(x=>`<div style="overflow:hidden"><img src="${d(x)}" style="width:100%;filter:blur(7px) grayscale(1) contrast(1.3)"></div>`).join('')}</body>`);await p.waitForTimeout(900);await p.screenshot({path:`crit/${n}-board.png`});
+const q=await b.newPage({viewport:{width:1500,height:895}});await q.setContent(`<body style="margin:0;overflow:hidden"><img src="${d('mine')}" style="width:3000px;margin:0 0 0 ${process.argv[4]||'-380px'}">`);await q.waitForTimeout(700);await q.screenshot({path:`crit/${n}-zoom.png`});await b.close();})();

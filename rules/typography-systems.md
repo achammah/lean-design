@@ -71,7 +71,7 @@ Score = highest rung whose condition AND every rung below it hold. N/A if no ins
 - **7** — + all numeric columns share consistent decimal precision so the stack is exact, not merely aligned *[derived: Refactoring UI p.130]*.
 - **8** — + baseline alignment of mixed sizes verified across the WHOLE surface, not spot-checked on one row *(source: Refactoring UI p.119–120)*.
 - **9** — + reading-direction alignment (LTR/RTL) consistently honored with zero exceptions *(source: Refactoring UI p.128–129)*.
-- **10 — ✓:** all four checks pass everywhere, centering reserved for short independent blocks only, decimals stacked exactly, baseline alignment universal *(source: Refactoring UI p.128–131, p.119–120)*. labels, icons and asymmetric glyphs are centred optically *(source: jakubkrehel/make-interfaces-feel-better, pbakaus/impeccable, referodesign/refero-skill)*.
+- **10 — ✓:** all four checks pass everywhere, centering reserved for short independent blocks only, decimals stacked exactly, baseline alignment universal *(source: Refactoring UI p.128–131, p.119–120)*. labels, icons and asymmetric glyphs are centred optically *(source: jakubkrehel/make-interfaces-feel-better, pbakaus/impeccable, referodesign/refero_skill)*.
 Score = highest rung whose condition AND every rung below it hold. N/A if no instances on the surface.
 **Weight.** med (2) — Refactoring UI splits this across two entries: alignment-direction/numeric/justify medium, baseline-alignment low ("narrow, automatable"); the broader medium entry governs; noted.
 
@@ -192,8 +192,8 @@ Score = highest rung whose condition AND every rung below it hold. N/A if no ins
 
 ### TYPE-9 — Distinct face pairs
 **Rule.** When two faces are used, they are clearly distinct in structure, for example a serif for headlines above a sans for text, and close in x-height so the letters feel proportional side by side. Two near-twins, two serifs or two almost identical sans faces, read as a mistake.
-**Grounding.** Derived: no book states it; three outside sources state it (anthropics/skills, jakubkrehel/skills, referodesign/refero-skill). `[derived]` Mechanism: a small difference between two faces looks like an error of the page, a large one looks chosen; a mismatch of x-height makes one face look smaller at the same size.
-**Objective test.** (a) For each pair of faces on the surface, name the structure of each (serif, sans, mono, display): two of the same structure and a similar look = flag. (b) Set both faces at one size on one line: their lowercase letters stand at a similar height; one visibly smaller = flag. The count of faces stays within TYPE-1.
+**Grounding.** Derived: no book states it; three outside sources state it (anthropics/skills, jakubkrehel/skills, referodesign/refero_skill). `[derived]` Mechanism: a small difference between two faces looks like an error of the page, a large one looks chosen; a mismatch of x-height makes one face look smaller at the same size.
+**Objective test.** (a) For each pair of faces on the surface, name the structure of each (serif, sans, mono, display): two of the same structure and a similar look = flag. (b) Set both faces at one size on one line: their lowercase letters stand at a similar height; one visibly smaller = flag. The count of faces stays within TYPE-1. Not measured on graded screens: every graded version uses one face only.
 **✗ WRONG.** A headline in one humanist sans and a body in another that differs by a few details.
 **✓ RIGHT.** A serif headline over a sans body, their x-heights close.
 **Crop.** none.

@@ -1,0 +1,850 @@
+{
+ "dataSearchOrder": {
+  "name": "Search effort for odd value",
+  "says": "How the effort to find one odd value grows with the number of values"
+ },
+ "dataOutlierTableMinValues": {
+  "name": "Values needed in one column",
+  "says": "Least number of like values in a table before the odd-value test applies"
+ },
+ "dataPreattentiveVariables": {
+  "name": "Cues that make values pop",
+  "says": "How many visual cues the eye reads at once, such as colour, size or shape"
+ },
+ "dataExceptionalEncodingChannelsMin": {
+  "name": "Cues on the odd value",
+  "says": "Visual cues that mark the one value that differs from the rest"
+ },
+ "dataLabelValueRunMax": {
+  "name": "Label and value lines",
+  "says": "Lines of equal weight written as label then value, such as Cost then an amount"
+ },
+ "dataHeadlineChannelsMin": {
+  "name": "Cues on the main figure",
+  "says": "Visual cues by which the headline figure beats every other number"
+ },
+ "dataComparatorsMin": {
+  "name": "Comparisons beside a figure",
+  "says": "Earlier value, target or trend shown with each figure"
+ },
+ "dataLegendRoundTripsMax": {
+  "name": "Trips to the key",
+  "says": "Times the eye must go to the key to name one series"
+ },
+ "dataDirectLabelSeriesMax": {
+  "name": "Series needing a line label",
+  "says": "Series in one chart that must be named at the end of their line"
+ },
+ "dataSortTableMinRows": {
+  "name": "Rows that need a sort",
+  "says": "Rows of a table of numbers from which the table must offer a sort"
+ },
+ "dataFilterCriteriaCount": {
+  "name": "Checks of a good filter",
+  "says": "Tests a filter is judged by, such as live results and combined conditions"
+ },
+ "dataFilterCriteriaMet": {
+  "name": "Checks a full filter passes",
+  "says": "Tests of a good filter that a complete filter passes"
+ },
+ "dataFilterCriteriaThreshold": {
+  "name": "Checks a filter must pass",
+  "says": "Tests of a good filter that an acceptable filter must pass"
+ },
+ "dataFilterCombinedConditionsMin": {
+  "name": "Conditions in one filter",
+  "says": "Conditions that can be combined in a single filter"
+ },
+ "dataRedundantChannelsMin": {
+  "name": "Signs for an important status",
+  "says": "Independent signs that tell a critical status, such as colour, icon and word"
+ },
+ "dataSingleChannelFails": {
+  "name": "Signs in a colour-only status",
+  "says": "Number of signs in a status told by colour alone, which fails"
+ },
+ "dataCategoricalSeriesMin": {
+  "name": "Series needing a second sign",
+  "says": "Series of a chart from which colour alone is not enough"
+ },
+ "dataPieMaxParts": {
+  "name": "Slices in a pie",
+  "says": "Parts of a pie or ring chart"
+ },
+ "dataSeriesSplitLimit": {
+  "name": "Lines before a chart splits",
+  "says": "Lines in one chart before it becomes several small charts"
+ },
+ "errCatADialogsRemaining": {
+  "name": "Dialogs the system could avoid",
+  "says": "Error dialogs left for input the system could have fixed itself"
+ },
+ "errFormatVariantsAccepted": {
+  "name": "Ways a field accepts input",
+  "says": "Common ways of typing a value, such as spaces or dashes, that a field accepts"
+ },
+ "errChecklistParts": {
+  "name": "Parts of an error message",
+  "says": "Things an error message must hold: no blame, what happened, a way forward"
+ },
+ "errChecklistPartsRung5": {
+  "name": "Parts an error message holds",
+  "says": "Parts of the error message checklist that are present in an acceptable message"
+ },
+ "errActionOptions": {
+  "name": "Actions beyond OK",
+  "says": "Buttons in an error message that offer a way forward besides OK"
+ },
+ "errConfirmRate": {
+  "name": "Yes rate of a question",
+  "says": "Share of people who answer yes, above which the confirmation is dropped"
+ },
+ "errConfirmSteps": {
+  "name": "Steps before a grave act",
+  "says": "Confirmation steps between the press and an act that cannot be undone"
+ },
+ "errUndoDepth": {
+  "name": "Undo steps kept",
+  "says": "How many past changes an editing screen can still undo"
+ },
+ "errBulkUndoEntries": {
+  "name": "Undo steps per bulk change",
+  "says": "Undo steps that a single change of many objects creates"
+ },
+ "errLongOpSeconds": {
+  "name": "Wait that needs a cancel",
+  "says": "Length of an operation above which a cancel button is required"
+ },
+ "errCancelSeconds": {
+  "name": "Cancel response time",
+  "says": "Time after pressing cancel by which the operation has stopped"
+ },
+ "errCriticalChannels": {
+  "name": "Signs for critical information",
+  "says": "Independent ways in which critical information reaches the person"
+ },
+ "errStringExpansion": {
+  "name": "Text growth the layout survives",
+  "says": "How much longer translated text may get before the layout breaks"
+ },
+ "feedInstantUnder": {
+  "name": "Wait that feels instant",
+  "says": "Delay below which no feedback is needed"
+ },
+ "feedInstantAtMost": {
+  "name": "Longest instant wait",
+  "says": "Longest delay that still needs no extra feedback"
+ },
+ "feedSubtleCueAbout": {
+  "name": "Wait for one small cue",
+  "says": "Delay up to which one small sign of work is enough"
+ },
+ "feedSubtleCueAtMost": {
+  "name": "Longest wait for a cue",
+  "says": "Longest delay that needs only one small sign of work"
+ },
+ "feedProgressRange": {
+  "name": "Waits needing a progress bar",
+  "says": "Range of delays that need a visible, moving progress indicator"
+ },
+ "feedProgressAtMost": {
+  "name": "Longest wait for a bar",
+  "says": "Longest delay that is covered by a progress indicator alone"
+ },
+ "feedLongWaitAbove": {
+  "name": "Wait needing a full status",
+  "says": "Delay above which a status, an estimate and a cancel are needed"
+ },
+ "feedIndicatorAbove": {
+  "name": "Wait that needs an indicator",
+  "says": "Delay above which some sign of waiting must show"
+ },
+ "feedAckLatencyMax": {
+  "name": "Time to first reaction",
+  "says": "Time between a press and the first visible sign that it worked"
+ },
+ "feedResponseTypical": {
+  "name": "Reply time without placeholders",
+  "says": "Typical reply time below which grey placeholders are not needed"
+ },
+ "feedAckPercentile": {
+  "name": "Share of presses measured",
+  "says": "Share of presses that must answer within the allowed time"
+ },
+ "feedTierCount": {
+  "name": "Levels of feedback",
+  "says": "Number of feedback levels chosen by the length of the wait"
+ },
+ "feedWaitAbout": {
+  "name": "Wait that needs three signs",
+  "says": "Delay above which movement, a stage and progress must all show"
+ },
+ "feedWaitAbove": {
+  "name": "Wait that needs all signs",
+  "says": "Delay above which the three signs of a wait show together"
+ },
+ "feedClsTest": {
+  "name": "Page jump while loading",
+  "says": "How far content moves when placeholders are replaced by content"
+ },
+ "feedClsPass": {
+  "name": "Page jump allowed",
+  "says": "How far content may move in a loading state that passes"
+ },
+ "feedBlankMax": {
+  "name": "Longest blank screen",
+  "says": "Longest time a screen may stay blank white while loading"
+ },
+ "feedTransitionAbout": {
+  "name": "Usual length of a move",
+  "says": "Usual duration of a change that moves things on the screen"
+ },
+ "feedTransitionAtMost": {
+  "name": "Longest move on screen",
+  "says": "Longest duration of a change that moves an item to a new place"
+ },
+ "feedRapidInputs": {
+  "name": "Repeated presses merged",
+  "says": "Fast repeated inputs that must run as one single movement"
+ },
+ "feedFocusRingWidth": {
+  "name": "Focus ring thickness",
+  "says": "Thickness of the ring drawn around the control that has focus"
+ },
+ "feedFocusRingMin": {
+  "name": "Thinnest focus ring",
+  "says": "Smallest allowed thickness of the focus ring"
+ },
+ "feedFocusRingOffset": {
+  "name": "Gap before the focus ring",
+  "says": "Space between a control and the ring drawn around it"
+ },
+ "feedFieldRing": {
+  "name": "Soft ring around a field",
+  "says": "Soft glow around a focused field that is not the real focus ring"
+ },
+ "feedStateChannels": {
+  "name": "Ways two states differ",
+  "says": "Visual cues by which two states of one object must differ"
+ },
+ "navLocateSeconds": {
+  "name": "Time to find each sign",
+  "says": "Time to find the product name, title, menu or search on a blurred view"
+ },
+ "navHeroNamingSeconds": {
+  "name": "Time to name the product",
+  "says": "Time a new visitor needs to say what the product does"
+ },
+ "navWayfindingDepth": {
+  "name": "Depth that needs a trail",
+  "says": "Number of levels from which a screen needs a way to show its place"
+ },
+ "navWayfindingDepthApp": {
+  "name": "Depth that needs breadcrumbs",
+  "says": "Number of levels from which an app screen needs a trail of links"
+ },
+ "navWayfindingMin": {
+  "name": "Place markers on deep screens",
+  "says": "Items a deep screen must carry to show where it stands"
+ },
+ "navSideBarMinWidth": {
+  "name": "Width for a side menu",
+  "says": "Narrowest window in which a side menu is allowed"
+ },
+ "navAppTopItems": {
+  "name": "Items in the main menu",
+  "says": "Top-level places shown in the menu of an app"
+ },
+ "navTopCategories": {
+  "name": "Groups visible in the menu",
+  "says": "Top-level groups shown by default in a large menu"
+ },
+ "navGroupCueItems": {
+  "name": "Items needing a group sign",
+  "says": "Related items in a group from which a heading or divider is needed"
+ },
+ "navGroupSpacingRatio": {
+  "name": "Space between menu groups",
+  "says": "Space between groups of items compared with the space inside a group"
+ },
+ "navFacetSetSize": {
+  "name": "Options that need a filter",
+  "says": "Number of options from which a structuring filter is needed"
+ },
+ "navUtilityCount": {
+  "name": "Utility items in the menu",
+  "says": "Fixed helper items such as search, help and account in the menu"
+ },
+ "navDiffPageSample": {
+  "name": "Pages compared for the menu",
+  "says": "Pages checked to see if the menu stays the same"
+ },
+ "navLocationChannels": {
+  "name": "Cues for the current place",
+  "says": "Visual cues that mark where the person is in the menu"
+ },
+ "navNameMatchOverlap": {
+  "name": "Words shared with the heading",
+  "says": "Share of words a clicked label has in common with the page heading it opens"
+ },
+ "navReferenceLevel": {
+  "name": "Menu level used as model",
+  "says": "Menu level whose look the deeper levels must keep"
+ },
+ "navLowerLevels": {
+  "name": "Deeper levels to match",
+  "says": "Menu levels below the first that must look like the first"
+ },
+ "navCompareLevel": {
+  "name": "Deep level checked",
+  "says": "Menu level compared with the first to see if the look holds"
+ },
+ "navFlowMinSteps": {
+  "name": "Steps needing a progress map",
+  "says": "Steps in a flow from which every step must be shown"
+ },
+ "methReviewPercentileBounds": {
+  "name": "Extremes a review must show",
+  "says": "Highest and lowest cases of content that a review has to include"
+ },
+ "methReviewFixtureItemsMin": {
+  "name": "Items in the empty test",
+  "says": "Items in the test list used to review the empty state"
+ },
+ "a11yNamelessControls": {
+  "name": "Controls without a name",
+  "says": "Controls with no name for a screen reader, or clickable items that are not real controls"
+ },
+ "a11yMissingAlternatives": {
+  "name": "Pictures without a text version",
+  "says": "Pictures, charts or media with no text for people who cannot see them"
+ },
+ "a11yTopHeadingsPerPage": {
+  "name": "Main headings on a page",
+  "says": "Top-level headings on one page"
+ },
+ "a11yHeadingLevelStep": {
+  "name": "Heading level jump allowed",
+  "says": "Levels a heading may drop below the heading before it"
+ },
+ "a11yKeyboardWidths": {
+  "name": "Window widths for key tests",
+  "says": "Window widths at which the keyboard path is walked"
+ },
+ "a11yTabindexMax": {
+  "name": "Highest tab order number",
+  "says": "Highest tab order value a control may carry"
+ },
+ "a11yUnannouncedMessages": {
+  "name": "Silent messages",
+  "says": "Messages that appear without moving focus and are not announced"
+ },
+ "a11yZoomLevel": {
+  "name": "Zoom that must still work",
+  "says": "Browser zoom at which all content and controls stay reachable"
+ },
+ "feedNoSpinnerUnder": {
+  "name": "Wait with no spinner",
+  "says": "Delay below which no spinner or shimmer may show"
+ },
+ "feedImageFadeAbout": {
+  "name": "Fade of a loaded image",
+  "says": "Time an image takes to fade in over its placeholder"
+ },
+ "feedDailyUsesFrequent": {
+  "name": "Daily uses meaning routine",
+  "says": "Times a day an action is seen before it counts as routine"
+ },
+ "feedFrequentMotionMax": {
+  "name": "Longest move on routine acts",
+  "says": "Longest movement allowed on an action seen many times a day"
+ },
+ "feedPressHoverDuration": {
+  "name": "Length of a press change",
+  "says": "Time a control takes to change look on hover or press"
+ },
+ "feedTooltipDuration": {
+  "name": "Length of a tooltip appearing",
+  "says": "Time a tooltip takes to appear"
+ },
+ "feedPopoverDuration": {
+  "name": "Length of a menu opening",
+  "says": "Time a menu or popup takes to appear"
+ },
+ "feedOverlayDuration": {
+  "name": "Length of a dialog opening",
+  "says": "Time a dialog, drawer or sheet takes to appear"
+ },
+ "feedDataTransitionDuration": {
+  "name": "Length of a data change",
+  "says": "Time the marks of a chart take to move after a filter changes"
+ },
+ "feedRollingNumberMax": {
+  "name": "Longest number roll",
+  "says": "Longest time a changing number may take to roll to its new value"
+ },
+ "feedShowcaseEntrance": {
+  "name": "Length of a page entrance",
+  "says": "Time of the one staged entrance on a showcase page"
+ },
+ "feedShowcaseStep": {
+  "name": "Delay between entrance parts",
+  "says": "Gap between the parts of a staged entrance on a showcase page"
+ },
+ "feedExitShorter": {
+  "name": "Speed gain of an exit",
+  "says": "How much shorter leaving takes compared with appearing"
+ },
+ "feedEntranceScaleMin": {
+  "name": "Smallest size at entrance",
+  "says": "Smallest size an item may have when it starts to appear"
+ },
+ "feedResizeDuration": {
+  "name": "Length of a resize",
+  "says": "Time a change of size takes, longer for a longer distance"
+ },
+ "feedPageSlideAbout": {
+  "name": "Distance of a page slide",
+  "says": "How far a page moves when it slides in"
+ },
+ "feedCrossFadeSum": {
+  "name": "Total opacity in a fade",
+  "says": "Old and new opacity added together during a cross-fade"
+ },
+ "feedTransitionBlur": {
+  "name": "Blur during a change",
+  "says": "Blur allowed while something changes, never when at rest"
+ },
+ "feedHoverMoveMax": {
+  "name": "Move on hover",
+  "says": "Largest movement of an item when the pointer is over it"
+ },
+ "feedPressScaleTactile": {
+  "name": "Shrink of a pressed control",
+  "says": "How small a control gets when pressed, in the tactile setting"
+ },
+ "feedShowcasePhotoZoom": {
+  "name": "Photo zoom on hover",
+  "says": "How much a linked photo grows on hover on a showcase page"
+ },
+ "feedLoadEntrancesMax": {
+  "name": "Entrances when a page loads",
+  "says": "Staged entrances allowed when a page first loads"
+ },
+ "feedEntranceRise": {
+  "name": "Rise of the load entrance",
+  "says": "How far the main content rises as it appears"
+ },
+ "feedStaggerStep": {
+  "name": "Delay between staggered items",
+  "says": "Gap between the items of a group that appear one after another"
+ },
+ "feedStaggerGroupAbout": {
+  "name": "Length of a staggered group",
+  "says": "Time within which a staggered group has fully appeared"
+ },
+ "feedBlankTextMax": {
+  "name": "Time text may stay blank",
+  "says": "Time after which readable text must no longer be blank"
+ },
+ "feedScrollFreezeMax": {
+  "name": "Longest scroll freeze",
+  "says": "Longest time scrolling may be blocked during a change"
+ },
+ "feedAutoMotionPause": {
+  "name": "Moving time needing a pause",
+  "says": "Time of self-moving content from which a pause control is needed"
+ },
+ "feedArrivalTintFade": {
+  "name": "Fade of a new row",
+  "says": "Time the tint of a row that arrives late takes to fade"
+ },
+ "perfLcpSeconds": {
+  "name": "Time to main content",
+  "says": "Time until the largest part of the page has appeared"
+ },
+ "perfInpMs": {
+  "name": "Time to react to press",
+  "says": "Time between a press and the next change on screen"
+ },
+ "perfClsMax": {
+  "name": "Page shifting allowed",
+  "says": "Total movement of content after it first shows"
+ },
+ "perfFieldPercentile": {
+  "name": "Share of real visits read",
+  "says": "Share of real visits that the speed budget is measured at"
+ },
+ "perfMedianLoads": {
+  "name": "Test loads per timing",
+  "says": "Test loads whose middle result gives one timing"
+ },
+ "perfTransferFailKiB": {
+  "name": "Page download too big",
+  "says": "Download size of a page above which the budget fails"
+ },
+ "perfTransferWarnKiB": {
+  "name": "Page download getting big",
+  "says": "Download size of a page above which the budget warns"
+ },
+ "perfScriptFailKiB": {
+  "name": "Script size too big",
+  "says": "Size of the script code above which the budget fails"
+ },
+ "perfScriptWarnKiB": {
+  "name": "Script size getting big",
+  "says": "Size of the script code above which the budget warns"
+ },
+ "perfStyleFailKiB": {
+  "name": "Style size too big",
+  "says": "Size of the style code above which the budget fails"
+ },
+ "perfStyleWarnKiB": {
+  "name": "Style size getting big",
+  "says": "Size of the style code above which the budget warns"
+ },
+ "perfImageQuality": {
+  "name": "Quality of shipped images",
+  "says": "Compression quality of images in modern formats"
+ },
+ "perfImageScaleMax": {
+  "name": "Image size against shown size",
+  "says": "How many times wider an image file is than the image shown"
+ },
+ "perfHeroImageKiB": {
+  "name": "Size of the top picture",
+  "says": "File size of the large picture at the top of a page"
+ },
+ "perfPhotoKiB": {
+  "name": "Size of other photos",
+  "says": "File size of a photo that is not the top picture"
+ },
+ "perfHighPriorityImages": {
+  "name": "Images loaded first",
+  "says": "Images on a page that are told to load before the rest"
+ },
+ "perfFontFilesMax": {
+  "name": "Font files on a page",
+  "says": "Font files a page may load"
+ },
+ "perfFrameMs": {
+  "name": "Time of one frame",
+  "says": "Time to draw one frame of an animation on a mid-range phone"
+ },
+ "perfFpsMin": {
+  "name": "Lowest smooth frame rate",
+  "says": "Frame rate below which an effect must be made simpler"
+ },
+ "perfWebglContextsMax": {
+  "name": "Live canvases at once",
+  "says": "Live drawing areas for depth effects allowed on a page at once"
+ },
+ "perfPixelRatioMax": {
+  "name": "Sharpness of canvas effects",
+  "says": "Highest sharpness at which a canvas effect is drawn"
+ },
+ "perfSearchDebounceMs": {
+  "name": "Pause before search is sent",
+  "says": "Pause in typing after which the search request is sent"
+ },
+ "methFirstActionSeconds": {
+  "name": "Time to find first action",
+  "says": "Time a first-time viewer needs to name what to do first"
+ },
+ "dataHeadlineComparisonWords": {
+  "name": "Words in a figure comparison",
+  "says": "Words in the one comparison written beside a headline figure"
+ },
+ "dataAnnotationsMax": {
+  "name": "Notes on one chart",
+  "says": "Event notes allowed on one chart"
+ },
+ "dataAnnotationWords": {
+  "name": "Words in a chart note",
+  "says": "Words in one note written on a chart"
+ },
+ "dataSparklineHeight": {
+  "name": "Height of a mini chart",
+  "says": "Height of a small line drawn beside a figure"
+ },
+ "dataTinyShare": {
+  "name": "Smallest share shown exactly",
+  "says": "Share below which the screen writes less than instead of the number"
+ },
+ "dataDeltaCap": {
+  "name": "Largest change shown",
+  "says": "Change above which the screen stops writing the exact value"
+ },
+ "dataSmallBase": {
+  "name": "Base needing the old value",
+  "says": "Starting value below which a change also shows the earlier figure"
+ },
+ "dataRelativeTimeDays": {
+  "name": "Age shown as time ago",
+  "says": "Age up to which a date is written as time ago"
+ },
+ "dataMutedDecimals": {
+  "name": "Size of faded decimals",
+  "says": "Size of faded decimals compared with the rest of the figure"
+ },
+ "dataNearEqualSlices": {
+  "name": "Equal shares as one bar",
+  "says": "Near-equal shares that are drawn as one split bar"
+ },
+ "dataRateAxisRange": {
+  "name": "Range of a rate axis",
+  "says": "Full range of an axis for a figure that is a rate"
+ },
+ "dataYTicks": {
+  "name": "Ticks on the value axis",
+  "says": "Round ticks on the upright axis of a chart"
+ },
+ "dataXTicks": {
+  "name": "Ticks on the time axis",
+  "says": "Ticks on the flat axis of a chart"
+ },
+ "dataLineWidth": {
+  "name": "Thickness of a chart line",
+  "says": "Stroke thickness of a line in a chart"
+ },
+ "dataDayStepSpan": {
+  "name": "Span drawn day by day",
+  "says": "Time span up to which a chart steps by days"
+ },
+ "dataAreaFillAlpha": {
+  "name": "Strength of an area fill",
+  "says": "How strong the flat fill under an area chart is"
+ },
+ "dataBarCapHeight": {
+  "name": "Height of a bar cap",
+  "says": "Height of the solid cap on a pale bar"
+ },
+ "dataRankTrackHeight": {
+  "name": "Height of a share line",
+  "says": "Height of the thin line that shows a row's share"
+ },
+ "dataMeterTicks": {
+  "name": "Ticks on a meter",
+  "says": "Thin marks drawn along a meter"
+ },
+ "dataMonitorFigures": {
+  "name": "Figures on a monitoring screen",
+  "says": "Headline figures that answer the one question of the screen"
+ },
+ "dataMonitorViewport": {
+  "name": "Window for the first view",
+  "says": "Window size in which the headline figures and the problems fit"
+ },
+ "dataLeadChartMargin": {
+  "name": "Lead of the largest chart",
+  "says": "How much larger the main chart is than the next one"
+ },
+ "dataTooltipContributorsMax": {
+  "name": "Items in a tooltip list",
+  "says": "Items listed in a tooltip before the rest is grouped as other"
+ },
+ "dataBulletRanges": {
+  "name": "Grey bands behind target",
+  "says": "Shaded ranges drawn behind a bar that shows a target"
+ },
+ "dataFlowStepsMax": {
+  "name": "Steps in a flow chart",
+  "says": "Steps drawn in a chart of a step flow"
+ },
+ "dataPartPillHeight": {
+  "name": "Height of a share pill",
+  "says": "Height of the row of pills sized by share"
+ },
+ "navLabelWords": {
+  "name": "Words in a menu label",
+  "says": "Words in the name of a top-level menu item"
+ },
+ "navLabelLineWidth": {
+  "name": "Window width for one-line labels",
+  "says": "Window width at which each menu label still fits on one line"
+ },
+ "navTabletWidths": {
+  "name": "Tablet widths checked",
+  "says": "Tablet window widths at which the collapsed header is checked"
+ },
+ "navPhoneWidth": {
+  "name": "Phone width checked",
+  "says": "Phone window width at which no menu may scroll sideways"
+ },
+ "navScrollRestore": {
+  "name": "Place kept after closing",
+  "says": "Distance a list may move from its place after a detail closes"
+ },
+ "dataMarkMeaningSeconds": {
+  "name": "Time to read a mark",
+  "says": "Time to say what one mark of a visual is and what it measures"
+ },
+ "assistSourcePresses": {
+  "name": "Presses to reach a source",
+  "says": "Presses from a generated claim to the source it comes from"
+ },
+ "diagramStressedParts": {
+  "name": "Boxes that stand out",
+  "says": "Parts of a diagram that are drawn stronger than the rest"
+ },
+ "diagramLineBend": {
+  "name": "Bent line middle piece",
+  "says": "Length of the middle piece of a bent line in a diagram"
+ },
+ "feedTicksPerAct": {
+  "name": "Sounds for one act",
+  "says": "Sounds or device taps given for one act of the person"
+ },
+ "feedLoaderMinimum": {
+  "name": "Shortest spinner time",
+  "says": "Time a sign of waiting stays once it has appeared"
+ },
+ "a11yMainLandmarks": {
+  "name": "Main regions on a page",
+  "says": "Regions marked as the main content on one page"
+ },
+ "a11yUnlabelledRepeatedLandmarks": {
+  "name": "Unnamed repeated regions",
+  "says": "Repeated regions of one type that carry no name to tell them apart"
+ },
+ "feedExitRise": {
+  "name": "Lift of a small exit",
+  "says": "Fixed upward move of a small item as it leaves"
+ },
+ "feedExitBlur": {
+  "name": "Blur of a small exit",
+  "says": "Blur given to a small item as it leaves"
+ },
+ "feedExitDuration": {
+  "name": "Length of a small exit",
+  "says": "Time a small item takes to leave"
+ },
+ "feedExitEnterDuration": {
+  "name": "Length of the matching entrance",
+  "says": "Time of the entrance that goes with a small exit"
+ },
+ "feedTextSwapShift": {
+  "name": "Move of a text swap",
+  "says": "How far text moves when it is swapped for other text"
+ },
+ "feedDropdownShift": {
+  "name": "Move of a dropdown opening",
+  "says": "How far a dropdown or tooltip moves as it opens"
+ },
+ "feedDrawerTravelMax": {
+  "name": "Travel of a drawer",
+  "says": "How far a drawer moves, as a share of its own size"
+ },
+ "feedRowSlide": {
+  "name": "Slide of a new row",
+  "says": "How far a list row slides as it enters"
+ },
+ "feedRowEnterDuration": {
+  "name": "Length of a row entering",
+  "says": "Time a list row takes to appear"
+ },
+ "feedRowCollapseDuration": {
+  "name": "Length of a row leaving",
+  "says": "Time a list row takes to collapse away"
+ },
+ "feedListStaggerMax": {
+  "name": "Delay per list item",
+  "says": "Delay between the rows of a list as they appear"
+ },
+ "feedStaggeredItemsMax": {
+  "name": "Items that appear in turn",
+  "says": "Items of one list that may appear one after another"
+ },
+ "feedChunkStagger": {
+  "name": "Delay between text blocks",
+  "says": "Delay between the blocks of a staged entrance, such as title then text"
+ },
+ "feedWordStagger": {
+  "name": "Delay between headline words",
+  "says": "Delay between the words of a headline that appears word by word"
+ },
+ "feedChunkRise": {
+  "name": "Rise of a text block",
+  "says": "How far a block rises as it appears in a staged entrance"
+ },
+ "feedChunkBlur": {
+  "name": "Blur at block start",
+  "says": "Blur a block starts with in a staged entrance"
+ },
+ "feedChunkDuration": {
+  "name": "Time of a block entering",
+  "says": "Time a block takes to appear in a staged entrance"
+ },
+ "feedTokenDurations": {
+  "name": "Standard animation lengths",
+  "says": "Fast, default and slow lengths used for every animation"
+ },
+ "feedTokenDistances": {
+  "name": "Standard move distances",
+  "says": "Short, middle and long distances used for every movement"
+ },
+ "feedSmallContainerShift": {
+  "name": "Shift in a small fade",
+  "says": "Shift that goes with a fade in a small box"
+ },
+ "feedPopoverStartScale": {
+  "name": "Start size of a popup",
+  "says": "Size a popup or tooltip has when it starts to appear"
+ },
+ "feedModalStartScale": {
+  "name": "Start size of a dialog",
+  "says": "Size a dialog or panel has when it starts to appear"
+ },
+ "feedOverlayEnterDuration": {
+  "name": "Overlay fade-in time",
+  "says": "Time an overlay takes to fade in"
+ },
+ "feedOverlayExitDuration": {
+  "name": "Overlay fade-out time",
+  "says": "Time an overlay takes to fade out"
+ },
+ "methSlowReplaySpeed": {
+  "name": "Speed of the slow replay",
+  "says": "Speed at which a movement is replayed to be checked"
+ },
+ "methMotionFrames": {
+  "name": "Frames checked per movement",
+  "says": "Pictures taken across the phases of one movement"
+ },
+ "methCaptureFps": {
+  "name": "Capture rate of a movement",
+  "says": "Pictures per second taken when a movement is recorded"
+ },
+ "perfListVirtualiseFrom": {
+  "name": "List length that needs trimming",
+  "says": "List length from which only the visible rows are drawn"
+ },
+ "perfListTestRows": {
+  "name": "Rows in list test",
+  "says": "Rows a long list is tested with"
+ },
+ "navPagesSharingTitle": {
+  "name": "Pages with the same title",
+  "says": "Pages that share one window title with another page"
+ },
+ "perfCriticalFontsUnloaded": {
+  "name": "Key fonts not preloaded",
+  "says": "Fonts the first view needs that are not loaded ahead"
+ },
+ "feedSpringBounce": {
+  "name": "Bounce of a spring",
+  "says": "How much a spring overshoots after a released gesture"
+ },
+ "feedSpringResponse": {
+  "name": "Settle time of a spring",
+  "says": "Time a default spring takes to come to rest"
+ },
+ "feedSpringStiffness": {
+  "name": "Stiffness of a spring",
+  "says": "How stiff a spring is when it settles cleanly"
+ },
+ "feedSpringDamping": {
+  "name": "Damping of a spring",
+  "says": "How strongly a spring is held back so it settles cleanly"
+ }
+}

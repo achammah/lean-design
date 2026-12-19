@@ -1,6 +1,6 @@
 # Design rules app
 
-A page that shows the 198 design rules, each with a small animation of its wrong and its right state, and lets you write notes on them (comment, challenge, update) and copy all notes at once.
+A page that shows the 296 design rules, each with a small animation of its wrong and its right state, and lets you write notes on them (comment, challenge, update) and copy all notes at once.
 
 ## Open it
 Needs Python 3 only.
@@ -17,7 +17,7 @@ Notes are kept in this browser only (its local storage, key `design-rules.state`
 In the notes panel of the rules screen, "Copy all" puts every note on the clipboard as one text, to paste into a message or a chat.
 
 ## Rebuild the data
-`data/rules.js` is built from the public rule files in `../rules` (25 files):
+`data/rules.js` is built from the public rule files in `../rules` (34 files):
 
     python3 -I scripts/rules_data.py app
 

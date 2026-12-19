@@ -1,0 +1,14 @@
+{
+ "rules": 296,
+ "lean": "4.35.0",
+ "day": "2026-12-19",
+ "sha256": "c790bc774b5f92915103b6eaf8fdb1dafbdfaf2504d75870e78a1d5e62f7348c",
+ "sources": [
+  "DesignRules/**/*.lean",
+  "DesignRules.lean",
+  "Main.lean",
+  "lakefile.toml",
+  "lake-manifest.json",
+  "lean-toolchain"
+ ]
+}

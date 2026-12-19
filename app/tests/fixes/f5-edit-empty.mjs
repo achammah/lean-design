@@ -1,4 +1,4 @@
-// Functionality defect 5: Edit cannot save an empty note.
+// Edit cannot save an empty note.
 import { start } from './lib.mjs';
 const t = await start('f5-edit-empty'); const { page: p, check } = t;
 await t.open(p, 'index.html'); await p.evaluate(() => localStorage.clear()); await t.open(p, 'index.html');

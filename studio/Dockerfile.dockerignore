@@ -1,0 +1,11 @@
+**/.venv
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+studio/data
+studio/models
+studio/web/pics
+**/node_modules
+.git
+lean
+app/checks

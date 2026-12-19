@@ -1,4 +1,4 @@
-// Round 2: rules not loaded wording, the Undo toast covers no button, one faint colour.
+// Rules not loaded wording, the Undo toast covers no button, one faint colour.
 import { start, BASE } from './lib.mjs';
 const t = await start('f9-round2'); const { page: p, check, ctx } = t;
 await t.open(p, 'index.html'); await p.evaluate(() => localStorage.clear());

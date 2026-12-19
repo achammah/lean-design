@@ -1,0 +1,28 @@
+/* The address of a site on the first page, beside the picture drop. The field is the page's own .field, the button its .pill. */
+.hero7 .place .site { display: grid; gap: 8px; width: min(460px, 100%); margin-top: 8px; }
+.site .siteRow { display: flex; gap: 8px; }
+.site .siteRow .field { height: 44px; padding: 0 20px; border-radius: 99px; min-width: 0; flex: 1; }
+.site .siteSay { max-width: none; min-height: 22px; margin: 0; color: var(--text-soft); font-size: 14px; text-align: center; }
+.site.busy .field { opacity: .6; }
+.over .hero7 .place .site { visibility: hidden; }
+@media (max-width: 900px) { .hero7 .place .site { width: 100%; } }
+
+/* The wait: a browser window takes the centre, placeholder blocks fill from top to bottom, one line and a thin bar say the real step. */
+.hero7 .place { transition: opacity .35s var(--out); }
+.hero7.fetching .place { opacity: 0; pointer-events: none; }
+.fetch { position: absolute; left: 50%; top: 50%; translate: -50% -50%; z-index: 7; width: min(720px, 100vw - 32px); display: grid; justify-items: center; gap: 12px; animation: fetchIn .45s var(--out) both; }
+.fwin { width: 100%; border-radius: var(--r3); background: var(--raise); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; }
+.fbar { display: flex; align-items: center; gap: 6px; height: 40px; padding: 0 16px; background: var(--raise-more); }
+.fbar > i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); flex: none; }
+.faddr { margin-left: 12px; flex: 1; min-width: 0; height: 24px; line-height: 24px; padding: 0 14px; border-radius: 99px; background: var(--raise); color: var(--text-soft); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fbody { position: relative; height: min(52vh, 380px); overflow: hidden; }
+.fpage { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 14px; padding: 24px; transition: opacity .3s; }
+.fpage > i { display: block; width: var(--w); height: var(--h); min-height: 12px; border-radius: 8px; background: var(--raise-more); transform-origin: left; animation: fill .7s var(--out) var(--d) both; }
+.fshot { display: block; width: 100%; height: auto; }
+.fline { width: 100%; margin: 0; text-align: center; color: var(--text-soft); font-size: 14px; }
+.ftrack { width: min(320px, 100%); height: 3px; border-radius: 99px; background: var(--raise-more); overflow: hidden; }
+.ftrack b { display: block; height: 100%; width: 0; background: var(--light); transition: width .5s var(--out); }
+.fcancel { height: 32px; padding: 0 16px; font-size: 13px; }
+@keyframes fetchIn { from { opacity: 0; scale: .96; } }
+@keyframes fill { from { transform: scaleX(0); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .fetch, .fpage > i { animation: none; } .ftrack b, .hero7 .place { transition: none; } }

@@ -1,0 +1,8 @@
+fastapi>=0.115
+uvicorn>=0.30
+python-multipart>=0.0.9
+pillow>=10.3
+mcp>=1.9,<2
+playwright==1.63.0
+PyJWT>=2.8
+cryptography>=42

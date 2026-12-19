@@ -1,4 +1,4 @@
-// Functionality defect 4: Remove shows "Note removed" with an Undo button that restores the note.
+// Remove shows "Note removed" with an Undo button that restores the note.
 import { start } from './lib.mjs';
 const t = await start('f4-undo'); const { page: p, check } = t;
 await t.open(p, 'index.html'); await p.evaluate(() => localStorage.clear()); await t.open(p, 'index.html');

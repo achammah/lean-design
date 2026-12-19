@@ -30,6 +30,7 @@ import DesignRules.Lib.ShowcasePages
 import DesignRules.Lib.LayoutChoice
 import DesignRules.Lib.AssistantAndGeneratedContent
 import DesignRules.Lib.Diagrams
+import DesignRules.Lib.ComponentLayout
 
 namespace DesignRules
 
@@ -65,7 +66,8 @@ def docs : List Doc := [
   Lib.ShowcasePages.doc,
   Lib.LayoutChoice.doc,
   Lib.AssistantAndGeneratedContent.doc,
-  Lib.Diagrams.doc
+  Lib.Diagrams.doc,
+  Lib.ComponentLayout.doc
 ]
 
 /-- Every rule of the library, in the order of the files. -/

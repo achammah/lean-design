@@ -1,0 +1,3007 @@
+{
+"accentColorsPerScreen": {
+"part": "screen",
+"measure": "accent colours on a screen",
+"derived": true
+},
+"accentStateAreaShare": {
+"part": "screen",
+"measure": "area share in accent colour",
+"derived": true
+},
+"accretionOwners": {
+"part": "screen",
+"measure": "owners adding to a screen",
+"derived": true
+},
+"accretionTimePeriods": {
+"part": null,
+"measure": "periods of added clutter",
+"derived": true
+},
+"activeVoiceShare": {
+"part": null,
+"measure": "share of active sentences",
+"derived": true
+},
+"actsWrittenOutPerBlock": {
+"part": "block",
+"measure": "acts written out in a block",
+"derived": true
+},
+"adjacentStepMin": {
+"part": null,
+"measure": "smallest gap between steps",
+"derived": true
+},
+"adjacentTargetGap": {
+"part": "control",
+"measure": "space between two controls",
+"derived": true
+},
+"affirmativeClickRate": {
+"part": null,
+"measure": "yes rate of a question",
+"derived": true
+},
+"ampersandLabelLength": {
+"part": "label",
+"measure": "label length allowing an ampersand",
+"derived": true
+},
+"anchorVisibleShare": {
+"part": null,
+"measure": "visible share of the item",
+"derived": true
+},
+"animationFrameRate": {
+"part": null,
+"measure": "lowest smooth frame rate",
+"derived": true
+},
+"animationFrameTime": {
+"part": null,
+"measure": "time of one frame",
+"derived": true
+},
+"annotationWords": {
+"part": "chart",
+"measure": "words in a chart note",
+"derived": true
+},
+"appShellWidth": {
+"part": "window",
+"measure": "width the app frame fills",
+"derived": true
+},
+"arabicLineHeight": {
+"part": "heading",
+"measure": "line spacing of arabic text",
+"derived": true
+},
+"areaChartFill": {
+"part": "chart",
+"measure": "area chart fill strength",
+"derived": true
+},
+"areaFillAlpha": {
+"part": "chart",
+"measure": "strength of an area fill",
+"derived": true
+},
+"arrivalTintFade": {
+"part": "row",
+"measure": "fade of a new row",
+"derived": true
+},
+"auditedTopTasks": {
+"part": null,
+"measure": "main tasks counted in taps",
+"derived": true
+},
+"autoMotionDuration": {
+"part": null,
+"measure": "moving time needing a pause",
+"derived": true
+},
+"avoidableExciseCount": {
+"part": "target",
+"measure": "avoidable chores on screen",
+"derived": true
+},
+"barCapHeight": {
+"part": "bar",
+"measure": "height of a bar cap",
+"derived": true
+},
+"beautyEaseCorrelation": {
+"part": "link",
+"measure": "link of beauty to ease",
+"derived": true
+},
+"blankInterval": {
+"part": "screen",
+"measure": "longest blank screen",
+"derived": true
+},
+"blankTextDelay": {
+"part": "text",
+"measure": "time text may stay blank",
+"derived": true
+},
+"bodyLineHeight": {
+"part": "text",
+"measure": "usual body line spacing",
+"derived": true
+},
+"bodyLineHeightBand": {
+"part": "text",
+"measure": "body line spacing, normal width",
+"derived": true
+},
+"bodyLineHeightFloor": {
+"part": "text",
+"measure": "tightest body line spacing",
+"derived": true
+},
+"bodyTextSize": {
+"part": "text",
+"measure": "smallest body text",
+"derived": true
+},
+"bodyTextSizePt": {
+"part": "text",
+"measure": "smallest body text in points",
+"derived": true
+},
+"boldLargeTextSizePt": {
+"part": "text",
+"measure": "size of large bold text",
+"derived": true
+},
+"borderLightnessStep": {
+"part": null,
+"measure": "darkening of a border",
+"derived": true
+},
+"borderWidthFix": {
+"part": null,
+"measure": "border widening to gain weight",
+"derived": true
+},
+"boundedAxisRange": {
+"part": null,
+"measure": "range of a rate axis",
+"derived": true
+},
+"brightnessMaxHueAngles": {
+"part": null,
+"measure": "hues that look brightest",
+"derived": true
+},
+"browserZoomLevel": {
+"part": "control",
+"measure": "zoom that must still work",
+"derived": true
+},
+"budgetFieldPercentile": {
+"part": null,
+"measure": "share of real visits read",
+"derived": true
+},
+"budgetLabLoads": {
+"part": null,
+"measure": "test loads per timing",
+"derived": true
+},
+"bulkUndoEntries": {
+"part": null,
+"measure": "undo steps per bulk change",
+"derived": true
+},
+"bulletGraphRanges": {
+"part": "target",
+"measure": "grey bands behind target",
+"derived": true
+},
+"buriedItemPositionRange": {
+"part": "list",
+"measure": "buried places in a list",
+"derived": true
+},
+"buttonHeightScale": {
+"part": "button",
+"measure": "allowed button heights",
+"derived": true
+},
+"buttonLabelWords": {
+"part": "button",
+"measure": "words on a button",
+"derived": true
+},
+"cancelEffectDelay": {
+"part": null,
+"measure": "time for cancel to act",
+"derived": true
+},
+"cancelableOperationDuration": {
+"part": null,
+"measure": "task length needing cancel",
+"derived": true
+},
+"canvasPixelRatio": {
+"part": null,
+"measure": "sharpness of canvas effects",
+"derived": true
+},
+"cardBodyLengthSpread": {
+"part": "card",
+"measure": "spread of card text lengths",
+"derived": true
+},
+"cardPadding": {
+"part": "card",
+"measure": "padding of a card",
+"derived": true
+},
+"cardPaddingSpacious": {
+"part": "card",
+"measure": "padding of a card, roomy",
+"derived": true
+},
+"categoricalSeriesThreshold": {
+"part": "chart",
+"measure": "coloured series needing two signs",
+"derived": true
+},
+"categoryHueCount": {
+"part": "screen",
+"measure": "hues for categories",
+"derived": true
+},
+"centeredBlockLines": {
+"part": "text",
+"measure": "lines in centred text",
+"derived": true
+},
+"centeredBlockWidthShare": {
+"part": "text",
+"measure": "centred block width share",
+"derived": true
+},
+"centeredHeadlineLines": {
+"part": null,
+"measure": "lines in a centred headline",
+"derived": true
+},
+"chartAnnotations": {
+"part": "chart",
+"measure": "notes on one chart",
+"derived": true
+},
+"chartColourRoles": {
+"part": "chart",
+"measure": "colour jobs in a chart",
+"derived": true
+},
+"chartLineWidth": {
+"part": "chart",
+"measure": "thickness of a chart line",
+"derived": true
+},
+"chromaticHuesPerScreen": {
+"part": "screen",
+"measure": "colour hues on one screen",
+"derived": true
+},
+"chunkEntranceBlur": {
+"part": null,
+"measure": "blur at block start",
+"derived": true
+},
+"chunkEntranceDuration": {
+"part": null,
+"measure": "time of a block entering",
+"derived": true
+},
+"chunkEntranceRise": {
+"part": "text",
+"measure": "rise of a text block",
+"derived": true
+},
+"chunkStaggerStep": {
+"part": "text",
+"measure": "delay between text blocks",
+"derived": true
+},
+"cjkBodyLineHeight": {
+"part": "text",
+"measure": "asian body line spacing",
+"derived": true
+},
+"cjkHeadingWeight": {
+"part": "heading",
+"measure": "heading weight in asian scripts",
+"derived": true
+},
+"cjkWeightCount": {
+"part": "screen",
+"measure": "weights in asian scripts",
+"derived": true
+},
+"clicksToHome": {
+"part": "screen",
+"measure": "clicks back to home",
+"derived": true
+},
+"collapsedNavCheckWidths": {
+"part": "table",
+"measure": "tablet widths checked",
+"derived": true
+},
+"colourFieldBlobBlur": {
+"part": "field",
+"measure": "blur of colour blobs",
+"derived": true
+},
+"colourFieldBlobCount": {
+"part": "field",
+"measure": "blurred colour patches",
+"derived": true
+},
+"colourFieldBlur": {
+"part": "field",
+"measure": "softness of a colour patch",
+"derived": true
+},
+"colourFieldReach": {
+"part": "field",
+"measure": "reach of a colour field",
+"derived": true
+},
+"compactBodySize": {
+"part": "text",
+"measure": "smallest phone body text",
+"derived": true
+},
+"compactMetaFloor": {
+"part": "text",
+"measure": "smallest phone note text",
+"derived": true
+},
+"compactMetaWeight": {
+"part": "text",
+"measure": "weight of small phone notes",
+"derived": true
+},
+"competingNearEqualElements": {
+"part": "button",
+"measure": "rival buttons that clutter",
+"derived": true
+},
+"componentNaturalWidth": {
+"part": null,
+"measure": "natural width of a component",
+"derived": true
+},
+"componentVariantCount": {
+"part": null,
+"measure": "looks of one component",
+"derived": true
+},
+"componentsReadingPrimitiveColour": {
+"part": "screen",
+"measure": "parts reading raw colours",
+"derived": true
+},
+"consequentialItemPosition": {
+"part": "list",
+"measure": "place of the risky item",
+"derived": true
+},
+"contentColumnsDesktop": {
+"part": "menu",
+"measure": "content columns on a desktop",
+"derived": true
+},
+"contentColumnsPhone": {
+"part": null,
+"measure": "content columns on a phone",
+"derived": true
+},
+"contentColumnsTablet": {
+"part": "table",
+"measure": "content columns on a tablet",
+"derived": true
+},
+"contrastFrames": {
+"part": null,
+"measure": "not-this-but-that phrases",
+"derived": true
+},
+"contrastGapActiveVsInactive": {
+"part": null,
+"measure": "chosen item contrast gap",
+"derived": true
+},
+"controlInnerNudge": {
+"part": "control",
+"measure": "nudge allowed inside a control",
+"derived": true
+},
+"criticalFontsWithoutPreload": {
+"part": "text",
+"measure": "key fonts not preloaded",
+"derived": true
+},
+"criticalItemMidEndOffset": {
+"part": null,
+"measure": "last lost place from end",
+"derived": true
+},
+"criticalItemMidStart": {
+"part": "list",
+"measure": "first lost list place",
+"derived": true
+},
+"crossFadeOpacitySum": {
+"part": null,
+"measure": "total opacity in a fade",
+"derived": true
+},
+"cumulativeLayoutShift": {
+"part": "page",
+"measure": "page shifting allowed",
+"derived": true
+},
+"cutoutClipPathPoints": {
+"part": null,
+"measure": "points of a cut-out shape",
+"derived": true
+},
+"dailyStepSpan": {
+"part": "chart",
+"measure": "span drawn day by day",
+"derived": true
+},
+"dailyUseCount": {
+"part": "screen",
+"measure": "daily uses meaning routine",
+"derived": true
+},
+"dataTransitionDuration": {
+"part": null,
+"measure": "length of a data change",
+"derived": true
+},
+"defaultMainHueBand": {
+"part": "screen",
+"measure": "default violet range",
+"derived": true
+},
+"denseSpacingBand": {
+"part": "screen",
+"measure": "gap range, tight screen",
+"derived": true
+},
+"depthCuesPerControl": {
+"part": "control",
+"measure": "depth marks on a control",
+"derived": true
+},
+"depthCuesPerPanel": {
+"part": "card",
+"measure": "depth marks on a panel",
+"derived": true
+},
+"diagramLabelWords": {
+"part": "label",
+"measure": "words in a diagram label",
+"derived": true
+},
+"diagramNodeCount": {
+"part": null,
+"measure": "boxes in a diagram",
+"derived": true
+},
+"diagramSpokeCount": {
+"part": null,
+"measure": "lines from one diagram box",
+"derived": true
+},
+"dialogActionableOptions": {
+"part": "dialog",
+"measure": "actions beyond ok",
+"derived": true
+},
+"differentiatorsPerRow": {
+"part": "row",
+"measure": "visual marks on each row",
+"derived": true
+},
+"differingVisualChannelsConfirmButtons": {
+"part": "button",
+"measure": "ways confirm buttons differ",
+"derived": true
+},
+"disabledControlOpacity": {
+"part": "control",
+"measure": "strength of a disabled control",
+"derived": true
+},
+"displayTextSize": {
+"part": "text",
+"measure": "size of display text",
+"derived": true
+},
+"displayTextSizePhone": {
+"part": "text",
+"measure": "smallest phone display text",
+"derived": true
+},
+"distinctSpacingValueCount": {
+"part": null,
+"measure": "different spacing values allowed",
+"derived": true
+},
+"dominantColourAreaShare": {
+"part": "screen",
+"measure": "area of the bold colour",
+"derived": true
+},
+"dragDirectionLockDistance": {
+"part": null,
+"measure": "travel before a drag turns",
+"derived": true
+},
+"drawerTravelShare": {
+"part": "panel",
+"measure": "travel of a drawer",
+"derived": true
+},
+"dropdownMove": {
+"part": null,
+"measure": "move of a dropdown opening",
+"derived": true
+},
+"edgeBleedMin": {
+"part": null,
+"measure": "room kept around a picture",
+"derived": true
+},
+"edgeCaseStrings": {
+"part": "field",
+"measure": "odd inputs tried per field",
+"derived": true
+},
+"emphasizedElementShare": {
+"part": null,
+"measure": "share of items that dilute",
+"derived": true
+},
+"emptyAreaShareOfWindow": {
+"part": "screen",
+"measure": "empty share of the window",
+"derived": true
+},
+"emptyBandHeightShare": {
+"part": "page",
+"measure": "first screen empty band",
+"derived": true
+},
+"entityHueCount": {
+"part": "screen",
+"measure": "hues for kinds of thing",
+"derived": true
+},
+"entranceRise": {
+"part": null,
+"measure": "rise of the load entrance",
+"derived": true
+},
+"entranceStartScale": {
+"part": null,
+"measure": "smallest size at entrance",
+"derived": true
+},
+"equalTreatmentCollisions": {
+"part": "screen",
+"measure": "unequal items that look equal",
+"derived": true
+},
+"equalWeightLabelValueFields": {
+"part": "label",
+"measure": "label and value lines",
+"derived": true
+},
+"errorDialogChecklistParts": {
+"part": "dialog",
+"measure": "parts of an error message",
+"derived": true
+},
+"errorDialogChecklistPartsMet": {
+"part": null,
+"measure": "parts an error message holds",
+"derived": true
+},
+"errorDialogsAutoCorrectable": {
+"part": "dialog",
+"measure": "dialogs the system could avoid",
+"derived": true
+},
+"exceptionalValueEncodingChannels": {
+"part": null,
+"measure": "cues on the odd value",
+"derived": true
+},
+"exitBlur": {
+"part": null,
+"measure": "blur of a small exit",
+"derived": true
+},
+"exitDurationReduction": {
+"part": null,
+"measure": "speed gain of an exit",
+"derived": true
+},
+"exitRecipeDuration": {
+"part": null,
+"measure": "length of a small exit",
+"derived": true
+},
+"exitRecipeEnterDuration": {
+"part": null,
+"measure": "length of the matching entrance",
+"derived": true
+},
+"exitUpwardMove": {
+"part": null,
+"measure": "lift of a small exit",
+"derived": true
+},
+"explicitConfirmationSteps": {
+"part": null,
+"measure": "steps before a grave act",
+"derived": true
+},
+"extractedMovesPerReference": {
+"part": null,
+"measure": "moves taken from a reference",
+"derived": true
+},
+"facetOptionSetSize": {
+"part": null,
+"measure": "options that need a filter",
+"derived": true
+},
+"fadeSubjectClearance": {
+"part": null,
+"measure": "distance from a fade end",
+"derived": true
+},
+"faqQuestionLength": {
+"part": null,
+"measure": "length of a help question",
+"derived": true
+},
+"faultAttributingTokens": {
+"part": null,
+"measure": "blaming words in errors",
+"derived": true
+},
+"featureRichMenuItems": {
+"part": "menu",
+"measure": "items of a rich menu",
+"derived": true
+},
+"feedbackTierCount": {
+"part": null,
+"measure": "levels of feedback",
+"derived": true
+},
+"fieldFocusRingWidth": {
+"part": "field",
+"measure": "soft ring around a field",
+"derived": true
+},
+"figureGroundCues": {
+"part": "list",
+"measure": "front-from-back cues",
+"derived": true
+},
+"figureGroundCuesSatisfied": {
+"part": null,
+"measure": "cues the main content needs",
+"derived": true
+},
+"filterCombinedConditions": {
+"part": null,
+"measure": "conditions in one filter",
+"derived": true
+},
+"filterCriteriaMet": {
+"part": null,
+"measure": "checks a full filter passes",
+"derived": true
+},
+"filterQualityCriteria": {
+"part": "list",
+"measure": "checks of a good filter",
+"derived": true
+},
+"firstActionNameTime": {
+"part": null,
+"measure": "time to find first action",
+"derived": true
+},
+"firstImpressionTime": {
+"part": "form",
+"measure": "time to a first impression",
+"derived": true
+},
+"firstScreenViewport": {
+"part": "page",
+"measure": "window of the first screen",
+"derived": true
+},
+"flickDismissVelocity": {
+"part": null,
+"measure": "speed of a dismissing flick",
+"derived": true
+},
+"flowSteps": {
+"part": "chart",
+"measure": "steps in a flow chart",
+"derived": true
+},
+"focalPointsOutsideReadingPath": {
+"part": null,
+"measure": "strong points off the path",
+"derived": true
+},
+"focusRingOffset": {
+"part": "control",
+"measure": "gap before the focus ring",
+"derived": true
+},
+"focusRingWidth": {
+"part": null,
+"measure": "focus ring thickness",
+"derived": true
+},
+"foldCutMin": {
+"part": "screen",
+"measure": "cut depth at the fold",
+"derived": true
+},
+"fontFileCount": {
+"part": "text",
+"measure": "font files on a page",
+"derived": true
+},
+"fontSizeRatioOnComponent": {
+"part": "text",
+"measure": "largest against smallest text",
+"derived": true
+},
+"fontWeightCount": {
+"part": "text",
+"measure": "weights each with a job",
+"derived": true
+},
+"fontWeightCountForLever": {
+"part": "text",
+"measure": "weights that set text apart",
+"derived": true
+},
+"fontWeightCountOnComponent": {
+"part": "card",
+"measure": "weights on one card",
+"derived": true
+},
+"fontWeights": {
+"part": "text",
+"measure": "weights in a four-level set",
+"derived": true
+},
+"fontWeightsHeavySetting": {
+"part": "heading",
+"measure": "weights of the heavy look",
+"derived": true
+},
+"fontWeightsLightSetting": {
+"part": "text",
+"measure": "weights of the light look",
+"derived": true
+},
+"footBarPlaces": {
+"part": "bar",
+"measure": "places in the foot bar",
+"derived": true
+},
+"formPageWidthCap": {
+"part": "page",
+"measure": "form page width cap",
+"derived": true
+},
+"formatVariantsAccepted": {
+"part": "field",
+"measure": "ways a field accepts input",
+"derived": true
+},
+"formatsPerDatum": {
+"part": "form",
+"measure": "writings of one value",
+"derived": true
+},
+"frequentActionTaps": {
+"part": "control",
+"measure": "taps to a frequent control",
+"derived": true
+},
+"frequentMotionDuration": {
+"part": null,
+"measure": "longest move on routine acts",
+"derived": true
+},
+"frequentTasksRequiringModal": {
+"part": "dialog",
+"measure": "frequent tasks in a dialog",
+"derived": true
+},
+"glanceAnswerTime": {
+"part": "screen",
+"measure": "seconds to read the status",
+"derived": true
+},
+"glassBackdropBlur": {
+"part": "card",
+"measure": "blur behind a frosted card",
+"derived": true
+},
+"glassFillDark": {
+"part": "card",
+"measure": "frosted card fill, dark",
+"derived": true
+},
+"glassFillLight": {
+"part": "card",
+"measure": "frosted card fill, light",
+"derived": true
+},
+"globalControlEdgeMargin": {
+"part": "control",
+"measure": "gap to the screen edge",
+"derived": true
+},
+"globalControlEdgeSides": {
+"part": "control",
+"measure": "screen sides touched",
+"derived": true
+},
+"gradeLevelTolerance": {
+"part": null,
+"measure": "reading level tolerance",
+"derived": true
+},
+"gradientHueSpan": {
+"part": "screen",
+"measure": "colour spread of a gradient",
+"derived": true
+},
+"gradientSurfacesPerScreen": {
+"part": "screen",
+"measure": "gradients on one screen",
+"derived": true
+},
+"greyHueCool": {
+"part": null,
+"measure": "hue of a cool grey",
+"derived": true
+},
+"greyHueWarm": {
+"part": null,
+"measure": "hue of a warm grey",
+"derived": true
+},
+"greySaturation": {
+"part": null,
+"measure": "banned grey saturation",
+"derived": true
+},
+"greySaturationBand": {
+"part": null,
+"measure": "tint strength of a grey",
+"derived": true
+},
+"greyShadeCount": {
+"part": "screen",
+"measure": "greys in a full set",
+"derived": true
+},
+"greyShadeCountForLever": {
+"part": "text",
+"measure": "greys that set text apart",
+"derived": true
+},
+"greyShadeCountOnComponent": {
+"part": "card",
+"measure": "grey shades on one card",
+"derived": true
+},
+"gridEdgeXValues": {
+"part": "page",
+"measure": "left edges of the blocks",
+"derived": true
+},
+"groupCueItemCount": {
+"part": null,
+"measure": "items that need grouping",
+"derived": true
+},
+"groupGapRatio": {
+"part": null,
+"measure": "group gap against item gap",
+"derived": true
+},
+"groupingCuesPerParent": {
+"part": null,
+"measure": "visible group markers",
+"derived": true
+},
+"guardedExclamations": {
+"part": "form",
+"measure": "exclamations on serious messages",
+"derived": true
+},
+"guidanceExamples": {
+"part": null,
+"measure": "hints with an example",
+"derived": true
+},
+"headingLevelRatio": {
+"part": "heading",
+"measure": "size jump between heading levels",
+"derived": true
+},
+"headingLevelStepDown": {
+"part": "heading",
+"measure": "heading level jump allowed",
+"derived": true
+},
+"headingRatioBreakpoint": {
+"part": "heading",
+"measure": "window width for wide jump",
+"derived": true
+},
+"headingToContentGap": {
+"part": "heading",
+"measure": "space under a heading, roomy",
+"derived": true
+},
+"headlineBodyRatio": {
+"part": null,
+"measure": "desktop headline to body size",
+"derived": true
+},
+"headlineComparisonWords": {
+"part": null,
+"measure": "words in a figure comparison",
+"derived": true
+},
+"headlineLineHeight": {
+"part": null,
+"measure": "line spacing of large headlines",
+"derived": true
+},
+"headlineSizeThreshold": {
+"part": "text",
+"measure": "size where a headline starts",
+"derived": true
+},
+"headlineWinningChannels": {
+"part": null,
+"measure": "cues on the main figure",
+"derived": true
+},
+"hebrewLineHeight": {
+"part": "heading",
+"measure": "line spacing of hebrew text",
+"derived": true
+},
+"heroFigureToBodyRatio": {
+"part": "text",
+"measure": "hero figure against body text",
+"derived": true
+},
+"heroHeadlineLineHeight": {
+"part": null,
+"measure": "hero headline line spacing",
+"derived": true
+},
+"heroHeadlineSize": {
+"part": "page",
+"measure": "hero headline size on desktop",
+"derived": true
+},
+"heroHeadlineSizePhone": {
+"part": "page",
+"measure": "hero headline, phone size",
+"derived": true
+},
+"heroNamingSeconds": {
+"part": null,
+"measure": "time to name the product",
+"derived": true
+},
+"heroTextCentreOffset": {
+"part": "text",
+"measure": "hero text off centre",
+"derived": true
+},
+"highPriorityImageCount": {
+"part": "image",
+"measure": "images loaded first",
+"derived": true
+},
+"hintSizeGap": {
+"part": "label",
+"measure": "hint smaller than its label",
+"derived": true
+},
+"hitAreaSize": {
+"part": "target",
+"measure": "touch target size",
+"derived": true
+},
+"holdSnapBackDuration": {
+"part": null,
+"measure": "hold snap back time",
+"derived": true
+},
+"holdToConfirmDuration": {
+"part": null,
+"measure": "time to fill a hold",
+"derived": true
+},
+"hoverMovement": {
+"part": null,
+"measure": "move on hover",
+"derived": true
+},
+"hoverPhotoZoom": {
+"part": "link",
+"measure": "photo zoom on hover",
+"derived": true
+},
+"hueDistanceOfAStatusFromTheAccent": {
+"part": "screen",
+"measure": "hue distance from accent",
+"derived": true
+},
+"hueMergeAngle": {
+"part": "screen",
+"measure": "hue distance of one colour",
+"derived": true
+},
+"hueNamedSemanticTokens": {
+"part": "screen",
+"measure": "role names holding a hue",
+"derived": true
+},
+"hueRotationDegrees": {
+"part": null,
+"measure": "hue turn per shade",
+"derived": true
+},
+"huesPerCategoricalDimension": {
+"part": null,
+"measure": "hues before grouping blurs",
+"derived": true
+},
+"iconNativeGrid": {
+"part": "icon",
+"measure": "native icon sizes",
+"derived": true
+},
+"iconRenderedSizeSet": {
+"part": "icon",
+"measure": "icon sizes in a set",
+"derived": true
+},
+"iconSidePaddingReduction": {
+"part": "control",
+"measure": "padding cut on icon side",
+"derived": true
+},
+"iconSizeBesideBodyText": {
+"part": "icon",
+"measure": "icon size beside body text",
+"derived": true
+},
+"iconSizeBesideHeadingText": {
+"part": "heading",
+"measure": "icon size beside a heading",
+"derived": true
+},
+"iconSizeBesideSubheadText": {
+"part": "icon",
+"measure": "icon size beside a subhead",
+"derived": true
+},
+"iconSizeToFontSizeRatio": {
+"part": "icon",
+"measure": "icon size against its text",
+"derived": true
+},
+"iconStrokeBesideBoldText": {
+"part": "icon",
+"measure": "icon line beside bold text",
+"derived": true
+},
+"iconStrokeBesideMediumText": {
+"part": "icon",
+"measure": "icon line beside medium text",
+"derived": true
+},
+"iconStrokeBesideRegularText": {
+"part": "icon",
+"measure": "icon line beside normal text",
+"derived": true
+},
+"iconStrokeSetting": {
+"part": "icon",
+"measure": "line width of icons",
+"derived": true
+},
+"iconUpscaleFactor": {
+"part": "icon",
+"measure": "enlargement that blurs icons",
+"derived": true
+},
+"identicalTreatmentDataPoints": {
+"part": null,
+"measure": "facts that look identical",
+"derived": true
+},
+"imageEdgeChannelDelta": {
+"part": "image",
+"measure": "colour step at picture edge",
+"derived": true
+},
+"imageEncodeQuality": {
+"part": "image",
+"measure": "quality of shipped images",
+"derived": true
+},
+"imageFadeDuration": {
+"part": "image",
+"measure": "fade of a loaded image",
+"derived": true
+},
+"imageFileSize": {
+"part": "image",
+"measure": "size of the top picture",
+"derived": true
+},
+"imageFileToBoxRatio": {
+"part": "image",
+"measure": "image size against shown size",
+"derived": true
+},
+"imageOpacity": {
+"part": "image",
+"measure": "faintest allowed picture",
+"derived": true
+},
+"imageWashAlpha": {
+"part": "image",
+"measure": "picture wash strength",
+"derived": true
+},
+"indicatorRequiredLatency": {
+"part": null,
+"measure": "wait that needs an indicator",
+"derived": true
+},
+"initialEqualWeightOptions": {
+"part": null,
+"measure": "choices on a first view",
+"derived": true
+},
+"inkColor": {
+"part": "text",
+"measure": "banned text colour",
+"derived": true
+},
+"instantLatency": {
+"part": null,
+"measure": "wait that feels instant",
+"derived": true
+},
+"instructionSentences": {
+"part": null,
+"measure": "sentences in an instruction",
+"derived": true
+},
+"instructionWordReduction": {
+"part": null,
+"measure": "words cut from instructions",
+"derived": true
+},
+"interactionToNextPaint": {
+"part": null,
+"measure": "time to react to press",
+"derived": true
+},
+"interactiveAckLatency": {
+"part": null,
+"measure": "time to first reaction",
+"derived": true
+},
+"internalConceptLeaks": {
+"part": "screen",
+"measure": "system words on screen",
+"derived": true
+},
+"keyboardReviewWidth": {
+"part": "window",
+"measure": "window widths for key tests",
+"derived": true
+},
+"keycapRadius": {
+"part": null,
+"measure": "corner of a key cap",
+"derived": true
+},
+"labelCentreOffset": {
+"part": "control",
+"measure": "label off the control middle",
+"derived": true
+},
+"labelEdgeSampleRows": {
+"part": "label",
+"measure": "rows read for label edge",
+"derived": true
+},
+"labelEdgeSpread": {
+"part": "label",
+"measure": "drift of the label edge",
+"derived": true
+},
+"labelToBodyRatio": {
+"part": "label",
+"measure": "label size against body text",
+"derived": true
+},
+"largeTextSizePt": {
+"part": "text",
+"measure": "size of large text",
+"derived": true
+},
+"largeTextThresholdPx": {
+"part": "text",
+"measure": "size of small text",
+"derived": true
+},
+"largestContentfulPaint": {
+"part": null,
+"measure": "time to main content",
+"derived": true
+},
+"largestTextToBodyRatio": {
+"part": "text",
+"measure": "biggest text against body text",
+"derived": true
+},
+"latencyPercentile": {
+"part": null,
+"measure": "share of presses measured",
+"derived": true
+},
+"laterStepControlsEarly": {
+"part": "control",
+"measure": "late controls shown early",
+"derived": true
+},
+"laterStepStart": {
+"part": null,
+"measure": "first step counted as late",
+"derived": true
+},
+"layoutShift": {
+"part": "page",
+"measure": "page jump while loading",
+"derived": true
+},
+"leadChartAreaMargin": {
+"part": "chart",
+"measure": "lead of the largest chart",
+"derived": true
+},
+"leadingOverSize": {
+"part": "text",
+"measure": "line spacing over text size",
+"derived": true
+},
+"legendRoundTrips": {
+"part": null,
+"measure": "trips to the key",
+"derived": true
+},
+"letterSpacingOfLargeHeading": {
+"part": "heading",
+"measure": "tightening of large headings",
+"derived": true
+},
+"letterSpacingOfSpacedCapitals": {
+"part": null,
+"measure": "spacing of small capitals",
+"derived": true
+},
+"letterSpacingTightestLimit": {
+"part": "text",
+"measure": "tightest letter spacing",
+"derived": true
+},
+"leversDifferingPerUnequalPair": {
+"part": null,
+"measure": "ways two levels must differ",
+"derived": true
+},
+"lightAccentWeightRoles": {
+"part": "screen",
+"measure": "roles taking the extra weight",
+"derived": true
+},
+"lightWeightMinSize": {
+"part": "text",
+"measure": "smallest size for light text",
+"derived": true
+},
+"lightnessMidpoint": {
+"part": "screen",
+"measure": "lightness to start adding colour",
+"derived": true
+},
+"likeItemsInNamedSet": {
+"part": null,
+"measure": "set size needing unique names",
+"derived": true
+},
+"likeItemsSharingOneName": {
+"part": null,
+"measure": "items sharing one name",
+"derived": true
+},
+"lineLength": {
+"part": "text",
+"measure": "characters per text line",
+"derived": true
+},
+"listItemsForPositionRule": {
+"part": "list",
+"measure": "long list for position rule",
+"derived": true
+},
+"listItemsNeedingDifferentiator": {
+"part": "row",
+"measure": "list length needing row marks",
+"derived": true
+},
+"listRowCollapseDuration": {
+"part": "row",
+"measure": "length of a row leaving",
+"derived": true
+},
+"listRowEnterDuration": {
+"part": "row",
+"measure": "length of a row entering",
+"derived": true
+},
+"listRowSlide": {
+"part": "row",
+"measure": "slide of a new row",
+"derived": true
+},
+"listStaggerStep": {
+"part": "list",
+"measure": "delay per list item",
+"derived": true
+},
+"loadEntrances": {
+"part": "page",
+"measure": "entrances when a page loads",
+"derived": true
+},
+"locationIndicatorChannels": {
+"part": null,
+"measure": "cues for the current place",
+"derived": true
+},
+"lockBorrowedDetails": {
+"part": null,
+"measure": "details borrowed from a reference",
+"derived": true
+},
+"lockTraitsKept": {
+"part": null,
+"measure": "traits a look must keep",
+"derived": true
+},
+"longDashes": {
+"part": "text",
+"measure": "long dashes between words",
+"derived": true
+},
+"longListTestRows": {
+"part": "row",
+"measure": "rows in list test",
+"derived": true
+},
+"longWaitLatency": {
+"part": null,
+"measure": "wait needing a full status",
+"derived": true
+},
+"loudLinkCount": {
+"part": "link",
+"measure": "bright links in one view",
+"derived": true
+},
+"mainLandmarksPerPage": {
+"part": "page",
+"measure": "main regions on a page",
+"derived": true
+},
+"mappingTwistAngle": {
+"part": "control",
+"measure": "turn between control and effect",
+"derived": true
+},
+"marginCheckWidth": {
+"part": "window",
+"measure": "window widths for margin checks",
+"derived": true
+},
+"markMeaningReadTime": {
+"part": null,
+"measure": "time to read a mark",
+"derived": true
+},
+"maximalCutRecovery": {
+"part": null,
+"measure": "words won back after cutting",
+"derived": true
+},
+"meaningsPerElement": {
+"part": null,
+"measure": "meanings in one element",
+"derived": true
+},
+"memoryChunkCount": {
+"part": null,
+"measure": "chunks in a long code",
+"derived": true
+},
+"memoryChunkSize": {
+"part": null,
+"measure": "characters in each chunk",
+"derived": true
+},
+"memoryChunkSpan": {
+"part": null,
+"measure": "chunks memory holds",
+"derived": true
+},
+"mergedSeriesFail": {
+"part": null,
+"measure": "series that merge unseen",
+"derived": true
+},
+"meterTickCount": {
+"part": null,
+"measure": "ticks on a meter",
+"derived": true
+},
+"metricComparators": {
+"part": null,
+"measure": "comparisons beside a figure",
+"derived": true
+},
+"missingTextAlternatives": {
+"part": "image",
+"measure": "pictures without a text version",
+"derived": true
+},
+"modalBackdropDim": {
+"part": "dialog",
+"measure": "dim behind a dialog",
+"derived": true
+},
+"modalNestingDepthNested": {
+"part": "dialog",
+"measure": "dialogs opened inside dialogs",
+"derived": true
+},
+"modalStartScale": {
+"part": "dialog",
+"measure": "start size of a dialog",
+"derived": true
+},
+"modalTerminatingButtons": {
+"part": "button",
+"measure": "buttons that end a dialog",
+"derived": true
+},
+"monitorHeadlineFigures": {
+"part": "screen",
+"measure": "figures on a monitoring screen",
+"derived": true
+},
+"monitorViewport": {
+"part": "window",
+"measure": "window for the first view",
+"derived": true
+},
+"motionCaptureRate": {
+"part": null,
+"measure": "capture rate of a movement",
+"derived": true
+},
+"motionDistanceTokens": {
+"part": null,
+"measure": "standard move distances",
+"derived": true
+},
+"motionDurationTokens": {
+"part": null,
+"measure": "standard animation lengths",
+"derived": true
+},
+"motionFramesPerReview": {
+"part": null,
+"measure": "frames checked per movement",
+"derived": true
+},
+"motionReplaySpeed": {
+"part": null,
+"measure": "speed of the slow replay",
+"derived": true
+},
+"mutedColourSaturation": {
+"part": "screen",
+"measure": "strength of a muted colour",
+"derived": true
+},
+"mutedDecimalScale": {
+"part": null,
+"measure": "size of faded decimals",
+"derived": true
+},
+"namedColourRoles": {
+"part": "screen",
+"measure": "named colour jobs, full palette",
+"derived": true
+},
+"namelessControls": {
+"part": "control",
+"measure": "controls without a name",
+"derived": true
+},
+"narrowCheckViewportWidth": {
+"part": "window",
+"measure": "narrow windows checked",
+"derived": true
+},
+"narrowWindowWidth": {
+"part": "window",
+"measure": "widest window counted as narrow",
+"derived": true
+},
+"navComparedDeepLevel": {
+"part": null,
+"measure": "deep level checked",
+"derived": true
+},
+"navItemCountMythFlag": {
+"part": "menu",
+"measure": "menu size cut by habit",
+"derived": true
+},
+"navItemsNeedingGroups": {
+"part": "label",
+"measure": "menu length needing groups",
+"derived": true
+},
+"navLabelCheckWidth": {
+"part": "label",
+"measure": "window width for one-line labels",
+"derived": true
+},
+"navLabelTokenOverlapPct": {
+"part": "label",
+"measure": "shared words, link and title",
+"derived": true
+},
+"navLowerLevelsKeepingSystem": {
+"part": null,
+"measure": "deeper levels to match",
+"derived": true
+},
+"navPagesSampled": {
+"part": "menu",
+"measure": "menu compared across pages",
+"derived": true
+},
+"navReferenceLevel": {
+"part": "menu",
+"measure": "menu level used as model",
+"derived": true
+},
+"navRowGap": {
+"part": "row",
+"measure": "space between menu rows",
+"derived": true
+},
+"navRowHeight": {
+"part": "row",
+"measure": "height of a menu row",
+"derived": true
+},
+"navToHeroGap": {
+"part": null,
+"measure": "space above the hero headline",
+"derived": true
+},
+"nearBlackGroundLightness": {
+"part": null,
+"measure": "lightness of near black",
+"derived": true
+},
+"nearDuplicateGap": {
+"part": null,
+"measure": "gap that makes sizes near-twins",
+"derived": true
+},
+"nearDuplicatePairCount": {
+"part": null,
+"measure": "pairs of almost equal gaps",
+"derived": true
+},
+"nearDuplicateTolerance": {
+"part": null,
+"measure": "closeness of near-equal gaps",
+"derived": true
+},
+"nearEqualSlices": {
+"part": "bar",
+"measure": "equal shares as one bar",
+"derived": true
+},
+"nearMissProperties": {
+"part": null,
+"measure": "near misses to the system",
+"derived": true
+},
+"nearlyTouchingTargetCount": {
+"part": "control",
+"measure": "touching control pairs",
+"derived": true
+},
+"negativeTrackingMinSize": {
+"part": "text",
+"measure": "size where tight letters start",
+"derived": true
+},
+"nestedModalOccurrences": {
+"part": "dialog",
+"measure": "dialogs stacked on dialogs",
+"derived": true
+},
+"nestedRadiusFloor": {
+"part": null,
+"measure": "smallest inner box corner",
+"derived": true
+},
+"nestedRadiusPaddingLimit": {
+"part": null,
+"measure": "padding limit for inner corners",
+"derived": true
+},
+"neutralAreaShare": {
+"part": "screen",
+"measure": "share of screen in grey",
+"derived": true
+},
+"neutralGreyChannelSpread": {
+"part": null,
+"measure": "grey drift on dark ground",
+"derived": true
+},
+"noiseCategoriesPresent": {
+"part": null,
+"measure": "noise kinds forcing a clean-up",
+"derived": true
+},
+"nonHoverDifferentiators": {
+"part": null,
+"measure": "signs of a pressable action",
+"derived": true
+},
+"nonTextContrast": {
+"part": "icon",
+"measure": "contrast of icons and marks",
+"derived": true
+},
+"oklchLightnessOfMidToneFill": {
+"part": "text",
+"measure": "lightness of a colour fill",
+"derived": true
+},
+"openLayerCount": {
+"part": "page",
+"measure": "layers open at once",
+"derived": true
+},
+"oppositeIntentTargetGap": {
+"part": null,
+"measure": "space between opposite actions",
+"derived": true
+},
+"opticalGlyphShift": {
+"part": null,
+"measure": "shift of a pointed symbol",
+"derived": true
+},
+"optimalLineLength": {
+"part": null,
+"measure": "characters in a fast-read line",
+"derived": true
+},
+"orientationDifference": {
+"part": null,
+"measure": "tilt that grabs the eye",
+"derived": true
+},
+"outlierSearchOrder": {
+"part": null,
+"measure": "search effort for odd value",
+"derived": true
+},
+"outlierTableValues": {
+"part": "table",
+"measure": "values needed in one column",
+"derived": true
+},
+"overlayDuration": {
+"part": "dialog",
+"measure": "length of a dialog opening",
+"derived": true
+},
+"overlayEnterDuration": {
+"part": null,
+"measure": "overlay fade-in time",
+"derived": true
+},
+"overlayExitDuration": {
+"part": null,
+"measure": "overlay fade-out time",
+"derived": true
+},
+"overlayStepsWithoutExit": {
+"part": null,
+"measure": "steps with no way out",
+"derived": true
+},
+"paddingReductionProbe": {
+"part": null,
+"measure": "padding cut for a test",
+"derived": true
+},
+"pageEdgePadding": {
+"part": "page",
+"measure": "padding at the page edge",
+"derived": true
+},
+"pageSlideTravel": {
+"part": "page",
+"measure": "distance of a page slide",
+"derived": true
+},
+"pageTitleLines": {
+"part": "page",
+"measure": "lines in the page title",
+"derived": true
+},
+"pageTitleToBodyRatio": {
+"part": "text",
+"measure": "page title against body text",
+"derived": true
+},
+"pageTransferSize": {
+"part": "page",
+"measure": "page download too big",
+"derived": true
+},
+"pagesSharingDocumentTitle": {
+"part": "page",
+"measure": "pages with the same title",
+"derived": true
+},
+"panelPadding": {
+"part": "panel",
+"measure": "padding of a side panel",
+"derived": true
+},
+"paragraphWidth": {
+"part": null,
+"measure": "paragraph width in letters",
+"derived": true
+},
+"parsedScriptSize": {
+"part": null,
+"measure": "script size too big",
+"derived": true
+},
+"parsedStyleSize": {
+"part": null,
+"measure": "style size too big",
+"derived": true
+},
+"partPillHeight": {
+"part": "row",
+"measure": "height of a share pill",
+"derived": true
+},
+"peerCardGroupSize": {
+"part": "card",
+"measure": "cards that form a set",
+"derived": true
+},
+"peerOptionsInSet": {
+"part": null,
+"measure": "options needing a favourite",
+"derived": true
+},
+"percentChangeCap": {
+"part": null,
+"measure": "largest change shown",
+"derived": true
+},
+"persistentUtilityCount": {
+"part": "menu",
+"measure": "always-visible tools in the menu",
+"derived": true
+},
+"personalityAxesConsistent": {
+"part": null,
+"measure": "matching personality axes",
+"derived": true
+},
+"phoneContentScale": {
+"part": null,
+"measure": "shrink factor on a phone",
+"derived": true
+},
+"phoneCropSafeWidth": {
+"part": "screen",
+"measure": "phone photo safe middle",
+"derived": true
+},
+"phoneNavCheckWidth": {
+"part": "row",
+"measure": "phone width checked",
+"derived": true
+},
+"photoBarOpacity": {
+"part": "text",
+"measure": "photo bar darkness",
+"derived": true
+},
+"pieParts": {
+"part": "chart",
+"measure": "slices in a pie",
+"derived": true
+},
+"pinnedOverlayIntersections": {
+"part": null,
+"measure": "overlays covering each other",
+"derived": true
+},
+"pliancyStates": {
+"part": "control",
+"measure": "looks of a pressed control",
+"derived": true
+},
+"popoverDuration": {
+"part": "menu",
+"measure": "length of a menu opening",
+"derived": true
+},
+"popoverStartScale": {
+"part": null,
+"measure": "start size of a popup",
+"derived": true
+},
+"preattentiveVariables": {
+"part": null,
+"measure": "cues that make values pop",
+"derived": true
+},
+"predictedScreenOrdinal": {
+"part": "screen",
+"measure": "screen the reviewer predicts",
+"derived": true
+},
+"pressHoverDuration": {
+"part": null,
+"measure": "length of a press change",
+"derived": true
+},
+"pressScale": {
+"part": "control",
+"measure": "shrink of a pressed control",
+"derived": true
+},
+"pressesToTheSourceOfAClaim": {
+"part": null,
+"measure": "presses to reach a source",
+"derived": true
+},
+"primaryHueCount": {
+"part": "screen",
+"measure": "main hues in a set",
+"derived": true
+},
+"primaryTargetSize": {
+"part": "button",
+"measure": "size of the main buttons",
+"derived": true
+},
+"primaryWeightActionsInPanel": {
+"part": "button",
+"measure": "filled buttons in a panel",
+"derived": true
+},
+"priorityMarkersInSet": {
+"part": null,
+"measure": "markers among equal options",
+"derived": true
+},
+"progressBarLatency": {
+"part": "bar",
+"measure": "waits needing a progress bar",
+"derived": true
+},
+"progressMapFlowSteps": {
+"part": null,
+"measure": "steps needing a progress map",
+"derived": true
+},
+"propositionalDensity": {
+"part": null,
+"measure": "meaning depth of a mark",
+"derived": true
+},
+"proseBodySize": {
+"part": "text",
+"measure": "smallest reading-page text",
+"derived": true
+},
+"radialReferenceSpacing": {
+"part": null,
+"measure": "angle between dial marks",
+"derived": true
+},
+"radialTickIncrement": {
+"part": null,
+"measure": "angle between added ticks",
+"derived": true
+},
+"radiusCardLargeScale": {
+"part": "card",
+"measure": "card corner, large look",
+"derived": true
+},
+"radiusCardMediumScale": {
+"part": "card",
+"measure": "card corner, medium look",
+"derived": true
+},
+"radiusCardSmallScale": {
+"part": "card",
+"measure": "card corner, small look",
+"derived": true
+},
+"radiusControlMediumScale": {
+"part": "control",
+"measure": "control corner, medium look",
+"derived": true
+},
+"radiusControlSmallScale": {
+"part": "control",
+"measure": "control corner, small look",
+"derived": true
+},
+"radiusPanelMediumScale": {
+"part": "panel",
+"measure": "panel corner, medium look",
+"derived": true
+},
+"radiusTagMediumScale": {
+"part": null,
+"measure": "tag corner, medium look",
+"derived": true
+},
+"rangePickerMonthRows": {
+"part": "row",
+"measure": "week rows of a range",
+"derived": true
+},
+"rankTrackHeight": {
+"part": "row",
+"measure": "height of a share line",
+"derived": true
+},
+"rankedListRows": {
+"part": "row",
+"measure": "rows before show more",
+"derived": true
+},
+"rapidInputCount": {
+"part": "field",
+"measure": "repeated presses merged",
+"derived": true
+},
+"rapidSubmitClicks": {
+"part": null,
+"measure": "fast clicks on send",
+"derived": true
+},
+"rareActionTaps": {
+"part": "control",
+"measure": "depth of a rare control",
+"derived": true
+},
+"rareControlUseFrequency": {
+"part": "control",
+"measure": "rare use frequency",
+"derived": true
+},
+"rareControlsAtFullWeight": {
+"part": "control",
+"measure": "rare controls shown loud",
+"derived": true
+},
+"rawColourLiteralsInComponents": {
+"part": "screen",
+"measure": "loose colour codes in parts",
+"derived": true
+},
+"readTextOpacity": {
+"part": "text",
+"measure": "faintest readable text",
+"derived": true
+},
+"readabilitySampleWords": {
+"part": null,
+"measure": "words in a reading test",
+"derived": true
+},
+"readingContrastPercent": {
+"part": "page",
+"measure": "contrast on reading pages",
+"derived": true
+},
+"rebuttalEndedSections": {
+"part": null,
+"measure": "sections ending on a rebuttal",
+"derived": true
+},
+"recalledValues": {
+"part": null,
+"measure": "values to remember",
+"derived": true
+},
+"recurringVisualWords": {
+"part": null,
+"measure": "recurring looks a reviewer names",
+"derived": true
+},
+"redundantEncodingChannels": {
+"part": "screen",
+"measure": "signs when colour is alone",
+"derived": true
+},
+"regionWeightRatio": {
+"part": null,
+"measure": "weight gap between two areas",
+"derived": true
+},
+"registerSwings": {
+"part": "screen",
+"measure": "changes of tone between screens",
+"derived": true
+},
+"rejectedSuggestions": {
+"part": null,
+"measure": "refusals before a hint stops",
+"derived": true
+},
+"relatedPaletteColors": {
+"part": "screen",
+"measure": "colours in a related set",
+"derived": true
+},
+"relativeTimeSpan": {
+"part": null,
+"measure": "age shown as time ago",
+"derived": true
+},
+"removableElementsPerScreen": {
+"part": "target",
+"measure": "elements that could go",
+"derived": true
+},
+"removableSentences": {
+"part": null,
+"measure": "sentences nobody needs",
+"derived": true
+},
+"renderedRowNodes": {
+"part": "row",
+"measure": "row elements on the page",
+"derived": true
+},
+"repeatedObjects": {
+"part": null,
+"measure": "items before a macro pays",
+"derived": true
+},
+"repeatedStringsPerCard": {
+"part": "card",
+"measure": "repeats of text per card",
+"derived": true
+},
+"resizeDuration": {
+"part": null,
+"measure": "length of a resize",
+"derived": true
+},
+"revealedFieldGroups": {
+"part": "control",
+"measure": "field groups a more opens",
+"derived": true
+},
+"reviewFixtureItemCount": {
+"part": null,
+"measure": "items in the empty test",
+"derived": true
+},
+"roleDeviationCount": {
+"part": null,
+"measure": "count of odd ones out",
+"derived": true
+},
+"rollingNumberDuration": {
+"part": null,
+"measure": "longest number roll",
+"derived": true
+},
+"salesWords": {
+"part": "list",
+"measure": "sales words in the text",
+"derived": true
+},
+"sameLengthSentenceRun": {
+"part": null,
+"measure": "run of equal-length sentences",
+"derived": true
+},
+"sampledContainerCount": {
+"part": null,
+"measure": "boxes in the doubling test",
+"derived": true
+},
+"sampledScreens": {
+"part": "screen",
+"measure": "screens checked for tone",
+"derived": true
+},
+"sampledSpacingValueCount": {
+"part": null,
+"measure": "spacing values to sample",
+"derived": true
+},
+"scaleStepCount": {
+"part": "list",
+"measure": "sizes in a full list",
+"derived": true
+},
+"scaleStepGrowth": {
+"part": null,
+"measure": "growth between spacing steps",
+"derived": true
+},
+"screensShownToReviewer": {
+"part": "screen",
+"measure": "screens shown to a reviewer",
+"derived": true
+},
+"screenshotTextSize": {
+"part": "text",
+"measure": "smallest text in a screenshot",
+"derived": true
+},
+"scrollRestoreTolerance": {
+"part": "list",
+"measure": "place kept after closing",
+"derived": true
+},
+"searchDebounceDelay": {
+"part": null,
+"measure": "pause before search is sent",
+"derived": true
+},
+"secondTextTierOpacity": {
+"part": "text",
+"measure": "strength of second text colour",
+"derived": true
+},
+"secondaryActionsPerView": {
+"part": "button",
+"measure": "lesser buttons in one view",
+"derived": true
+},
+"secondaryElementsPerScreen": {
+"part": "screen",
+"measure": "supporting items per peak",
+"derived": true
+},
+"sectionGap": {
+"part": null,
+"measure": "space between sections",
+"derived": true
+},
+"sectionGapSpacious": {
+"part": null,
+"measure": "space between sections, roomy",
+"derived": true
+},
+"sectionHeadingWords": {
+"part": "heading",
+"measure": "words in a section heading",
+"derived": true
+},
+"selectedItemCues": {
+"part": "row",
+"measure": "marks on the chosen row",
+"derived": true
+},
+"selectedRingAlpha": {
+"part": "row",
+"measure": "chosen row ring strength",
+"derived": true
+},
+"selectedRingWidth": {
+"part": "row",
+"measure": "chosen row ring width",
+"derived": true
+},
+"selectedRowAccentTint": {
+"part": "row",
+"measure": "tint of the chosen row",
+"derived": true
+},
+"sentenceLabelsPerScreen": {
+"part": "label",
+"measure": "sentence labels allowed",
+"derived": true
+},
+"sentenceShapedLabels": {
+"part": "label",
+"measure": "labels written as sentences",
+"derived": true
+},
+"separatorLineStrength": {
+"part": "card",
+"measure": "strength of a divider line",
+"derived": true
+},
+"seriesPerChart": {
+"part": "label",
+"measure": "series needing a line label",
+"derived": true
+},
+"setPhrases": {
+"part": "text",
+"measure": "stock phrases in the text",
+"derived": true
+},
+"setViewsPerScreenDesktop": {
+"part": "screen",
+"measure": "set views on desktop",
+"derived": true
+},
+"setViewsPerScreenSmall": {
+"part": "table",
+"measure": "set views on small screens",
+"derived": true
+},
+"shadeScaleStepsPlotted": {
+"part": null,
+"measure": "steps checked per hue",
+"derived": true
+},
+"shadesPerHueScale": {
+"part": null,
+"measure": "shades of one main hue",
+"derived": true
+},
+"shadesPerSemanticScale": {
+"part": "screen",
+"measure": "shades of one state colour",
+"derived": true
+},
+"shadowScaleSteps": {
+"part": null,
+"measure": "shadow sizes in the set",
+"derived": true
+},
+"shippedLanguages": {
+"part": null,
+"measure": "languages before a layout plan",
+"derived": true
+},
+"shortestLifeOfAWaitingSign": {
+"part": null,
+"measure": "shortest spinner time",
+"derived": true
+},
+"shortestPieceOfABentLine": {
+"part": null,
+"measure": "bent line middle piece",
+"derived": true
+},
+"showcaseEntranceDuration": {
+"part": "page",
+"measure": "length of a page entrance",
+"derived": true
+},
+"showcaseEntranceStep": {
+"part": null,
+"measure": "delay between entrance parts",
+"derived": true
+},
+"showcaseGradientStops": {
+"part": null,
+"measure": "stops in a showcase gradient",
+"derived": true
+},
+"showcaseGrain": {
+"part": null,
+"measure": "grain over a dark gradient",
+"derived": true
+},
+"siblingScreensInventoried": {
+"part": "screen",
+"measure": "neighbour screens read first",
+"derived": true
+},
+"sideBarMinWidth": {
+"part": "menu",
+"measure": "width for a side menu",
+"derived": true
+},
+"sideBarWidth": {
+"part": "bar",
+"measure": "width of the side bar",
+"derived": true
+},
+"sideBarWidthOnBox": {
+"part": "screen",
+"measure": "coloured side bar width",
+"derived": true
+},
+"sideMarginDifference": {
+"part": "page",
+"measure": "difference between side margins",
+"derived": true
+},
+"sideMenuWidthShare": {
+"part": "menu",
+"measure": "menu share of the window",
+"derived": true
+},
+"singleColumnFormWidth": {
+"part": "window",
+"measure": "window width for one column",
+"derived": true
+},
+"sizeCount": {
+"part": "text",
+"measure": "text sizes, busy screen",
+"derived": true
+},
+"sizeRatioBetweenImportanceTiers": {
+"part": null,
+"measure": "size jump between two levels",
+"derived": true
+},
+"smallChangeBase": {
+"part": null,
+"measure": "base needing the old value",
+"derived": true
+},
+"smallContainerCrossfadeShift": {
+"part": null,
+"measure": "shift in a small fade",
+"derived": true
+},
+"softShadowLayerAlpha": {
+"part": null,
+"measure": "darkest soft shadow layer",
+"derived": true
+},
+"solidPrimaryFillsPerView": {
+"part": "button",
+"measure": "filled buttons on a screen",
+"derived": true
+},
+"solidShadowBlur": {
+"part": null,
+"measure": "blur of a hard shadow",
+"derived": true
+},
+"sortableTableRows": {
+"part": "control",
+"measure": "rows that need a sort",
+"derived": true
+},
+"soundsOrTicksPerAct": {
+"part": null,
+"measure": "sounds for one act",
+"derived": true
+},
+"spacingGridUnit": {
+"part": null,
+"measure": "base step of all gaps",
+"derived": true
+},
+"spacingScale": {
+"part": null,
+"measure": "steps of the spacing set",
+"derived": true
+},
+"spacingScaleRequiredStep": {
+"part": null,
+"measure": "required spacing steps",
+"derived": true
+},
+"spaciousSpacingBand": {
+"part": "screen",
+"measure": "gap range, roomy screen",
+"derived": true
+},
+"sparklineHeight": {
+"part": "chart",
+"measure": "height of a mini chart",
+"derived": true
+},
+"spinnerDelay": {
+"part": null,
+"measure": "wait with no spinner",
+"derived": true
+},
+"spokenStyleLabels": {
+"part": "heading",
+"measure": "labels that talk to you",
+"derived": true
+},
+"springBounce": {
+"part": null,
+"measure": "bounce of a spring",
+"derived": true
+},
+"springDamping": {
+"part": null,
+"measure": "damping of a spring",
+"derived": true
+},
+"springResponse": {
+"part": null,
+"measure": "settle time of a spring",
+"derived": true
+},
+"springStiffness": {
+"part": null,
+"measure": "stiffness of a spring",
+"derived": true
+},
+"stagedReleaseCycles": {
+"part": null,
+"measure": "releases with an opt-out",
+"derived": true
+},
+"staggerGroupDuration": {
+"part": null,
+"measure": "length of a staggered group",
+"derived": true
+},
+"staggerStep": {
+"part": null,
+"measure": "delay between staggered items",
+"derived": true
+},
+"staggeredItemCount": {
+"part": "list",
+"measure": "items that appear in turn",
+"derived": true
+},
+"standardSpacingBand": {
+"part": "screen",
+"measure": "gap range, normal screen",
+"derived": true
+},
+"stateDistinguishingChannels": {
+"part": "control",
+"measure": "signs of a control's state",
+"derived": true
+},
+"statusAccentHueGap": {
+"part": "screen",
+"measure": "hue gap to the accent",
+"derived": true
+},
+"storyElements": {
+"part": null,
+"measure": "parts of a guided flow",
+"derived": true
+},
+"storyElementsPresent": {
+"part": null,
+"measure": "parts needed to pass",
+"derived": true
+},
+"stressedPartsPerDiagram": {
+"part": null,
+"measure": "boxes that stand out",
+"derived": true
+},
+"strongColourTextShare": {
+"part": "text",
+"measure": "share of text in colour",
+"derived": true
+},
+"strongestPiecesPerComponent": {
+"part": null,
+"measure": "strongest pieces in a component",
+"derived": true
+},
+"styleDimensionsDiffering": {
+"part": "control",
+"measure": "differences between two kinds",
+"derived": true
+},
+"subtleCueLatency": {
+"part": null,
+"measure": "wait for one small cue",
+"derived": true
+},
+"svgScenePrimitives": {
+"part": null,
+"measure": "shapes in a drawn scene",
+"derived": true
+},
+"svgSceneSizeFloor": {
+"part": null,
+"measure": "size of a drawn scene",
+"derived": true
+},
+"tabindexValue": {
+"part": "control",
+"measure": "highest tab order number",
+"derived": true
+},
+"tableCellPadding": {
+"part": "table",
+"measure": "padding inside a table cell",
+"derived": true
+},
+"tableRowHeight": {
+"part": "row",
+"measure": "row height, normal table",
+"derived": true
+},
+"tableRowLength": {
+"part": "row",
+"measure": "characters in a table row",
+"derived": true
+},
+"tabletCheckViewport": {
+"part": "table",
+"measure": "tablet windows checked",
+"derived": true
+},
+"tabletColumns": {
+"part": "table",
+"measure": "columns of a tablet layout",
+"derived": true
+},
+"taglineWords": {
+"part": null,
+"measure": "length of a tagline",
+"derived": true
+},
+"testPercentileBand": {
+"part": null,
+"measure": "cases a layout must cover",
+"derived": true
+},
+"textContainerInset": {
+"part": "text",
+"measure": "least room around text",
+"derived": true
+},
+"textContrastLarge": {
+"part": "text",
+"measure": "contrast of large text",
+"derived": true
+},
+"textContrastLargeAAA": {
+"part": "text",
+"measure": "strict contrast of large text",
+"derived": true
+},
+"textContrastNormal": {
+"part": "text",
+"measure": "contrast of small text",
+"derived": true
+},
+"textContrastNormalAAA": {
+"part": "text",
+"measure": "strict contrast of small text",
+"derived": true
+},
+"textExpansionFactor": {
+"part": "text",
+"measure": "text growth the layout survives",
+"derived": true
+},
+"textLinesPerListItem": {
+"part": "list",
+"measure": "lines of text in a list item",
+"derived": true
+},
+"textSizeFloor": {
+"part": "label",
+"measure": "smallest text of any kind",
+"derived": true
+},
+"textSwapMove": {
+"part": "text",
+"measure": "move of a text swap",
+"derived": true
+},
+"textWindowEdge": {
+"part": "text",
+"measure": "text distance to window edge",
+"derived": true
+},
+"thirdsIntersections": {
+"part": null,
+"measure": "crossing points of thirds",
+"derived": true
+},
+"tierPickerOptions": {
+"part": null,
+"measure": "options in a plan picker",
+"derived": true
+},
+"tightHeadingSizeThreshold": {
+"part": "heading",
+"measure": "size where headings may tighten",
+"derived": true
+},
+"tileColumnSteps": {
+"part": "row",
+"measure": "tile columns on small windows",
+"derived": true
+},
+"tileFigureToBodyRatio": {
+"part": "text",
+"measure": "tile figure against body text",
+"derived": true
+},
+"tileFillShare": {
+"part": "row",
+"measure": "fullness of the emptiest tile",
+"derived": true
+},
+"tileHeightSpread": {
+"part": "row",
+"measure": "tile row height drift",
+"derived": true
+},
+"tileStepWidths": {
+"part": "row",
+"measure": "widths where tile columns change",
+"derived": true
+},
+"tilesPerDesktopRow": {
+"part": "row",
+"measure": "tiles in one row",
+"derived": true
+},
+"tinyShareBound": {
+"part": null,
+"measure": "smallest share shown exactly",
+"derived": true
+},
+"titleToBodyRatio": {
+"part": "card",
+"measure": "card title against body text",
+"derived": true
+},
+"toastStackCount": {
+"part": "screen",
+"measure": "notices on screen at once",
+"derived": true
+},
+"toastVisibleTime": {
+"part": null,
+"measure": "time a notice stays",
+"derived": true
+},
+"tokenMatchPct": {
+"part": null,
+"measure": "match with the system",
+"derived": true
+},
+"tokensUsedOutOfRole": {
+"part": "screen",
+"measure": "colour names used off-job",
+"derived": true
+},
+"tooltipContributors": {
+"part": "list",
+"measure": "items in a tooltip list",
+"derived": true
+},
+"tooltipDuration": {
+"part": null,
+"measure": "length of a tooltip appearing",
+"derived": true
+},
+"topBarHeight": {
+"part": "bar",
+"measure": "height of the top bar",
+"derived": true
+},
+"topCompetitorsChecked": {
+"part": null,
+"measure": "competitors checked",
+"derived": true
+},
+"topEmphasisElementsPerScreen": {
+"part": null,
+"measure": "items shouting at once",
+"derived": true
+},
+"topLevelCategoriesVisible": {
+"part": "menu",
+"measure": "groups visible in the menu",
+"derived": true
+},
+"topLevelHeadingsPerPage": {
+"part": "heading",
+"measure": "main headings on a page",
+"derived": true
+},
+"topLevelLabelWords": {
+"part": "label",
+"measure": "words in a menu label",
+"derived": true
+},
+"topLevelNavItems": {
+"part": "menu",
+"measure": "items in the main menu",
+"derived": true
+},
+"totalLinkCount": {
+"part": "link",
+"measure": "links before link-heavy view",
+"derived": true
+},
+"touchFieldTextSize": {
+"part": "field",
+"measure": "text size of touch fields",
+"derived": true
+},
+"tourStepCount": {
+"part": null,
+"measure": "steps in a first tour",
+"derived": true
+},
+"transitionBlur": {
+"part": null,
+"measure": "blur during a change",
+"derived": true
+},
+"transitionDuration": {
+"part": null,
+"measure": "usual length of a move",
+"derived": true
+},
+"transitionScrollFreeze": {
+"part": null,
+"measure": "longest scroll freeze",
+"derived": true
+},
+"treatmentsPerRole": {
+"part": null,
+"measure": "looks for one role",
+"derived": true
+},
+"trunkItemLocateSeconds": {
+"part": null,
+"measure": "time to find each sign",
+"derived": true
+},
+"twoFragmentHeadings": {
+"part": "heading",
+"measure": "headings made of two fragments",
+"derived": true
+},
+"typefaceCount": {
+"part": "text",
+"measure": "typefaces on one screen",
+"derived": true
+},
+"unannouncedMessages": {
+"part": null,
+"measure": "silent messages",
+"derived": true
+},
+"undoStackDepth": {
+"part": null,
+"measure": "undo steps kept",
+"derived": true
+},
+"unechoedSecondaryFacts": {
+"part": "heading",
+"measure": "facts hidden in plain text",
+"derived": true
+},
+"unintendedOverlapCount": {
+"part": null,
+"measure": "overlaps and overflows",
+"derived": true
+},
+"universalIconSetSize": {
+"part": "label",
+"measure": "icons known without a label",
+"derived": true
+},
+"unlabelledRepeatedLandmarks": {
+"part": "label",
+"measure": "unnamed repeated regions",
+"derived": true
+},
+"unneededOrientationLocks": {
+"part": null,
+"measure": "needless orientation locks",
+"derived": true
+},
+"unrelatedEffectsPerControl": {
+"part": "control",
+"measure": "effects of one control",
+"derived": true
+},
+"unresolvedLabelValuePairs": {
+"part": "label",
+"measure": "label-value lines left alone",
+"derived": true
+},
+"unstructuredListItems": {
+"part": "panel",
+"measure": "options in a heap",
+"derived": true
+},
+"viewportWidthStretch": {
+"part": "window",
+"measure": "window width that stretches",
+"derived": true
+},
+"virtualiseListRows": {
+"part": "list",
+"measure": "list length needing paging",
+"derived": true
+},
+"virtualiseTestRows": {
+"part": "row",
+"measure": "rows in the long-list test",
+"derived": true
+},
+"virtualisedListItems": {
+"part": "row",
+"measure": "list length that needs trimming",
+"derived": true
+},
+"visibleListTrimCount": {
+"part": "list",
+"measure": "list length cut by habit",
+"derived": true
+},
+"visualRankOfTopImportanceDefect": {
+"part": null,
+"measure": "rank burying a key item",
+"derived": true
+},
+"waitIndicatorLatency": {
+"part": null,
+"measure": "wait that needs three signs",
+"derived": true
+},
+"wayfindingDepthLevels": {
+"part": null,
+"measure": "depth needing a clickable trail",
+"derived": true
+},
+"wayfindingElementCount": {
+"part": "screen",
+"measure": "place markers on deep screens",
+"derived": true
+},
+"wayfindingElementsOnDeepState": {
+"part": "link",
+"measure": "path links on deep steps",
+"derived": true
+},
+"webglContextCount": {
+"part": null,
+"measure": "live canvases at once",
+"derived": true
+},
+"wideCheckViewportWidth": {
+"part": "window",
+"measure": "wide windows checked",
+"derived": true
+},
+"wideMeasureLineHeight": {
+"part": "text",
+"measure": "line spacing of wide text",
+"derived": true
+},
+"wideMeasureThreshold": {
+"part": null,
+"measure": "line length counted wide",
+"derived": true
+},
+"wordStaggerStep": {
+"part": null,
+"measure": "delay between headline words",
+"derived": true
+},
+"wordsPerLabel": {
+"part": "label",
+"measure": "words in a label",
+"derived": true
+},
+"wrapCheckViewportWidth": {
+"part": "heading",
+"measure": "window widths for wrap checks",
+"derived": true
+},
+"xAxisTicks": {
+"part": null,
+"measure": "ticks on the time axis",
+"derived": true
+},
+"yAxisTicks": {
+"part": null,
+"measure": "ticks on the value axis",
+"derived": true
+}
+}

@@ -1,5 +1,6 @@
 // J4: Review all notes and copy them.  PW=<playwright-core index.js> node tests/journeys/j4.mjs
 import { start, txt, idAt, addNote } from './lib.mjs';
+import { TOTAL } from '../expect.mjs';
 const { page, check, open, finish } = await start('J4');
 await open('index.html');
 const a = await idAt(page, 0), b = await idAt(page, 1);
@@ -57,5 +58,5 @@ check('J4.4 "Open the rule" lands on the Rules screen with the rule at the top a
 await page.goBack(); await page.waitForSelector('.np');
 await page.click('.crumbs a');
 await page.waitForURL('**/index.html'); await page.waitForSelector('#root .app .list');
-check('J4.4 "Rules" in the path goes to the Rules screen', (await txt(page, '.crumbs')).startsWith('Rules') && (await page.locator('.item').count()) === 198, await txt(page, '.crumbs'));
+check('J4.4 "Rules" in the path goes to the Rules screen', (await txt(page, '.crumbs')).startsWith('Rules') && (await page.locator('.item').count()) === TOTAL, await txt(page, '.crumbs'));
 await finish();

@@ -553,8 +553,34 @@ def FORM_16 : Rule := {
   gap := [""]
 }
 
+def FORM_17 : Rule := {
+  id := .FORM_17
+  title := "The message field stands at the foot of a conversation"
+  sections := [
+    { kind := .rule, label := "Rule.",
+      head := [.text " In a conversation, the field where a person writes stands at the foot of the screen, and its send act and tools stand at its right end."] },
+    { kind := .grounding, label := "Grounding.",
+      head := [.text " Measured, not derived from a book: the field stands at the foot on ", .num .source "32", .text " of ", .num .source "35", .text " (", .num .source "91%", .text ") of the conversation screens read, and its icon buttons stand at the right on ", .num .source "33", .text " of ", .num .source "35", .text " (", .num .source "94%", .text "). ", .source "*(source: the real screens read for this library, counted by kind of part and by job of the screen)*"] },
+    { kind := .test, label := "Objective test.",
+      head := [.text " Find the writing field. It touches the bottom edge. Its send act is the last piece. Count the screens where it stands elsewhere: there should be none."] },
+    { kind := .wrong, label := "✗ WRONG.",
+      head := [.text " A writing field at the top of a conversation."] },
+    { kind := .right, label := "✓ RIGHT.",
+      head := [.text " The field at the foot with the send act at its right end."] },
+    { kind := .crop, label := "Crop.",
+      head := [.text " none."] },
+    { kind := .score, label := "Score — grounded ladder (0→10).",
+      lines := [
+      .rung false 0 "0 — ✗:" [.text " the field stands at the top or in the middle."],
+      .rung false 5 "5 — THRESHOLD:" [.text " the field stands at the foot."],
+      .rung false 10 "10 — ✓" [.text " + it stays in view when the keyboard opens."]] },
+    { kind := .weight, label := "Weight.",
+      head := [.text " low (1): measured on screens that mostly follow the habit; it states a common place, not a proven benefit."] } ]
+  gap := [""]
+}
+
 def doc : Doc := {
   file := "forms-and-controls.md"
-  blocks := [prose1, .rule FORM_1, .rule FORM_2, .rule FORM_3, .rule FORM_4, .rule FORM_5, .rule FORM_6, .rule FORM_7, .rule FORM_8, .rule FORM_9, .rule FORM_10, .rule FORM_11, .rule FORM_12, .rule FORM_13, .rule FORM_14, .rule FORM_15, .rule FORM_16] }
+  blocks := [prose1, .rule FORM_1, .rule FORM_2, .rule FORM_3, .rule FORM_4, .rule FORM_5, .rule FORM_6, .rule FORM_7, .rule FORM_8, .rule FORM_9, .rule FORM_10, .rule FORM_11, .rule FORM_12, .rule FORM_13, .rule FORM_14, .rule FORM_15, .rule FORM_16, .rule FORM_17] }
 
 end DesignRules.Lib.FormsAndControls

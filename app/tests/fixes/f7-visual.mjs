@@ -1,4 +1,4 @@
-// Visual defects 1 to 9: measured in the browser.
+// Visual checks, measured in the browser.
 import { start } from './lib.mjs';
 const t = await start('f7-visual'); const { page: p, check } = t;
 const lum = (c) => { const [r, g, b] = c.match(/[\d.]+/g).slice(0, 3).map(Number).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
@@ -35,5 +35,10 @@ for (const w of [1024, 1152, 1280, 1440]) {
   await p.setViewportSize({ width: w, height: 900 }); await p.waitForTimeout(200);
   const m = await p.evaluate(() => { const it = document.querySelector('.item'), s = it.querySelector('.stage').getBoundingClientRect(), tx = it.querySelector('h3').getBoundingClientRect(), rail = document.querySelector('.rail').getBoundingClientRect(); const rg = document.createRange(); rg.selectNodeContents(it.querySelector('p')); return { textW: Math.round(tx.width), stageBottom: Math.round(s.bottom), textTop: Math.round(tx.top), stageRight: Math.round(s.right), textRight: Math.round(Math.max(...[...it.querySelectorAll('p,h3,dl,.acts')].map((e) => e.getBoundingClientRect().right))), railLeft: Math.round(rail.left), fs: parseFloat(getComputedStyle(it.querySelector('p')).fontSize) }; });
   check(`V2 at ${w} px the text keeps 45 characters (about ${Math.round(m.textW / (m.fs * 0.55))}) and clears the notes column`, m.textW / (m.fs * 0.55) >= 45 && m.textRight <= m.railLeft, m);
+  if (w === 1280) { // two columns (the animation card beside the text) and the notes head on one line with nothing cut
+    const g = await p.evaluate(() => { const it = document.querySelector('.item'), h = document.querySelector('.rail .head'), hb = h.getBoundingClientRect(); const rg = document.createRange(); rg.selectNodeContents(h.firstChild && h.firstChild.nodeType === 3 ? h.firstChild : h); const kids = [...h.children].map((c) => c.getBoundingClientRect()); const words = [...h.childNodes].filter((n) => n.nodeType === 3 && n.textContent.trim()).map((n) => { const r = document.createRange(); r.selectNodeContents(n); return r.getBoundingClientRect(); });
+      return { tracks: getComputedStyle(it).gridTemplateColumns.split(' ').length, headH: Math.round(hb.height), clipped: h.scrollWidth > h.clientWidth, lineH: Math.max(...words.map((r) => Math.round(r.height)), ...kids.map((r) => Math.round(r.height))), centres: [...words, ...kids].map((r) => Math.round((r.top + r.bottom) / 2)), lastRight: Math.round(Math.max(...kids.map((r) => r.right))), headRight: Math.round(hb.right), texts: [h.textContent.replace(/\s+/g, ' ').trim()] }; });
+    check('V2 at 1280 px the item has two columns and the notes head (Notes, Review, Copy all) is on one line with no cut text', g.tracks === 2 && !g.clipped && g.lineH <= 36 && Math.max(...g.centres) - Math.min(...g.centres) <= 12 && g.lastRight <= g.headRight - 8 && /Notes/.test(g.texts[0]) && /Review/.test(g.texts[0]) && /Copy all/.test(g.texts[0]), g);
+  }
 }
 await t.finish();

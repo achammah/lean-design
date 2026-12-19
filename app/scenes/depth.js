@@ -1,4 +1,4 @@
-/* Scenes of the group Depth (docs/SCENE-SPEC.md). Owned by the lane scenes-depth. */
+/* Scenes of the group Depth. */
 Object.assign(window.SCENES = window.SCENES || {}, {
  "DEPTH-1": {"period": 3200, "sentence": "Light every part from above. A button gets a bright top edge and a small shadow below; a well gets the reverse.", "html": "<div class=\"mini sc-depth1\"><span class=\"bt\">Create account</span><span class=\"wl\">Drag and drop to upload</span></div>"},
  "DEPTH-2": {"period": 3200, "sentence": "Give each layer its own shadow size. Small for buttons, medium for menus, the largest for dialogs.", "html": "<div class=\"mini sc-depth2\"><span class=\"e e1\">Button</span><span class=\"e e2\">Menu</span><span class=\"e e3\">Dialog</span></div>"},

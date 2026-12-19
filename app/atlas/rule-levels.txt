@@ -1,0 +1,30 @@
+# the levels that each rule binds: a atom, m molecule, o organism, t template, p page. Every rule has at least one.
+A11Y 1 amo 2 amo 3 tp 4 amot 5 mo 6 tp 7 amo
+AFFORD 1 mot 2 am 3 a 4 am 5 a 6 amo 7 mo 8 a 9 am 10 mot 11 mot 12 ot 13 mo 14 mo 15 ot 16 mo 17 ot
+CHOICE 1 t 2 t 3 t 4 t 5 ot 6 t 7 t 8 mo 9 ot
+COLOR 1 a 2 a 3 otp 4 a 5 a 6 a 7 amo 8 mop 9 mo 10 tp 11 p 12 ap
+COMP 1 mot 2 mo 3 mo 4 mo 5 mo 6 mo 7 o 8 o 9 o 10 m 11 m 12 o 13 o
+COPY 1 amp 2 mop 3 amp 4 p 5 op 6 am 7 ap
+CRAFT 1 p 2 p 3 p 4 amotp 5 am 6 op 7 p 8 p 9 am 10 p 11 op 12 tp 13 a
+DATA 1 amo 2 mot 3 mo 4 mo 5 o 6 ot 7 mo 8 amo 9 am 10 o 11 o 12 p 13 tp 14 o 15 o 16 o 17 o
+DENS 1 ot 2 ot 3 mot 4 mo 5 ot 6 ot 7 tp 8 tp 9 ot 10 ot 11 tp
+DEPTH 1 amo 2 amo 3 mo 4 am 5 o
+DIAG 1 o 2 o 3 o 4 ao
+DLG 1 ot 2 o 3 o 4 o 5 mo 6 ot 7 o 8 o 9 mo 10 o
+EMPTY 1 m 2 mt 3 tp 4 t 5 ot
+ERR 1 amo 2 mo 3 m 4 mo 5 o 6 op 7 mo 8 otp 9 tp 10 ot
+FEED 1 mo 2 mo 3 am 4 mot 5 ot 6 p 7 am 8 ap 9 amo 10 amo 11 amo 12 tp 13 amo 14 mo 15 mo 16 a
+FORM 1 ot 2 am 3 am 4 m 5 mo 6 m 7 am 8 mo 9 am 10 ot 11 mo 12 am 13 o 14 ot 15 ot 16 am
+GEN 1 am 2 o 3 mo
+GEST 1 mot 2 amo 3 mo 4 ot 5 mot 6 o 7 t
+HIER 1 mot 2 amo 3 mot 4 am 5 a 6 amo 7 mot 8 amot 9 mo 10 mp 11 tp 12 mo 13 mo
+LAY 1 t 2 t 3 t 4 mot 5 ot 6 at 7 t 8 ot 9 mot 10 t 11 t 12 mo 13 ot 14 am
+LOC 1 am 2 mot 3 a
+METH 1 p 2 p 3 p 4 p 5 p 6 p 7 p 8 p 9 p 10 p
+NAV 1 tp 2 ot 3 o 4 ot 5 mo 6 tp 7 ot 8 mt 9 ot 10 p
+PERF 1 p 2 p 3 p 4 p 5 p 6 ap 7 p
+SHOW 1 otp 2 o 3 tp
+SPACE 1 mot 2 amot 3 amot 4 mot 5 mot 6 am 7 mot
+TABLE 1 mo 2 o 3 o 4 mo 5 ao 6 o 7 mo 8 o
+TYPE 1 a 2 am 3 am 4 am 5 a 6 a 7 ap 8 ap
+XCON 1 amo 2 amop 3 amop 4 p 5 amo 6 tp 7 ot 8 otp 9 p

@@ -1,4 +1,4 @@
-/* Rough screens of the journeys: the picked look (../look/look.css, version C) plus what the two screens add. */
+/* Rough screens of the journeys: the look of the app plus what the two screens add. */
 .rough { display: flex; align-items: center; gap: var(--s4); height: 2.5rem; padding: 0 var(--s4); background: var(--solid); color: #fff; font-size: var(--fs-xs); }
 .rough b { font-weight: 600; } .rough a { color: #C9CDD3; text-decoration: underline; } .rough span { color: #9BA0A8; }
 .rough button { margin-left: auto; height: 1.75rem; padding: 0 var(--s3); border: 1px solid #4A4E57; border-radius: var(--r-sm); background: none; color: #C9CDD3; }
@@ -19,7 +19,7 @@ a.btn { text-decoration: none; } .crumbs a { color: var(--ink-muted); text-decor
 .np .note textarea { width: 100%; min-height: 4rem; padding: var(--s2) var(--s3); border: 1px solid var(--line-strong); border-radius: var(--r-md); margin: var(--s1) 0 var(--s2); }
 .np .note .k button { margin-left: 0; } .np .note .k .sp { margin-left: auto; }
 
-/* The polished screens: the picked look (../look/look.css), the two screens of ../journeys/rough.css, and what the finished screens add. */
+/* The polished screens: the look of the app, the two rough screens, and what the finished screens add. */
 .vc .list { position: relative; }
 .vc .list > .gh { position: sticky; top: 0; z-index: 2; display: flex; align-items: baseline; gap: var(--s3); margin: 0; padding: var(--s3) var(--s6); background: var(--surface); border-bottom: 1px solid var(--line); font-size: var(--fs-body); font-weight: 600; color: var(--ink); }
 .vc .list > .gh span { font-weight: 400; font-size: var(--fs-xs); color: var(--ink-muted); font-variant-numeric: tabular-nums; }
@@ -36,7 +36,9 @@ a.btn { text-decoration: none; } .crumbs a { color: var(--ink-muted); text-decor
 .np > .l .none { padding: var(--s2) 0 0; }
 .np > .l .orph { margin: 0 0 var(--s3); font-size: var(--fs-body); font-weight: 600; color: var(--ink); max-width: 46rem; }
 .toast { left: auto; right: 19rem; bottom: auto; top: .5rem; width: max-content; max-width: 13.5rem; padding: var(--s1) var(--s3); font-size: var(--fs-xs); line-height: 1.3; transform: translateY(-.5rem); z-index: 5; } .toast.on { transform: none; } .toast.act.on { pointer-events: auto; } .toast button { margin-left: var(--s2); border: 0; background: none; color: #fff; font: inherit; font-weight: 500; text-decoration: underline; padding: 0; }
+@media (max-width: 1100px) { .toast { right: 17.4rem; max-width: 11.8rem; } } /* at 1024 px this keeps the toast off the "Not seen" filter, in the free space between the filters and the search box */
 @media (max-width: 1200px) { .vc .item { grid-template-columns: minmax(0, 1fr); gap: var(--s3); } .vc .item .stage { max-width: 19rem; } .skel { grid-template-columns: minmax(0, 1fr); } }
+@media (min-width: 1201px) and (max-width: 1300px) { .vc .rail { flex-basis: 18rem; } } /* the notes column is 18rem here, so the text of a rule keeps 45 characters beside the animation card */
 .btn.done { border-color: var(--ok-ink); background: var(--ok-bg); color: var(--ok-ink); }
 
 .app { height: 100vh; }

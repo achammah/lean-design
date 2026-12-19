@@ -1,0 +1,490 @@
+{
+ "affordTopCompetitors": {
+  "name": "Competitors checked",
+  "says": "How many of the busiest rival products are compared for the same layout"
+ },
+ "affordStagedReleaseCycles": {
+  "name": "Releases with an opt-out",
+  "says": "How many releases keep an opt-in or a way back after a big redesign"
+ },
+ "affordNonHoverDifferentiators": {
+  "name": "Signs of a pressable action",
+  "says": "Fill, border or own colour that mark an action before any hover"
+ },
+ "affordStyleDimensionsDiffer": {
+  "name": "Differences between two kinds",
+  "says": "How many looks, such as fill or weight, set one kind of element from another"
+ },
+ "affordStyleDimensionsDifferTarget": {
+  "name": "Differences on a better screen",
+  "says": "How many looks set apart each pair of element kinds on a well made screen"
+ },
+ "affordStateChannelsTarget": {
+  "name": "Signs of a control's state",
+  "says": "How many looks tell the chosen state of a control from the others"
+ },
+ "affordPliancyStates": {
+  "name": "Looks of a pressed control",
+  "says": "How many visibly different states a control has: rest, hover, pressed"
+ },
+ "affordHitAreaTouch": {
+  "name": "Touch target size",
+  "says": "Width and height of the area that answers a finger"
+ },
+ "affordHitAreaPointer": {
+  "name": "Mouse target size",
+  "says": "Width and height of a dense control that answers a mouse"
+ },
+ "affordHitAreaAbsolute": {
+  "name": "Smallest allowed target",
+  "says": "Size under which no control may fall on any screen"
+ },
+ "affordTargetGap": {
+  "name": "Space between two controls",
+  "says": "From the edge of one control to the edge of the next"
+ },
+ "affordOppositeGap": {
+  "name": "Space between opposite actions",
+  "says": "From the edge of a delete-type button to the edge of a harmless one"
+ },
+ "affordEdgeMargin": {
+  "name": "Gap to the screen edge",
+  "says": "Space between a global control and the screen side it sits against"
+ },
+ "affordEdgeSides": {
+  "name": "Screen sides touched",
+  "says": "How many sides of the screen a global control sits against"
+ },
+ "affordMappingTwist": {
+  "name": "Turn between control and effect",
+  "says": "Angle by which a control layout is turned from the layout it drives"
+ },
+ "affordEffectsPerControl": {
+  "name": "Effects of one control",
+  "says": "How many unrelated things one control changes, with no mode shown"
+ },
+ "affordUniversalIcons": {
+  "name": "Icons known without a label",
+  "says": "How many icons, such as home or search, need no word beside them"
+ },
+ "affordButtonHeights": {
+  "name": "Allowed button heights",
+  "says": "The heights a button may take on one screen"
+ },
+ "affordSecondaryActions": {
+  "name": "Lesser buttons in one view",
+  "says": "How many outlined or plain buttons are visible beside the main one"
+ },
+ "affordPrimaryFills": {
+  "name": "Filled buttons on a screen",
+  "says": "How many solid, high contrast buttons one view or dialog holds"
+ },
+ "affordClicksToHome": {
+  "name": "Clicks back to home",
+  "says": "Clicks from the deepest screen to home or a reset"
+ },
+ "affordWayfindingDepth": {
+  "name": "Depth needing a clickable trail",
+  "says": "Levels deep from which a clickable path of parents must show"
+ },
+ "colorRelatedSetMin": {
+  "name": "Colours in a related set",
+  "says": "How many related colours a set needs before the rule applies"
+ },
+ "colorGreyShades": {
+  "name": "Greys in a full set",
+  "says": "How many different greys a complete colour system defines"
+ },
+ "colorGreyShadesPass": {
+  "name": "Greys for a passing mark",
+  "says": "How many different greys earn a pass on the review ladder"
+ },
+ "colorPrimaryHueCount": {
+  "name": "Main hues in a set",
+  "says": "How many main hues a complete colour system has"
+ },
+ "colorPrimaryShades": {
+  "name": "Shades of one main hue",
+  "says": "How many lighter and darker steps one main colour has"
+ },
+ "colorSemanticShades": {
+  "name": "Shades of one state colour",
+  "says": "How many steps one state colour, such as red or green, has"
+ },
+ "colorAccentMax": {
+  "name": "Accent colours on a screen",
+  "says": "How many strong colours do the work of drawing the eye"
+ },
+ "colorAccentTarget": {
+  "name": "Accent colours, better screen",
+  "says": "How many strong colours a well made screen uses"
+ },
+ "colorNeutralShareApp": {
+  "name": "Share of screen in grey",
+  "says": "Part of an app screen, by area, that stays white or grey"
+ },
+ "colorLightnessMid": {
+  "name": "Lightness to start adding colour",
+  "says": "Lightness above or below which a shade needs more saturation"
+ },
+ "colorHueRotationRule": {
+  "name": "Hue turn per shade",
+  "says": "How far the hue may turn to lighten or darken a shade"
+ },
+ "colorHueRotationMax": {
+  "name": "Largest hue turn tested",
+  "says": "Biggest hue change between a base colour and its variant"
+ },
+ "colorShadeScaleTest": {
+  "name": "Steps checked per hue",
+  "says": "How many steps of one hue are compared for saturation"
+ },
+ "colorGreySatNever": {
+  "name": "Banned grey saturation",
+  "says": "Saturation a grey must not have when a tint is wanted"
+ },
+ "colorGreySatBand": {
+  "name": "Tint strength of a grey",
+  "says": "How strongly a tinted grey is coloured, from faint to clear"
+ },
+ "colorGreyHueCool": {
+  "name": "Hue of a cool grey",
+  "says": "Where on the colour wheel a bluish grey sits"
+ },
+ "colorGreyHueWarm": {
+  "name": "Hue of a warm grey",
+  "says": "Where on the colour wheel a yellowish grey sits"
+ },
+ "colorInkNever": {
+  "name": "Banned text colour",
+  "says": "The text colour a screen must not use: pure black"
+ },
+ "colorTextOpacityMin": {
+  "name": "Faintest readable text",
+  "says": "Lowest opacity text may have when people read it"
+ },
+ "colorTextContrastNormal": {
+  "name": "Contrast of small text",
+  "says": "Light difference between normal text and the ground behind it"
+ },
+ "colorTextContrastLarge": {
+  "name": "Contrast of large text",
+  "says": "Light difference between large or bold text and its ground"
+ },
+ "colorNormalTextPx": {
+  "name": "Size of small text",
+  "says": "Text size under which text counts as normal, not large"
+ },
+ "colorLargeTextPt": {
+  "name": "Size of large text",
+  "says": "Size from which plain text counts as large"
+ },
+ "colorBoldTextPt": {
+  "name": "Size of large bold text",
+  "says": "Size from which bold text counts as large"
+ },
+ "colorTextContrastNormalAAA": {
+  "name": "Strict contrast of small text",
+  "says": "Light difference of normal text at the stricter level"
+ },
+ "colorTextContrastLargeAAA": {
+  "name": "Strict contrast of large text",
+  "says": "Light difference of large text at the stricter level"
+ },
+ "colorReadingContrast": {
+  "name": "Contrast on reading pages",
+  "says": "Share of full contrast that pages made for reading keep"
+ },
+ "colorBrightHueAngles": {
+  "name": "Hues that look brightest",
+  "says": "Positions on the colour wheel where a hue looks brightest"
+ },
+ "colorNonTextContrast": {
+  "name": "Contrast of icons and marks",
+  "says": "Light difference between a meaningful mark and its ground"
+ },
+ "colorSeriesMin": {
+  "name": "Coloured series needing two signs",
+  "says": "How many colour coded series in a chart call for a second sign"
+ },
+ "colorChannelsFail": {
+  "name": "Signs when colour is alone",
+  "says": "How many signs a series has when only colour tells it apart"
+ },
+ "colorChannelsMin": {
+  "name": "Signs for each series",
+  "says": "How many separate signs, such as colour and shape, tell a series apart"
+ },
+ "colorMergedFail": {
+  "name": "Series that merge unseen",
+  "says": "How many series blur together for weak colour sight and fail"
+ },
+ "colorStatusHueGap": {
+  "name": "Hue gap to the accent",
+  "says": "How far a state colour sits from the accent on the colour wheel"
+ },
+ "colorHuesDimRule": {
+  "name": "Hues before grouping blurs",
+  "says": "How many hues for one category before they stop reading as groups"
+ },
+ "colorHuesDimMax": {
+  "name": "Most hues for one category",
+  "says": "How many hues one category may use on a passing screen"
+ },
+ "colorHuesDimTarget": {
+  "name": "Hues for one category, better",
+  "says": "How many hues one category uses on a well made screen"
+ },
+ "colorDefaultHueBand": {
+  "name": "Default violet range",
+  "says": "Stretch of the colour wheel from indigo to violet that tools choose by habit"
+ },
+ "dialogModalTasksPerSession": {
+  "name": "Frequent tasks in a dialog",
+  "says": "How many often repeated tasks need a dialog that blocks the page"
+ },
+ "dialogTerminatingButtons": {
+  "name": "Buttons that end a dialog",
+  "says": "How many buttons at the bottom of a dialog finish it"
+ },
+ "dialogPrimaryActionsMax": {
+  "name": "Filled buttons in a panel",
+  "says": "How many solid main actions an opened panel holds"
+ },
+ "dialogScrollDumpItems": {
+  "name": "Options in a heap",
+  "says": "How many unsorted options make a panel a heap to scroll"
+ },
+ "dialogFeatureRichItems": {
+  "name": "Items of a rich menu",
+  "says": "How many different entries make a menu rich in features"
+ },
+ "dialogNestingDepth": {
+  "name": "Dialogs opened inside dialogs",
+  "says": "How many dialogs deep a stack counts as nested"
+ },
+ "dialogNestedModalCount": {
+  "name": "Dialogs stacked on dialogs",
+  "says": "How many times a dialog opens another one on a traced path"
+ },
+ "dialogAnchorVisible": {
+  "name": "Visible share of the item",
+  "says": "Part of the clicked item that stays in view under an overlay"
+ },
+ "dialogPinnedIntersections": {
+  "name": "Overlays covering each other",
+  "says": "How many pairs of pinned overlays overlap"
+ },
+ "dialogStepsWithoutExit": {
+  "name": "Steps with no way out",
+  "says": "How many dialog or wizard steps lack Cancel, Back or Close"
+ },
+ "dialogCancelableOpSeconds": {
+  "name": "Task length needing Cancel",
+  "says": "How long a task runs before it must offer a Cancel"
+ },
+ "dialogCancelEffectSeconds": {
+  "name": "Time for Cancel to act",
+  "says": "How long a Cancel may take before the task visibly stops"
+ },
+ "dialogDeepStateLevels": {
+  "name": "Depth needing a path",
+  "says": "Levels deep from which an overlay must show its parents"
+ },
+ "dialogWayfindingOnDeep": {
+  "name": "Path links on deep steps",
+  "says": "How many path links a deep step shows, where none is a fault"
+ },
+ "emptyInstructionSentencesMax": {
+  "name": "Sentences of instruction",
+  "says": "How many sentences of how-to text may stay on a screen"
+ },
+ "emptyGuidanceExamplesMin": {
+  "name": "Hints with an example",
+  "says": "How many hints show a working example"
+ },
+ "emptyStoryElements": {
+  "name": "Parts of a guided flow",
+  "says": "How many story parts, such as setting and mood, a flow can carry"
+ },
+ "emptyStoryElementsPass": {
+  "name": "Parts needed to pass",
+  "says": "How many story parts a flow must show to pass the review"
+ },
+ "formRecallValuesTarget": {
+  "name": "Values to remember",
+  "says": "How many values a person must recall across a flow"
+ },
+ "formEdgeStringsMin": {
+  "name": "Odd inputs tried per field",
+  "says": "How many unusual but valid entries are tried in one field"
+ },
+ "formHintSizeGap": {
+  "name": "Hint smaller than its label",
+  "says": "How much smaller the hint text is than the label text"
+ },
+ "formHintSizeGapNever": {
+  "name": "Hint gap that looks wrong",
+  "says": "A size difference so small that it looks like a mistake"
+ },
+ "formRejectedSuggestions": {
+  "name": "Refusals before a hint stops",
+  "says": "How often a suggestion is refused before it stops appearing"
+ },
+ "formTierPickerOptionsMax": {
+  "name": "Options in a plan picker",
+  "says": "How many exclusive choices a plan picker holds"
+ },
+ "formRepeatedObjectsMin": {
+  "name": "Items before a macro pays",
+  "says": "How many items a task repeats on before a recorded action is due"
+ },
+ "formLanguagesMin": {
+  "name": "Languages before a layout plan",
+  "says": "How many languages ship before each needs its own layout"
+ },
+ "colorStrongTextShareMax": {
+  "name": "Share of text in colour",
+  "says": "Part of the texts in one window that wear the accent or a state colour"
+ },
+ "colorAccentAreaShareMax": {
+  "name": "Area share in accent colour",
+  "says": "Part of one window's area filled with the accent or state colours"
+ },
+ "colorSecondTextTier": {
+  "name": "Strength of second text colour",
+  "says": "How strong the second text grey is, as a part of the main text"
+ },
+ "affordDisabledOpacity": {
+  "name": "Strength of a disabled control",
+  "says": "How strong a disabled control looks, as a part of its normal strength"
+ },
+ "colorCommittedShare": {
+  "name": "Area of the bold colour",
+  "says": "Part of the screen one strong colour covers when colour leads the look"
+ },
+ "colorFullPaletteRoles": {
+  "name": "Named colour jobs, full palette",
+  "says": "How many jobs a colour has names for when the look uses many colours"
+ },
+ "colorEntityHuesMax": {
+  "name": "Hues for kinds of thing",
+  "says": "How many hues mark different kinds of thing in the product"
+ },
+ "colorCategoryHuesMax": {
+  "name": "Hues for categories",
+  "says": "How many hues mark categories when categories get a colour each"
+ },
+ "colorFieldBlobs": {
+  "name": "Blurred colour patches",
+  "says": "How many soft patches of brand colour a colour field holds"
+ },
+ "colorFieldBlurMin": {
+  "name": "Softness of a colour patch",
+  "says": "How much each colour patch is blurred"
+ },
+ "colorFieldReach": {
+  "name": "Reach of a colour field",
+  "says": "How far down the screen a colour field reaches before it fades"
+ },
+ "colorGreyNeutralSpreadDark": {
+  "name": "Grey drift on dark ground",
+  "says": "How far the three colour channels of a plain grey may differ on dark"
+ },
+ "colorGreyNeutralSpreadLight": {
+  "name": "Grey drift on light ground",
+  "says": "How far the three colour channels of a plain grey may differ on light"
+ },
+ "colorNearBlackLightness": {
+  "name": "Lightness of near black",
+  "says": "Lightness under which a ground counts as near black"
+ },
+ "formTouchFieldText": {
+  "name": "Text size of touch fields",
+  "says": "Size of the text inside a field on a touch screen"
+ },
+ "formOneColumnBelow": {
+  "name": "Window width for one column",
+  "says": "Window width under which a form falls into one column"
+ },
+ "formRapidSubmitClicks": {
+  "name": "Fast clicks on send",
+  "says": "How many quick clicks on a send button must make one request"
+ },
+ "formRangeMonthRows": {
+  "name": "Week rows of a range",
+  "says": "How many rows of weeks a month shows in a custom date range"
+ },
+ "dialogToastSeconds": {
+  "name": "Time a notice stays",
+  "says": "How long a notice with no button stays before it leaves"
+ },
+ "dialogToastStackMax": {
+  "name": "Notices on screen at once",
+  "says": "How many notices may pile up together"
+ },
+ "affordButtonLabelWords": {
+  "name": "Words on a button",
+  "says": "How many words a button label takes: a verb and its object"
+ },
+ "affordKeycapRadius": {
+  "name": "Corner of a key cap",
+  "says": "Rounding of the corners on a drawn keyboard key"
+ },
+ "affordFlickVelocity": {
+  "name": "Speed of a dismissing flick",
+  "says": "Release speed above which a quick flick closes a short drag"
+ },
+ "affordDragDirectionPx": {
+  "name": "Travel before a drag turns",
+  "says": "How far the pointer moves before the drag picks its direction"
+ },
+ "affordHoldConfirmSeconds": {
+  "name": "Time to fill a hold",
+  "says": "How long a press and hold takes to confirm"
+ },
+ "affordHoldSnapBackMs": {
+  "name": "Hold snap back time",
+  "says": "How long a released hold takes to return to rest"
+ },
+ "emptyTourSteps": {
+  "name": "Steps in a first tour",
+  "says": "How many steps an introduction tour has"
+ },
+ "colorMidToneFill": {
+  "name": "Lightness of a colour fill",
+  "says": "Lightness band of a strong fill that holds no text"
+ },
+ "colorScreenHues": {
+  "name": "Colour hues on one screen",
+  "says": "How many different hues one app screen shows, accent and states together"
+ },
+ "colorHueMerge": {
+  "name": "Hue distance of one colour",
+  "says": "How close two hues must be to count as the same colour"
+ },
+ "colorStatusHueDistance": {
+  "name": "Hue distance from accent",
+  "says": "Gap on the colour wheel between a state colour and the accent"
+ },
+ "colorChartRoles": {
+  "name": "Colour jobs in a chart",
+  "says": "How many chart colour jobs a theme gives names to"
+ },
+ "colorTokensOutOfRole": {
+  "name": "Colour names used off-job",
+  "says": "How many named colours serve a job other than their own"
+ },
+ "colorHueNamedSemantics": {
+  "name": "Role names holding a hue",
+  "says": "How many role colour names carry a hue word such as blue"
+ },
+ "colorRawLiteralsInComponents": {
+  "name": "Loose colour codes in parts",
+  "says": "How many raw colour codes sit inside the code of screen parts"
+ },
+ "colorComponentsReadingPrimitives": {
+  "name": "Parts reading raw colours",
+  "says": "How many parts take a raw palette colour instead of a role colour"
+ }
+}

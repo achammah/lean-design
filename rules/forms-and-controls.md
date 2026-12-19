@@ -331,3 +331,16 @@ Score = highest rung whose condition + all below hold. N/A if no instances on th
 - **10 — ✓** the meaning of Enter is shown wherever it differs from the usual one `[derived]`.
 Score = highest rung whose condition + all below hold. N/A if no instances on the surface.
 **Weight.** med (2): small, and met many times a day.
+
+### FORM-17 — The message field stands at the foot of a conversation
+**Rule.** In a conversation, the field where a person writes stands at the foot of the screen, and its send act and tools stand at its right end.
+**Grounding.** Measured, not derived from a book: the field stands at the foot on 32 of 35 (91%) of the conversation screens read, and its icon buttons stand at the right on 33 of 35 (94%). *(source: the real screens read for this library, counted by kind of part and by job of the screen)*
+**Objective test.** Find the writing field. It touches the bottom edge. Its send act is the last piece. Count the screens where it stands elsewhere: there should be none.
+**✗ WRONG.** A writing field at the top of a conversation.
+**✓ RIGHT.** The field at the foot with the send act at its right end.
+**Crop.** none.
+**Score — grounded ladder (0→10).**
+- **0 — ✗:** the field stands at the top or in the middle.
+- **5 — THRESHOLD:** the field stands at the foot.
+- **10 — ✓** + it stays in view when the keyboard opens.
+**Weight.** low (1): measured on screens that mostly follow the habit; it states a common place, not a proven benefit.

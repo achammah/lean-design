@@ -6,6 +6,8 @@
 <title>Design rules: Notes</title>
 <link rel="stylesheet" href="styles/look.css">
 <link rel="stylesheet" href="styles/screens.css">
+<link rel="stylesheet" href="styles/shell.css">
+<link rel="stylesheet" href="styles/find.css">
 <link rel="stylesheet" href="scenes/hierarchy.css">
 <link rel="stylesheet" href="scenes/layout.css">
 <link rel="stylesheet" href="scenes/spacing.css">
@@ -28,11 +30,23 @@
 <link rel="stylesheet" href="scenes/craft.css">
 <link rel="stylesheet" href="scenes/speed.css">
 <link rel="stylesheet" href="scenes/review-method.css">
+<link rel="stylesheet" href="scenes/layout-choice.css">
+<link rel="stylesheet" href="scenes/component-layout-a.css">
+<link rel="stylesheet" href="scenes/component-layout-b.css">
+<link rel="stylesheet" href="scenes/accessibility.css">
+<link rel="stylesheet" href="scenes/data-diagrams.css">
+<link rel="stylesheet" href="scenes/feedback-more.css">
+<link rel="stylesheet" href="scenes/forms-more.css">
+<link rel="stylesheet" href="scenes/sites-assistant.css">
+<link rel="stylesheet" href="scenes/placement.css">
+<link rel="stylesheet" href="scenes/systems-more.css">
 </head>
 <body data-page="notes">
 <div id="root"></div>
 <div class="toast" role="status"></div>
 <script src="data/rules.js"></script>
+<script src="data/rules-new.js"></script>
+<script src="src/shell.js"></script>
 <script src="scenes/hierarchy.js"></script>
 <script src="scenes/layout.js"></script>
 <script src="scenes/spacing.js"></script>
@@ -55,6 +69,22 @@
 <script src="scenes/craft.js"></script>
 <script src="scenes/speed.js"></script>
 <script src="scenes/review-method.js"></script>
+<script src="scenes/layout-choice.js"></script>
+<script src="scenes/component-layout-a.js"></script>
+<script src="scenes/component-layout-b.js"></script>
+<script src="scenes/accessibility.js"></script>
+<script src="scenes/data-diagrams.js"></script>
+<script src="scenes/feedback-more.js"></script>
+<script src="scenes/forms-more.js"></script>
+<script src="scenes/sites-assistant.js"></script>
+<script src="scenes/placement.js"></script>
+<script src="scenes/systems-more.js"></script>
+<script src="src/rulecard.js"></script>
+<script src="src/find.js"></script>
 <script src="src/app.js"></script>
+<script data-guard>
+/* a file that did not arrive leaves the page empty: load it once more, then say so */
+(function () { var r = document.getElementById('root'), k = 'again:' + location.pathname; function full() { return r && r.children.length; } addEventListener('load', function () { if (full()) { try { sessionStorage.removeItem(k); } catch (e) {} return; } var n = 1; try { n = +(sessionStorage.getItem(k) || 0); sessionStorage.setItem(k, n + 1); } catch (e) {} if (n < 3) return setTimeout(function () { location.reload(); }, 300); if (r) r.innerHTML = '<p style="padding:2rem">A file of this page did not arrive. Reload the page.</p>'; }); })();
+</script>
 </body>
 </html>

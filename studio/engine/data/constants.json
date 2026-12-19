@@ -1,0 +1,10 @@
+{
+  "crowded_text_cover": {
+    "value": 13.6,
+    "unit": "percent",
+    "meaning": "the share of the screen that text covers; 9 of 10 reference screens stay under it",
+    "source": "90th percentile of the text cover of the 41 library screens read in the example set (text atoms, box area over screen area)",
+    "date": "2026-12-17",
+    "depends_on": "the reading of the text atoms (engine/atoms.py, tagging) and the library readings; recompute when either changes"
+  }
+}

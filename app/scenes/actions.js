@@ -1,4 +1,4 @@
-/* Scenes of the group Actions (docs/SCENE-SPEC.md). Owned by the lane scenes-actions. */
+/* Scenes of the group Actions. */
 Object.assign(window.SCENES = window.SCENES || {}, {
   "AFFORD-1": {"period": 3200, "sentence": "Put things where people already expect them, like search at the top. Ship a big change as an opt-in first.", "html": '<div class="mini sc-afford1"><div class="mini-head">Settings</div><span class="srch"><span class="q">Search settings</span></span><span class="row">Account</span><span class="row">Alerts</span><span class="row">Privacy</span></div>'},
   "AFFORD-2": {"period": 3200, "sentence": "Make everything clickable look clickable. Make anything that does nothing look flat.", "html": '<div class="mini sc-afford2"><div class="mini-head">Invoice 204</div><div class="line"><span class="st">Paid</span></div><div class="line"><span class="act">View report</span></div></div>'},

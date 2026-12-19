@@ -1,10 +1,11 @@
-// Functionality defect 2: a stored note on a rule id the library no longer holds must not blank the page.
+// A stored note on a rule id the library no longer holds must not blank the page.
 import { start } from './lib.mjs';
+import { TOTAL } from '../expect.mjs';
 const t = await start('f2-retired-rule'); const { page: p, check } = t;
 await t.open(p, 'index.html');
 await t.seed(p, { notes: [{ n: 1, rule: 'HIER-1', kind: 'Comment', text: 'kept wording', neu: '' }, { n: 2, rule: 'OLD-99', kind: 'Update', text: 'old reason words', neu: 'old new words' }], seen: ['HIER-1', 'OLD-99'], seq: 2, last: 'OLD-99' });
 await t.open(p, 'index.html');
-check('Rules screen still lists 198 rules', (await p.locator('.item').count()) === 198, String(await p.locator('.item').count()));
+check(`Rules screen still lists ${TOTAL} rules`, (await p.locator('.item').count()) === TOTAL, String(await p.locator('.item').count()));
 check('Rules rail lists both notes', (await p.locator('.rail .note').count()) === 2, String(await p.locator('.rail .note').count()));
 await t.open(p, 'notes.html');
 const txt = await p.locator('.np > .l').innerText();

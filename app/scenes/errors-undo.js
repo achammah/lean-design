@@ -1,4 +1,4 @@
-/* Scenes of the group Errors and undo (docs/SCENE-SPEC.md). Owned by the lane scenes-errors-undo. */
+/* Scenes of the group Errors and undo. */
 Object.assign(window.SCENES = window.SCENES || {}, {
   "ERR-1": {period: 3200, sentence: "Accept input the way people type it. Clean up hyphens and spaces yourself instead of rejecting them.", html: '<div class="mini sc-err1"><span class="e1l">Phone number</span><div class="e1f"><span class="w">555-123-4567</span><span class="r">5551234567</span></div><div class="e1z"><div class="e1d"><span class="e1t">Digits only, please.</span><span class="e1k">OK</span></div><span class="e1s">Accepted</span></div></div>'},
   "ERR-2": {period: 3200, sentence: "Check each answer next to its box while people type. Do not wait for the submit button.", html: '<div class="mini sc-err2"><div class="e2b">3 errors. Fix them and submit again.</div><span class="e2l">Password</span><div class="e2f">pass1</div><div class="e2c"><span class="e2m e2bad"><i>✗</i>8 characters minimum</span><span class="e2m e2ok"><i>✓</i>One number</span><span class="e2m e2bad"><i>✗</i>One special character</span></div><span class="e2s">Create account</span></div>'},

@@ -1,5 +1,6 @@
 // J3: Find the rules on one subject.  PW=<playwright-core index.js> node tests/journeys/j3.mjs
 import { start, txt, idAt, addNote } from './lib.mjs';
+import { TOTAL } from '../expect.mjs';
 const { page, check, open, finish } = await start('J3');
 await open('index.html');
 const total = await page.locator('.item').count();
@@ -10,7 +11,7 @@ await page.fill('.search input', word);
 await page.waitForFunction((t) => document.querySelectorAll('.item').length < t, total, { timeout: 5000 }).catch(() => {});
 const n = await page.locator('.item').count();
 const crumbs = await txt(page, '.crumbs');
-check('J3.1 the list narrows and the head counts "n of 198"', n > 0 && n < total && (await page.locator(`[data-item="${word}"]`).count()) === 1 && crumbs.includes(`${n} of 198`), `${n} items; ${crumbs}`);
+check(`J3.1 the list narrows and the head counts "n of ${TOTAL}"`, n > 0 && n < total && (await page.locator(`[data-item="${word}"]`).count()) === 1 && crumbs.includes(`${n} of ${TOTAL}`), `${n} items; ${crumbs}`);
 const texts = await page.locator('.item').allInnerTexts();
 check('J3.1 every rule shown matches the word (the id of one rule)', texts.every((t) => t.toLowerCase().includes(word.toLowerCase())), `${texts.length} checked`);
 await page.fill('.search input', 'zzzzqq');

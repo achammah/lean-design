@@ -171,7 +171,7 @@ Score = highest rung whose condition + all below hold. N/A if no instances on th
 - On a screen of headings written as clauses: a label that reads as a sentence reads as written by a machine and makes the screen wordy.
 - On a staff schedule: a status line written as a sentence breaks the order of importance.
 Mechanism: a name is read at a glance and compared with its neighbours; a sentence must be read to its end, and its figure hides in the middle.
-**Objective test.** List every label, status, heading and tab of the screen. A short text with a count inside words, or a short line that ends with a full stop, reads as a sentence. More than 0 = fail. Running text in a body, a help panel or a message is exempt.
+**Objective test.** List every label, status, heading and tab of the screen. A short text with a count inside words, or a short line that ends with a full stop, reads as a sentence. More than 0 = fail. Running text in a body, a help panel or a message is exempt. Measured on 29 graded screens: the sentence check flags 6 of 7 rejected screens and 14 of 22 accepted ones, because durations and amounts read as sentences (for example a count of days late); the rule does not yet separate the grades, and the check needs those forms left out.
 **✗ WRONG.** A status line on a schedule that says five people are missing, written as a sentence in large type above the table.
 **✓ RIGHT.** Missing 5, as a name and a figure in the bar above the table, in the size of the other labels.
 **Crop.** none.

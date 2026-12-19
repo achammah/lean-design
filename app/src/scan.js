@@ -1,0 +1,23 @@
+/* The scan over a picture that is being read. A band of light travels over it; edges and words light up where it passes; a named part draws its own frame. */
+(function () {
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  window.SCAN = function (host, opts) {
+    const cv = document.createElement('canvas'); cv.className = 'scan'; host.append(cv); const c = cv.getContext('2d'); let W = 0, H = 0, dpr = 1, raf = 0, t0 = performance.now(), last = t0, y = 0, dir = 1, stop = 0, end = 0; const edges = [], words = [], parts = [], S = { dim: 0 };
+    const size = () => { const b = host.getBoundingClientRect(); dpr = Math.min(2, devicePixelRatio || 1); W = b.width; H = b.height; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }; size(); const ro = new ResizeObserver(size); ro.observe(host);
+    const ease = (t) => (t < .5 ? 2 * t * t : 1 - (2 - 2 * t) ** 2 / 2), PASS = 2100; let k = 0;
+    const cross = (a, b, p, q) => a <= Math.max(p, q) && b >= Math.min(p, q);
+    function rect(b, r) { const x = b[0] * W, y0 = b[1] * H, w = (b[2] - b[0]) * W, h = (b[3] - b[1]) * H; c.beginPath(); if (c.roundRect) c.roundRect(x, y0, w, h, Math.min(r, w / 2, h / 2)); else c.rect(x, y0, w, h); }
+    function frame(now) { const dt = Math.min(60, now - last); last = now; k += dt / PASS; if (k >= 1) { k -= 1; dir = -dir; } const was = y; y = dir > 0 ? ease(k) : 1 - ease(k); if (end) stop = Math.min(1, (now - end) / 700); const on = 1 - stop; S.dim += ((end ? 0 : 1) - S.dim) * Math.min(1, dt / 260);
+      c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, H); c.fillStyle = `rgba(12,13,17,${(.56 * S.dim).toFixed(3)})`; c.fillRect(0, 0, W, H);
+      const Y = y * H, R = Math.max(70, H * .17); c.globalCompositeOperation = 'destination-out'; let g = c.createLinearGradient(0, Y - R, 0, Y + R); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(.5, `rgba(0,0,0,${.95 * on})`); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(0, Y - R, W, 2 * R); c.globalCompositeOperation = 'source-over';
+      /* a field of points near the band */
+      const st = Math.max(13, W / 62); c.fillStyle = '#fff'; for (let yy = Math.floor((Y - R * .8) / st) * st; yy < Y + R * .8; yy += st) { const d = 1 - Math.abs(yy - Y) / (R * .8); if (d <= 0 || yy < 0 || yy > H) continue; for (let x = st / 2; x < W; x += st) { const n = .5 + .5 * Math.sin(x * .05 + now * .004 + yy * .03); c.globalAlpha = .34 * d * d * n * on; c.fillRect(x, yy, 1.5, 1.5); } } c.globalAlpha = 1;
+      for (const w of words) { if (cross(w.b[1], w.b[3], was, y)) w.l = 1; w.l *= Math.exp(-dt / 620); if (w.l > .02) { c.fillStyle = `rgba(255,122,61,${(.55 * w.l * on).toFixed(3)})`; rect(w.b, 3); c.fill(); } }
+      for (const e of edges) { if (cross(e.b[1], e.b[3], was, y)) e.l = 1; e.l = Math.max(e.l * Math.exp(-dt / 900), e.seen ? .13 : 0); if (e.l > .9) e.seen = 1; if (e.l > .02) { c.strokeStyle = `rgba(255,255,255,${(.8 * e.l * on).toFixed(3)})`; c.lineWidth = 1; rect(e.b, 5); c.stroke(); } }
+      for (const p of parts) { p.t += dt; const q = Math.min(1, p.t / 520), z = 1 - (1 - q) ** 3, x0 = p.b[0] * W, yy = p.b[1] * H, w = (p.b[2] - p.b[0]) * W, h = (p.b[3] - p.b[1]) * H, L = 2 * (w + h); c.save(); c.strokeStyle = '#FF6A2B'; c.lineWidth = 2; c.shadowColor = 'rgba(255,106,43,.9)'; c.shadowBlur = 14 * (1 - q) + 2; c.setLineDash([L * z, L]); c.globalAlpha = end ? 1 - stop : 1; rect([x0 / W, yy / H, (x0 + w) / W, (yy + h) / H], 5); c.stroke(); if (q < 1) { c.globalAlpha = .12 * (1 - q) * on; c.fillStyle = '#FF6A2B'; c.setLineDash([]); c.fill(); } c.restore(); }
+      /* the band */
+      g = c.createLinearGradient(0, Y - dir * R * .62, 0, Y); g.addColorStop(0, 'rgba(255,106,43,0)'); g.addColorStop(1, `rgba(255,106,43,${(.3 * on).toFixed(3)})`); c.fillStyle = g; c.fillRect(0, Math.min(Y, Y - dir * R * .62), W, R * .62); c.save(); c.shadowColor = 'rgba(255,106,43,1)'; c.shadowBlur = 18; c.fillStyle = `rgba(255,214,194,${on.toFixed(3)})`; c.fillRect(0, Y - 1, W, 2); c.restore();
+      if (stop < 1) raf = requestAnimationFrame(frame); else { ro.disconnect(); cv.remove(); if (S.done) S.done(); } }
+    if (still.matches) { cv.style.display = 'none'; } else raf = requestAnimationFrame(frame);
+    return { edges(L) { L.forEach((b) => edges.push({ b, l: 0 })); }, words(L) { L.forEach((b) => words.push({ b, l: 0 })); }, part(b) { parts.push({ b, t: 0 }); }, where: () => y, end: () => new Promise((ok) => { if (still.matches) { cv.remove(); return ok(); } S.done = ok; end = performance.now(); }), off() { cancelAnimationFrame(raf); ro.disconnect(); cv.remove(); } }; };
+})();

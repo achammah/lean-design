@@ -1,0 +1,21 @@
+{
+ "PERF-1": "Each main route has a measured time, compared with a written budget.",
+ "PERF-2": "The first, cold load is measured apart from the warm one and has a named plan.",
+ "PERF-3": "Independent data is fetched together, and a revisited screen reloads only what changed.",
+ "PERF-4": "The size of what ships is measured, and any change in size is stated.",
+ "PERF-5": "A speed complaint is closed only with a number, which is measured again each round.",
+ "PERF-6": "Pictures and fonts ship light and no bigger than their box; the top picture loads first.",
+ "PERF-7": "Animation stays smooth on an ordinary phone, and a heavy effect stops when it scrolls away.",
+ "PERF-8": "A long list draws only the rows near the screen.",
+ "PERF-9": "Fonts load in few files, and the ones the first view needs load ahead.",
+ "METH-1": "A review names the exact element and where it fails, and gives a testable fix.",
+ "METH-2": "The prettiest screen is tested hardest, with its tasks run from start to end.",
+ "METH-3": "A review uses fixed cold-viewer checks, such as a blur test, not a feeling of confusion.",
+ "METH-4": "A flaw is rated by what it costs: money and lost work first, small nits last.",
+ "METH-5": "A review says why a screen looks wrong, and names the cause and the fix.",
+ "METH-6": "Screens are checked with the longest names, biggest numbers and empty or huge lists.",
+ "METH-7": "Each flaw is traced to its trade-off: what it costs the user and what it earns.",
+ "METH-8": "Parts are removed one at a time, and what goes without any loss is cut.",
+ "METH-9": "The still screens are judged first, then the app is driven to confirm the verdict.",
+ "METH-10": "Both ends of every limit are checked, since too much and too little are both faults."
+}

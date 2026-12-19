@@ -1,0 +1,1082 @@
+{
+ "_help": "Where a rule is asked. One row for each rule that does not speak about every screen. devices: the screen's device must be one of them. needs: one of these kinds of element must stand on the screen. screens: the id of the screen's job (data/atlas, group pages) starts with one of these; with `or_needs` a screen that has such an element counts too. A rule with no row is asked on every screen.",
+ "CHOICE-3": {
+  "devices": [
+   "phone"
+  ],
+  "level": "page"
+ },
+ "FORM-12": {
+  "devices": [
+   "phone"
+  ],
+  "level": "part"
+ },
+ "FORM-14": {
+  "devices": [
+   "phone"
+  ],
+  "level": "part"
+ },
+ "LAY-13": {
+  "devices": [
+   "phone"
+  ],
+  "level": "group"
+ },
+ "NAV-14": {
+  "devices": [
+   "phone"
+  ],
+  "level": "group"
+ },
+ "LAY-18": {
+  "devices": [
+   "phone"
+  ],
+  "level": "page"
+ },
+ "LAY-15": {
+  "devices": [
+   "tablet",
+   "phone"
+  ],
+  "level": "page"
+ },
+ "AFFORD-15": {
+  "needs": [
+   "dialog",
+   "stepper",
+   "popover",
+   "panel"
+  ],
+  "level": "page"
+ },
+ "DLG-8": {
+  "needs": [
+   "dialog",
+   "popover",
+   "menu"
+  ],
+  "level": "group"
+ },
+ "CHOICE-9": {
+  "needs": [
+   "dialog",
+   "popover",
+   "menu"
+  ],
+  "level": "group"
+ },
+ "NAV-9": {
+  "screens": [
+   "p-record",
+   "p-person",
+   "p-product",
+   "p-place",
+   "p-doc-lines",
+   "p-message",
+   "p-run",
+   "p-recipe",
+   "p-ticket",
+   "p-receipt"
+  ],
+  "or_needs": [
+   "breadcrumb"
+  ],
+  "level": "page"
+ },
+ "NAV-15": {
+  "needs": [
+   "breadcrumb"
+  ],
+  "level": "group"
+ },
+ "LAY-17": {
+  "needs": [
+   "site-footer"
+  ],
+  "level": "page"
+ },
+ "NAV-13": {
+  "needs": [
+   "side-nav"
+  ],
+  "level": "group"
+ },
+ "NAV-16": {
+  "needs": [
+   "search-field",
+   "filter-bar",
+   "top-bar"
+  ],
+  "level": "kind"
+ },
+ "LAY-16": {
+  "needs": [
+   "page-header"
+  ],
+  "level": "page"
+ },
+ "A11Y-1": {
+  "level": "kind"
+ },
+ "A11Y-2": {
+  "level": "page"
+ },
+ "A11Y-3": {
+  "level": "part"
+ },
+ "A11Y-4": {
+  "level": "page"
+ },
+ "A11Y-5": {
+  "level": "page"
+ },
+ "A11Y-6": {
+  "level": "page"
+ },
+ "A11Y-7": {
+  "level": "page"
+ },
+ "A11Y-8": {
+  "level": "page"
+ },
+ "AFFORD-1": {
+  "level": "page"
+ },
+ "AFFORD-2": {
+  "level": "page"
+ },
+ "AFFORD-3": {
+  "level": "page"
+ },
+ "AFFORD-4": {
+  "level": "page"
+ },
+ "AFFORD-5": {
+  "level": "part"
+ },
+ "AFFORD-6": {
+  "level": "page"
+ },
+ "AFFORD-7": {
+  "level": "page"
+ },
+ "AFFORD-8": {
+  "level": "page"
+ },
+ "AFFORD-9": {
+  "level": "page"
+ },
+ "AFFORD-10": {
+  "level": "page"
+ },
+ "AFFORD-11": {
+  "level": "group"
+ },
+ "AFFORD-12": {
+  "level": "kind"
+ },
+ "AFFORD-13": {
+  "level": "page"
+ },
+ "AFFORD-14": {
+  "level": "part"
+ },
+ "AFFORD-16": {
+  "level": "page"
+ },
+ "AFFORD-17": {
+  "level": "page"
+ },
+ "COLOR-1": {
+  "level": "page"
+ },
+ "COLOR-2": {
+  "level": "page"
+ },
+ "COLOR-3": {
+  "level": "page"
+ },
+ "COLOR-4": {
+  "level": "page"
+ },
+ "COLOR-5": {
+  "level": "page"
+ },
+ "COLOR-6": {
+  "level": "page"
+ },
+ "COLOR-7": {
+  "level": "page"
+ },
+ "COLOR-8": {
+  "level": "page"
+ },
+ "COLOR-9": {
+  "level": "kind"
+ },
+ "COLOR-10": {
+  "level": "page"
+ },
+ "COLOR-11": {
+  "level": "page"
+ },
+ "COLOR-12": {
+  "level": "page"
+ },
+ "COLOR-13": {
+  "level": "page"
+ },
+ "COLOR-14": {
+  "level": "page"
+ },
+ "COLOR-15": {
+  "level": "page"
+ },
+ "XCON-1": {
+  "level": "group"
+ },
+ "XCON-2": {
+  "level": "group"
+ },
+ "XCON-3": {
+  "level": "page"
+ },
+ "XCON-4": {
+  "level": "page"
+ },
+ "XCON-5": {
+  "level": "group"
+ },
+ "XCON-6": {
+  "level": "part"
+ },
+ "XCON-7": {
+  "level": "page"
+ },
+ "XCON-8": {
+  "level": "group"
+ },
+ "XCON-9": {
+  "level": "page"
+ },
+ "COPY-1": {
+  "level": "page"
+ },
+ "COPY-2": {
+  "level": "page"
+ },
+ "COPY-3": {
+  "level": "page"
+ },
+ "COPY-4": {
+  "level": "page"
+ },
+ "COPY-5": {
+  "level": "page"
+ },
+ "COPY-6": {
+  "level": "page"
+ },
+ "COPY-7": {
+  "level": "page",
+  "things": [
+   "assistant"
+  ]
+ },
+ "COPY-8": {
+  "level": "page"
+ },
+ "CRAFT-1": {
+  "level": "page"
+ },
+ "CRAFT-2": {
+  "level": "page"
+ },
+ "CRAFT-3": {
+  "level": "page"
+ },
+ "CRAFT-4": {
+  "level": "page"
+ },
+ "CRAFT-5": {
+  "level": "group"
+ },
+ "CRAFT-6": {
+  "level": "page"
+ },
+ "CRAFT-7": {
+  "level": "page"
+ },
+ "CRAFT-8": {
+  "level": "page"
+ },
+ "CRAFT-9": {
+  "level": "group"
+ },
+ "CRAFT-10": {
+  "level": "page"
+ },
+ "CRAFT-11": {
+  "level": "page"
+ },
+ "CRAFT-12": {
+  "level": "page"
+ },
+ "CRAFT-13": {
+  "level": "part"
+ },
+ "DATA-1": {
+  "level": "group"
+ },
+ "DATA-2": {
+  "level": "group"
+ },
+ "DATA-3": {
+  "level": "group",
+  "things": [
+   "figures"
+  ]
+ },
+ "DATA-4": {
+  "level": "page",
+  "things": [
+   "figures"
+  ]
+ },
+ "DATA-5": {
+  "level": "group",
+  "things": [
+   "table"
+  ]
+ },
+ "DATA-6": {
+  "level": "kind"
+ },
+ "DATA-7": {
+  "level": "group"
+ },
+ "DATA-8": {
+  "level": "group",
+  "things": [
+   "figures"
+  ]
+ },
+ "DATA-9": {
+  "level": "page"
+ },
+ "DATA-10": {
+  "level": "kind",
+  "things": [
+   "chart"
+  ]
+ },
+ "DATA-11": {
+  "level": "kind",
+  "things": [
+   "chart"
+  ]
+ },
+ "DATA-12": {
+  "level": "page"
+ },
+ "DATA-13": {
+  "level": "page",
+  "things": [
+   "chart"
+  ]
+ },
+ "DATA-14": {
+  "level": "kind",
+  "things": [
+   "chart"
+  ]
+ },
+ "DATA-15": {
+  "level": "kind",
+  "things": [
+   "chart"
+  ]
+ },
+ "DATA-16": {
+  "level": "kind",
+  "things": [
+   "chart"
+  ]
+ },
+ "DATA-17": {
+  "level": "kind"
+ },
+ "DENS-1": {
+  "level": "group"
+ },
+ "DENS-2": {
+  "level": "page"
+ },
+ "DENS-3": {
+  "level": "page"
+ },
+ "DENS-4": {
+  "level": "kind"
+ },
+ "DENS-5": {
+  "level": "page"
+ },
+ "DENS-6": {
+  "level": "group"
+ },
+ "DENS-7": {
+  "level": "page"
+ },
+ "DENS-8": {
+  "level": "group"
+ },
+ "DENS-9": {
+  "level": "page"
+ },
+ "DENS-10": {
+  "level": "page"
+ },
+ "DENS-11": {
+  "level": "kind"
+ },
+ "DEPTH-1": {
+  "level": "page"
+ },
+ "DEPTH-2": {
+  "level": "page"
+ },
+ "DEPTH-3": {
+  "level": "group"
+ },
+ "DEPTH-4": {
+  "level": "page"
+ },
+ "DEPTH-5": {
+  "level": "group"
+ },
+ "DIAG-1": {
+  "level": "kind",
+  "things": [
+   "diagram"
+  ]
+ },
+ "DIAG-2": {
+  "level": "kind",
+  "things": [
+   "diagram"
+  ]
+ },
+ "DIAG-3": {
+  "level": "kind",
+  "things": [
+   "diagram"
+  ]
+ },
+ "DIAG-4": {
+  "level": "kind",
+  "things": [
+   "diagram"
+  ]
+ },
+ "EMPTY-1": {
+  "level": "kind"
+ },
+ "EMPTY-2": {
+  "level": "page"
+ },
+ "EMPTY-3": {
+  "level": "page"
+ },
+ "EMPTY-4": {
+  "level": "page"
+ },
+ "EMPTY-5": {
+  "level": "group"
+ },
+ "ERR-1": {
+  "level": "group"
+ },
+ "ERR-2": {
+  "level": "group",
+  "things": [
+   "form"
+  ]
+ },
+ "ERR-3": {
+  "level": "group"
+ },
+ "ERR-4": {
+  "level": "group"
+ },
+ "ERR-5": {
+  "level": "group"
+ },
+ "ERR-6": {
+  "level": "kind"
+ },
+ "ERR-7": {
+  "level": "page"
+ },
+ "ERR-8": {
+  "level": "page"
+ },
+ "ERR-9": {
+  "level": "page"
+ },
+ "ERR-10": {
+  "level": "page"
+ },
+ "FEED-1": {
+  "level": "kind"
+ },
+ "FEED-2": {
+  "level": "kind"
+ },
+ "FEED-3": {
+  "level": "page"
+ },
+ "FEED-4": {
+  "level": "kind"
+ },
+ "FEED-5": {
+  "level": "page"
+ },
+ "FEED-6": {
+  "level": "group"
+ },
+ "FEED-7": {
+  "level": "page"
+ },
+ "FEED-8": {
+  "level": "page"
+ },
+ "FEED-9": {
+  "level": "group"
+ },
+ "FEED-10": {
+  "level": "page"
+ },
+ "FEED-11": {
+  "level": "page"
+ },
+ "FEED-12": {
+  "level": "page"
+ },
+ "FEED-13": {
+  "level": "page"
+ },
+ "FEED-14": {
+  "level": "group"
+ },
+ "FEED-15": {
+  "level": "page"
+ },
+ "FEED-16": {
+  "level": "page"
+ },
+ "FORM-1": {
+  "level": "group",
+  "things": [
+   "form"
+  ]
+ },
+ "FORM-2": {
+  "level": "group",
+  "things": [
+   "form"
+  ]
+ },
+ "FORM-3": {
+  "level": "part",
+  "things": [
+   "form"
+  ]
+ },
+ "FORM-4": {
+  "level": "part",
+  "things": [
+   "form"
+  ]
+ },
+ "FORM-5": {
+  "level": "part",
+  "things": [
+   "form"
+  ]
+ },
+ "FORM-6": {
+  "level": "part",
+  "things": [
+   "form"
+  ]
+ },
+ "FORM-7": {
+  "level": "page",
+  "things": [
+   "form"
+  ]
+ },
+ "FORM-8": {
+  "level": "group",
+  "things": [
+   "form"
+  ]
+ },
+ "FORM-9": {
+  "level": "page",
+  "things": [
+   "form"
+  ]
+ },
+ "FORM-10": {
+  "level": "page",
+  "things": [
+   "form"
+  ]
+ },
+ "FORM-11": {
+  "level": "page",
+  "things": [
+   "form"
+  ]
+ },
+ "FORM-13": {
+  "level": "page",
+  "things": [
+   "form"
+  ]
+ },
+ "FORM-15": {
+  "level": "part",
+  "things": [
+   "form"
+  ]
+ },
+ "FORM-16": {
+  "level": "page",
+  "things": [
+   "form"
+  ]
+ },
+ "FORM-17": {
+  "level": "kind",
+  "things": [
+   "assistant"
+  ]
+ },
+ "GEN-1": {
+  "level": "group",
+  "things": [
+   "assistant"
+  ]
+ },
+ "GEN-2": {
+  "level": "page",
+  "things": [
+   "assistant"
+  ]
+ },
+ "GEN-3": {
+  "level": "group",
+  "things": [
+   "assistant"
+  ]
+ },
+ "GEST-1": {
+  "level": "page"
+ },
+ "GEST-2": {
+  "level": "page"
+ },
+ "GEST-3": {
+  "level": "group"
+ },
+ "GEST-4": {
+  "level": "page"
+ },
+ "GEST-5": {
+  "level": "page"
+ },
+ "GEST-6": {
+  "level": "group"
+ },
+ "GEST-7": {
+  "level": "page"
+ },
+ "HIER-1": {
+  "level": "page"
+ },
+ "HIER-2": {
+  "level": "group"
+ },
+ "HIER-3": {
+  "level": "group"
+ },
+ "HIER-4": {
+  "level": "group"
+ },
+ "HIER-5": {
+  "level": "page"
+ },
+ "HIER-6": {
+  "level": "page"
+ },
+ "HIER-7": {
+  "level": "group"
+ },
+ "HIER-8": {
+  "level": "page"
+ },
+ "HIER-9": {
+  "level": "group"
+ },
+ "HIER-10": {
+  "level": "page"
+ },
+ "HIER-11": {
+  "level": "page"
+ },
+ "HIER-12": {
+  "level": "kind"
+ },
+ "HIER-13": {
+  "level": "group"
+ },
+ "LAY-1": {
+  "level": "page"
+ },
+ "LAY-2": {
+  "level": "page"
+ },
+ "LAY-3": {
+  "level": "page"
+ },
+ "LAY-4": {
+  "level": "page"
+ },
+ "LAY-5": {
+  "level": "page"
+ },
+ "LAY-6": {
+  "level": "page"
+ },
+ "LAY-7": {
+  "level": "page"
+ },
+ "LAY-8": {
+  "level": "group"
+ },
+ "LAY-9": {
+  "level": "page"
+ },
+ "LAY-10": {
+  "level": "page"
+ },
+ "LAY-11": {
+  "level": "kind"
+ },
+ "LAY-12": {
+  "level": "page"
+ },
+ "LAY-14": {
+  "level": "part"
+ },
+ "LAY-19": {
+  "level": "group"
+ },
+ "CHOICE-1": {
+  "level": "page"
+ },
+ "CHOICE-2": {
+  "level": "page"
+ },
+ "CHOICE-4": {
+  "level": "page"
+ },
+ "CHOICE-5": {
+  "level": "group"
+ },
+ "CHOICE-6": {
+  "level": "page"
+ },
+ "CHOICE-7": {
+  "level": "group"
+ },
+ "CHOICE-8": {
+  "level": "group"
+ },
+ "LOC-1": {
+  "level": "page"
+ },
+ "LOC-2": {
+  "level": "page"
+ },
+ "LOC-3": {
+  "level": "page"
+ },
+ "NAV-1": {
+  "level": "page"
+ },
+ "NAV-2": {
+  "level": "page"
+ },
+ "NAV-3": {
+  "level": "group"
+ },
+ "NAV-4": {
+  "level": "page"
+ },
+ "NAV-5": {
+  "level": "group",
+  "things": [
+   "tabs"
+  ]
+ },
+ "NAV-6": {
+  "level": "page"
+ },
+ "NAV-7": {
+  "level": "group"
+ },
+ "NAV-8": {
+  "level": "group"
+ },
+ "NAV-10": {
+  "level": "page"
+ },
+ "NAV-11": {
+  "level": "page"
+ },
+ "NAV-12": {
+  "level": "page"
+ },
+ "NAV-17": {
+  "level": "page"
+ },
+ "DLG-1": {
+  "level": "group"
+ },
+ "DLG-2": {
+  "level": "group"
+ },
+ "DLG-3": {
+  "level": "group"
+ },
+ "DLG-4": {
+  "level": "group"
+ },
+ "DLG-5": {
+  "level": "part",
+  "things": [
+   "tabs"
+  ]
+ },
+ "DLG-6": {
+  "level": "group"
+ },
+ "DLG-7": {
+  "level": "group"
+ },
+ "DLG-9": {
+  "level": "page"
+ },
+ "DLG-10": {
+  "level": "page"
+ },
+ "SHOW-1": {
+  "level": "page"
+ },
+ "SHOW-2": {
+  "level": "page"
+ },
+ "SHOW-3": {
+  "level": "group"
+ },
+ "SPACE-1": {
+  "level": "page"
+ },
+ "SPACE-2": {
+  "level": "page"
+ },
+ "SPACE-3": {
+  "level": "page"
+ },
+ "SPACE-4": {
+  "level": "page"
+ },
+ "SPACE-5": {
+  "level": "page"
+ },
+ "SPACE-6": {
+  "level": "page"
+ },
+ "SPACE-7": {
+  "level": "page"
+ },
+ "TABLE-1": {
+  "level": "group",
+  "things": [
+   "table"
+  ]
+ },
+ "TABLE-2": {
+  "level": "group",
+  "things": [
+   "table"
+  ]
+ },
+ "TABLE-3": {
+  "level": "group",
+  "things": [
+   "table"
+  ]
+ },
+ "TABLE-4": {
+  "level": "group",
+  "things": [
+   "table"
+  ]
+ },
+ "TABLE-5": {
+  "level": "group",
+  "things": [
+   "table"
+  ]
+ },
+ "TABLE-6": {
+  "level": "page",
+  "things": [
+   "table"
+  ]
+ },
+ "TABLE-7": {
+  "level": "group",
+  "things": [
+   "table"
+  ]
+ },
+ "TABLE-8": {
+  "level": "group",
+  "things": [
+   "table"
+  ]
+ },
+ "TABLE-9": {
+  "level": "group",
+  "things": [
+   "table"
+  ]
+ },
+ "TYPE-1": {
+  "level": "page"
+ },
+ "TYPE-2": {
+  "level": "page"
+ },
+ "TYPE-3": {
+  "level": "page"
+ },
+ "TYPE-4": {
+  "level": "page"
+ },
+ "TYPE-5": {
+  "level": "page"
+ },
+ "TYPE-6": {
+  "level": "group"
+ },
+ "TYPE-7": {
+  "level": "page"
+ },
+ "TYPE-8": {
+  "level": "page"
+ },
+ "TYPE-9": {
+  "level": "page"
+ },
+ "_levels": "level: page, group, kind or part (engine/levels.py). A question runs on its own level; the rule helpers check this column.",
+ "_things": "things: the rule is asked only when one of these stands on the screen (engine/presence.py: chart, table, tabs, assistant, form, diagram, list, figures). The rule helpers check this column.",
+ "CRAFT-6.diagram": {
+  "things": [
+   "diagram"
+  ]
+ },
+ "CRAFT-6.picture": {
+  "things": [
+   "figures"
+  ]
+ },
+ "CRAFT-6.point": {
+  "things": [
+   "figures",
+   "chart",
+   "diagram"
+  ]
+ },
+ "A11Y-1.label": {
+  "kinds": [
+   "field",
+   "input",
+   "textarea",
+   "search-field"
+  ]
+ },
+ "A11Y-1.icon": {
+  "kinds": [
+   "icon-button",
+   "icon",
+   "more",
+   "close"
+  ]
+ },
+ "AFFORD-9.verbs": {
+  "kinds": [
+   "button",
+   "button-primary"
+  ]
+ },
+ "AFFORD-9.icons": {
+  "kinds": [
+   "icon-button",
+   "icon",
+   "more",
+   "close"
+  ]
+ },
+ "AFFORD-10.one": {
+  "kinds": [
+   "button",
+   "button-primary"
+  ]
+ },
+ "AFFORD-10.looks": {
+  "kinds": [
+   "button",
+   "button-primary"
+  ]
+ },
+ "_kinds": "kinds: the element kinds that the question speaks of; a part of another kind named in a change is dropped (engine/scope.kinds_for).",
+ "DATA-4.basis": {
+  "kinds": [
+   "value",
+   "price",
+   "total",
+   "stat"
+  ]
+ },
+ "_blind": {
+  "_help": "Questions that a still picture cannot judge, listed in `keys` as RULE.key (engine/scope.py skip_reason: a picture cannot show it): a name that no picture shows, a placeholder that is a label, an idea of the page, the use of an area. They are not asked, and a verdict that rests on them alone costs nothing.",
+  "keys": [
+   "A11Y-1.icon",
+   "A11Y-1.label",
+   "AFFORD-9.icons",
+   "CRAFT-6.move",
+   "LAY-10.home",
+   "CRAFT-12.swap",
+   "COLOR-2.few"
+  ]
+ }
+}

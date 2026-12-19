@@ -1,4 +1,4 @@
-/* Scenes of the group Grouping (docs/SCENE-SPEC.md). Owned by the lane scenes-grouping. */
+/* Scenes of the group Grouping. */
 Object.assign(window.SCENES = window.SCENES || {}, {
   "GEST-1": {"period": 3200, "sentence": "Keep each label close to its own field and farther from the field above, so everyone sees what belongs together.", "html": "<div class=\"mini sc-gest1\"><div class=\"g1l\">Full name</div><div class=\"g1f\"></div><div class=\"g1l\">Card number</div><div class=\"g1f\"></div><div class=\"g1l\">Billing city</div><div class=\"g1f\"></div></div>"},
   "GEST-2": {"period": 3200, "sentence": "Give the same job the same look everywhere. Two different looks for one action suggest a difference that isn't there.", "html": "<div class=\"mini sc-gest2\"><div class=\"g2r\"><span class=\"g2t\">Invoice draft</span><span class=\"g2b\">Save</span></div><div class=\"g2r\"><span class=\"g2t\">Profile details</span><span class=\"g2b g2x\">Save</span></div></div>"},

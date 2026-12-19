@@ -1,0 +1,9 @@
+/* The account button in the top bar, and its window. It reuses the page's own pill, tabs, fields and window. */
+.bar .acct { flex: none; max-width: 160px; }
+.bar .acct span { overflow: hidden; text-overflow: ellipsis; }
+.bar .acct svg.i { display: none; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.bar .acct[hidden] { display: none; }
+.acct9 .tabs0 { margin-bottom: 20px; }
+.acct9 [hidden] { display: none; }
+/* the bar is tight below 1100 wide: a person icon, the word stays in the tooltip */
+@media (max-width: 1100px) { .bar .acct { width: 40px; padding: 0; } .bar .acct span { display: none; } .bar .acct svg.i { display: block; margin: 0; } }

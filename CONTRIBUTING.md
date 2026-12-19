@@ -37,9 +37,9 @@ Run these from the repository root.
 
 | Check | Command | Needs | Result on a clean checkout |
 |---|---|---|---|
-| Proofs: no two rules contradict, every number is typed, every reference is real | `cd lean && lake build` | Lean toolchain named in `lean/lean-toolchain`, installed with `elan` | `Build completed successfully (41 jobs).` |
+| Proofs: no two rules contradict, every number is typed, every reference is real | `cd lean && lake build` | Lean toolchain named in `lean/lean-toolchain`, installed with `elan` | `Build completed successfully.` |
 | No long quotes | `cd lean && python3 -I tools/check_quotes.py` | python3 | `RESULT: PASS, 0 quoted runs over 8 words` |
-| Regenerate the rule files | `cd lean && lake env lean --run Main.lean ../rules` | Lean toolchain | `31 rule files written from the source, 271 rules, 271 rules with every number typed, 0 loose numbers` |
+| Regenerate the rule files | `cd lean && lake env lean --run Main.lean ../rules` | Lean toolchain | `32 rule files written from the source, 296 rules, 296 rules with every number typed, 0 loose numbers` |
 | Install script | `bash tests/install_test.sh` | bash | see below |
 | Page measurer and hook | `bash tools/measure/test.sh` | node, python3, `playwright-core` with WebKit | see below |
 
@@ -47,7 +47,7 @@ After the regeneration, `git status` shows the rule files that your change touch
 
 Two checks do not pass on every machine, so compare with a clean checkout before you blame your change:
 
-- `bash tests/install_test.sh` ends with `PASS: SKILL.md and 33 rule files installed (expected 33)` on a clean checkout. The number follows the count of files in `rules/`.
+- `bash tests/install_test.sh` ends with `PASS: SKILL.md and 34 rule files installed (expected 34)` on a clean checkout. The number follows the count of files in `rules/`.
 - `bash tools/measure/test.sh` needs the npm package `playwright-core` and its WebKit browser. Without them it prints `measure: cannot load playwright-core (set LEAN_PLAYWRIGHT)` and ends with `== 3 passed, 21 failed`. Install the package in your own environment to run it. Only a change to `tools/measure/` or `hooks/` needs it.
 
 ## Open the pull request

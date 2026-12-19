@@ -1,0 +1,2716 @@
+{
+ "method": "logit_all_rule",
+ "features": [
+  "intercept",
+  "logit(yA)",
+  "logit(yB)",
+  "logit(yC lowest)",
+  "logit(yC mean)",
+  "min(nfail,3)",
+  "nfail>0",
+  "nfacts>0"
+ ],
+ "weights": [
+  0.44255,
+  -0.60261,
+  -0.28953,
+  -0.06396,
+  0.07827,
+  0.10322,
+  -0.1405,
+  -0.64933
+ ],
+ "rule_intercepts": {
+  "AFFORD-10": -0.14441,
+  "AFFORD-15": -0.0543,
+  "AFFORD-2": -0.34656,
+  "AFFORD-3": 0.90463,
+  "AFFORD-4": 0.20354,
+  "AFFORD-6": -0.44617,
+  "AFFORD-9": -0.40914,
+  "COLOR-10": 0.10685,
+  "COLOR-12": -0.75047,
+  "COLOR-3": -0.00694,
+  "COLOR-6": 0.00746,
+  "COLOR-7": 0.046,
+  "COLOR-8": 0.29076,
+  "COPY-1": -0.22747,
+  "COPY-3": 0.33689,
+  "COPY-6": -0.00935,
+  "COPY-8": -0.37426,
+  "CRAFT-11": -0.16558,
+  "CRAFT-13": 0.31283,
+  "DATA-8": -0.26245,
+  "DENS-11": -0.22122,
+  "DENS-2": -0.12501,
+  "DENS-3": -0.19919,
+  "DEPTH-1": -0.09723,
+  "DEPTH-2": -0.23298,
+  "FEED-9": -0.20587,
+  "FORM-12": -0.35568,
+  "FORM-4": -0.03902,
+  "GEST-1": 0.07917,
+  "GEST-2": 0.24456,
+  "GEST-5": 0.26233,
+  "HIER-1": -0.52845,
+  "HIER-3": 0.09113,
+  "HIER-4": 0.4621,
+  "HIER-6": 0.18843,
+  "HIER-8": -0.17862,
+  "LAY-1": -0.84327,
+  "LAY-12": 1.37244,
+  "LAY-4": -0.0236,
+  "LAY-5": 0.43246,
+  "LAY-7": 0.45715,
+  "LAY-9": -0.01533,
+  "LOC-1": -0.11441,
+  "NAV-1": 0.50653,
+  "NAV-2": 0.07964,
+  "SPACE-1": 0.23765,
+  "SPACE-2": -0.73796,
+  "SPACE-3": 0.24521,
+  "SPACE-4": -0.11176,
+  "SPACE-5": 0.52532,
+  "SPACE-6": -0.13627,
+  "SPACE-7": -0.05118,
+  "TABLE-1": 0.60936,
+  "TABLE-5": -0.18729,
+  "TABLE-6": 0.13093,
+  "TABLE-7": -0.30667,
+  "TYPE-1": -0.56095,
+  "TYPE-2": -0.02797,
+  "TYPE-3": 0.22999,
+  "TYPE-4": -0.53516,
+  "TYPE-5": 0.24524,
+  "XCON-1": -0.38698,
+  "XCON-2": 0.55924,
+  "XCON-5": 0.25133
+ },
+ "platt": [
+  0.00153,
+  1.06726
+ ],
+ "broken_at": 0.76198,
+ "kept_at": 0.28344,
+ "prior_broken_in_data": 0.5,
+ "eps": 0.001,
+ "set_aside": [
+  "DEPTH-1",
+  "DEPTH-2",
+  "FEED-9",
+  "GEST-5",
+  "HIER-1",
+  "HIER-4",
+  "LAY-12",
+  "LAY-7",
+  "LAY-9",
+  "SPACE-2",
+  "SPACE-3",
+  "SPACE-4",
+  "SPACE-5",
+  "TABLE-1",
+  "TYPE-4"
+ ],
+ "trained_on": {
+  "pictures": 754,
+  "groups": 377,
+  "rules": 64,
+  "templates": 12
+ },
+ "note": "p_broken is calibrated on held-back templates at 50 of 100 broken pictures; verdict() rebases it to another prior",
+ "score": {
+  "p0": 0.762,
+  "k": 2,
+  "tau": 11.3414,
+  "place": true,
+  "main_from_x": 0.17,
+  "main_from_y": 0.09,
+  "main_bonus": 0.5,
+  "counts": "only the rules in rule_intercepts and not in set_aside, with the verdict broken and p above p0",
+  "fitted_on": "list, record, dashboard with 0, 1, 3, 6, 12, 20 planted faults; judged on form and settings and on 24 reference pictures"
+ },
+ "real": {
+  "forms": [
+   "choice4_ultra",
+   "verify"
+  ],
+  "weights": [
+   -0.51943,
+   0.5282,
+   -0.11345,
+   0.28765,
+   -0.13238,
+   0.62971,
+   -0.19528
+  ],
+  "features": [
+   "intercept",
+   "logit P(broken) choice4",
+   "logit P(absent) choice4",
+   "logit P(broken) second look",
+   "logit P(absent) second look",
+   "logit prior confirmed",
+   "logit prior absent"
+  ],
+  "questions": {
+   "A11Y-1.icon": {
+    "n": 12,
+    "confirmed": 9,
+    "absent": 1
+   },
+   "A11Y-1.label": {
+    "n": 12,
+    "confirmed": 5,
+    "absent": 3
+   },
+   "A11Y-3.one": {
+    "n": 12,
+    "confirmed": 5,
+    "absent": 0
+   },
+   "A11Y-7.flag": {
+    "n": 12,
+    "confirmed": 1,
+    "absent": 8
+   },
+   "AFFORD-2.sign": {
+    "n": 12,
+    "confirmed": 8,
+    "absent": 0
+   },
+   "AFFORD-2.honest": {
+    "n": 12,
+    "confirmed": 3,
+    "absent": 0
+   },
+   "AFFORD-3.distinct": {
+    "n": 12,
+    "confirmed": 7,
+    "absent": 0
+   },
+   "AFFORD-4.state": {
+    "n": 12,
+    "confirmed": 1,
+    "absent": 1
+   },
+   "AFFORD-5.confirm": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 10
+   },
+   "AFFORD-6.size": {
+    "n": 12,
+    "confirmed": 4,
+    "absent": 0
+   },
+   "AFFORD-6.apart": {
+    "n": 12,
+    "confirmed": 4,
+    "absent": 0
+   },
+   "AFFORD-6.place": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 9
+   },
+   "AFFORD-7.map": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 6
+   },
+   "AFFORD-8.equal": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 10
+   },
+   "AFFORD-9.icons": {
+    "n": 12,
+    "confirmed": 6,
+    "absent": 1
+   },
+   "AFFORD-9.verbs": {
+    "n": 12,
+    "confirmed": 7,
+    "absent": 0
+   },
+   "AFFORD-10.one": {
+    "n": 12,
+    "confirmed": 8,
+    "absent": 0
+   },
+   "AFFORD-10.danger": {
+    "n": 12,
+    "confirmed": 1,
+    "absent": 8
+   },
+   "AFFORD-10.looks": {
+    "n": 12,
+    "confirmed": 3,
+    "absent": 0
+   },
+   "AFFORD-11.dup": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 11
+   },
+   "AFFORD-12.clean": {
+    "n": 12,
+    "confirmed": 1,
+    "absent": 5
+   },
+   "AFFORD-13.menu": {
+    "n": 12,
+    "confirmed": 1,
+    "absent": 8
+   },
+   "AFFORD-13.apart": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 12
+   },
+   "AFFORD-14.pick": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 6
+   },
+   "AFFORD-15.exit": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 9
+   },
+   "AFFORD-15.trail": {
+    "n": 12,
+    "confirmed": 1,
+    "absent": 10
+   },
+   "COLOR-2.few": {
+    "n": 12,
+    "confirmed": 1,
+    "absent": 0
+   },
+   "COLOR-3.few": {
+    "n": 12,
+    "confirmed": 8,
+    "absent": 0
+   },
+   "COLOR-3.lines": {
+    "n": 12,
+    "confirmed": 6,
+    "absent": 3
+   },
+   "COLOR-5.tint": {
+    "n": 12,
+    "confirmed": 2,
+    "absent": 0
+   },
+   "COLOR-5.ink": {
+    "n": 12,
+    "confirmed": 5,
+    "absent": 0
+   },
+   "COLOR-6.floor": {
+    "n": 12,
+    "confirmed": 9,
+    "absent": 0
+   },
+   "COLOR-6.labels": {
+    "n": 12,
+    "confirmed": 3,
+    "absent": 6
+   },
+   "COLOR-7.second": {
+    "n": 12,
+    "confirmed": 2,
+    "absent": 1
+   },
+   "COLOR-7.apart": {
+    "n": 12,
+    "confirmed": 1,
+    "absent": 5
+   },
+   "COLOR-8.role": {
+    "n": 12,
+    "confirmed": 8,
+    "absent": 0
+   },
+   "COLOR-8.same": {
+    "n": 12,
+    "confirmed": 3,
+    "absent": 0
+   },
+   "COLOR-9.one": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 11
+   },
+   "COLOR-10.white": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 1
+   },
+   "COLOR-11.brand": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 0
+   },
+   "COLOR-12.steps": {
+    "n": 12,
+    "confirmed": 1,
+    "absent": 11
+   },
+   "XCON-1.alike": {
+    "n": 12,
+    "confirmed": 8,
+    "absent": 0
+   },
+   "XCON-2.corners": {
+    "n": 12,
+    "confirmed": 1,
+    "absent": 0
+   },
+   "XCON-3.scale": {
+    "n": 12,
+    "confirmed": 4,
+    "absent": 0
+   },
+   "XCON-3.variants": {
+    "n": 12,
+    "confirmed": 2,
+    "absent": 0
+   },
+   "XCON-5.near": {
+    "n": 12,
+    "confirmed": 4,
+    "absent": 0
+   },
+   "XCON-6.wording": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 3
+   },
+   "XCON-7.utilities": {
+    "n": 12,
+    "confirmed": 2,
+    "absent": 3
+   },
+   "XCON-8.format": {
+    "n": 12,
+    "confirmed": 5,
+    "absent": 4
+   },
+   "XCON-8.depth": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 9
+   },
+   "COPY-1.names": {
+    "n": 12,
+    "confirmed": 2,
+    "absent": 0
+   },
+   "COPY-1.once": {
+    "n": 6,
+    "confirmed": 2,
+    "absent": 0
+   },
+   "COPY-2.scan": {
+    "n": 12,
+    "confirmed": 1,
+    "absent": 0
+   },
+   "COPY-3.plain": {
+    "n": 12,
+    "confirmed": 2,
+    "absent": 0
+   },
+   "COPY-3.forms": {
+    "n": 6,
+    "confirmed": 1,
+    "absent": 0
+   },
+   "COPY-3.status": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 9
+   },
+   "COPY-4.marks": {
+    "n": 6,
+    "confirmed": 2,
+    "absent": 0
+   },
+   "COPY-4.case": {
+    "n": 12,
+    "confirmed": 11,
+    "absent": 0
+   },
+   "COPY-4.voice": {
+    "n": 6,
+    "confirmed": 0,
+    "absent": 0
+   },
+   "COPY-4.names": {
+    "n": 12,
+    "confirmed": 3,
+    "absent": 0
+   },
+   "COPY-5.own": {
+    "n": 12,
+    "confirmed": 1,
+    "absent": 10
+   },
+   "COPY-6.order": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 0
+   },
+   "COPY-7.tells": {
+    "n": 6,
+    "confirmed": 2,
+    "absent": 0
+   },
+   "COPY-7.shape": {
+    "n": 6,
+    "confirmed": 0,
+    "absent": 0
+   },
+   "COPY-8.names": {
+    "n": 12,
+    "confirmed": 3,
+    "absent": 0
+   },
+   "CRAFT-1.one-scale": {
+    "n": 12,
+    "confirmed": 2,
+    "absent": 0
+   },
+   "CRAFT-3.corners": {
+    "n": 12,
+    "confirmed": 1,
+    "absent": 0
+   },
+   "CRAFT-3.voice": {
+    "n": 12,
+    "confirmed": 3,
+    "absent": 0
+   },
+   "CRAFT-5.bar": {
+    "n": 12,
+    "confirmed": 2,
+    "absent": 0
+   },
+   "CRAFT-5.flat": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 0
+   },
+   "CRAFT-5.tint": {
+    "n": 12,
+    "confirmed": 3,
+    "absent": 0
+   },
+   "CRAFT-6.move": {
+    "n": 12,
+    "confirmed": 7,
+    "absent": 0
+   },
+   "CRAFT-6.picture": {
+    "n": 12,
+    "confirmed": 1,
+    "absent": 7
+   },
+   "CRAFT-6.point": {
+    "n": 12,
+    "confirmed": 1,
+    "absent": 5
+   },
+   "CRAFT-6.diagram": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 12
+   },
+   "CRAFT-7.care": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 1
+   },
+   "CRAFT-7.next": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 2
+   },
+   "CRAFT-7.room": {
+    "n": 12,
+    "confirmed": 2,
+    "absent": 0
+   },
+   "CRAFT-9.ratio": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 8
+   },
+   "CRAFT-9.slots": {
+    "n": 12,
+    "confirmed": 1,
+    "absent": 3
+   },
+   "CRAFT-9.logos": {
+    "n": 12,
+    "confirmed": 1,
+    "absent": 4
+   },
+   "CRAFT-9.words": {
+    "n": 12,
+    "confirmed": 1,
+    "absent": 8
+   },
+   "CRAFT-11.marks": {
+    "n": 12,
+    "confirmed": 1,
+    "absent": 0
+   },
+   "CRAFT-11.never": {
+    "n": 6,
+    "confirmed": 4,
+    "absent": 0
+   },
+   "CRAFT-12.copy": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 1
+   },
+   "CRAFT-12.own": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 0
+   },
+   "CRAFT-12.swap": {
+    "n": 12,
+    "confirmed": 7,
+    "absent": 0
+   },
+   "CRAFT-13.set": {
+    "n": 12,
+    "confirmed": 6,
+    "absent": 0
+   },
+   "CRAFT-13.emoji": {
+    "n": 12,
+    "confirmed": 3,
+    "absent": 0
+   },
+   "CRAFT-13.ground": {
+    "n": 12,
+    "confirmed": 6,
+    "absent": 0
+   },
+   "CRAFT-13.size": {
+    "n": 12,
+    "confirmed": 1,
+    "absent": 0
+   },
+   "DATA-1.pop": {
+    "n": 12,
+    "confirmed": 2,
+    "absent": 4
+   },
+   "DATA-1.fills": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 12
+   },
+   "DATA-2.lead": {
+    "n": 12,
+    "confirmed": 2,
+    "absent": 7
+   },
+   "DATA-2.labelled": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 6
+   },
+   "DATA-2.template": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 9
+   },
+   "DATA-3.compare": {
+    "n": 12,
+    "confirmed": 2,
+    "absent": 9
+   },
+   "DATA-3.spark": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 12
+   },
+   "DATA-3.one": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 11
+   },
+   "DATA-4.labels": {
+    "n": 12,
+    "confirmed": 1,
+    "absent": 11
+   },
+   "DATA-4.numeral": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 9
+   },
+   "DATA-4.basis": {
+    "n": 12,
+    "confirmed": 4,
+    "absent": 7
+   },
+   "DATA-4.mark": {
+    "n": 12,
+    "confirmed": 2,
+    "absent": 9
+   },
+   "DATA-5.order": {
+    "n": 12,
+    "confirmed": 2,
+    "absent": 7
+   },
+   "DATA-5.sort": {
+    "n": 12,
+    "confirmed": 2,
+    "absent": 8
+   },
+   "DATA-6.quiet": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 11
+   },
+   "DATA-7.tally": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 11
+   },
+   "DATA-7.adds": {
+    "n": 12,
+    "confirmed": 2,
+    "absent": 7
+   },
+   "DATA-7.region": {
+    "n": 12,
+    "confirmed": 1,
+    "absent": 10
+   },
+   "DATA-8.right": {
+    "n": 12,
+    "confirmed": 1,
+    "absent": 6
+   },
+   "DATA-8.precision": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 6
+   },
+   "DATA-8.clean": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 2
+   },
+   "DATA-9.two": {
+    "n": 12,
+    "confirmed": 2,
+    "absent": 6
+   },
+   "DATA-10.same": {
+    "n": 6,
+    "confirmed": 0,
+    "absent": 6
+   },
+   "DATA-10.heads": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 12
+   },
+   "DATA-11.type": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 11
+   },
+   "DATA-11.parts": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 12
+   },
+   "DATA-11.axis": {
+    "n": 6,
+    "confirmed": 0,
+    "absent": 5
+   },
+   "DATA-11.neutral": {
+    "n": 12,
+    "confirmed": 2,
+    "absent": 10
+   },
+   "DATA-11.flat": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 10
+   },
+   "DATA-11.empty": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 12
+   },
+   "DATA-12.real": {
+    "n": 12,
+    "confirmed": 2,
+    "absent": 0
+   },
+   "DATA-12.rows": {
+    "n": 12,
+    "confirmed": 1,
+    "absent": 6
+   },
+   "DATA-12.twice": {
+    "n": 12,
+    "confirmed": 1,
+    "absent": 2
+   },
+   "DATA-12.claim": {
+    "n": 12,
+    "confirmed": 1,
+    "absent": 10
+   },
+   "DATA-13.few": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 9
+   },
+   "DATA-13.lead": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 11
+   },
+   "DATA-13.act": {
+    "n": 12,
+    "confirmed": 1,
+    "absent": 10
+   },
+   "DATA-13.fold": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 9
+   },
+   "DATA-15.bullet": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 12
+   },
+   "DATA-15.funnel": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 12
+   },
+   "DATA-16.expected": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 12
+   },
+   "DATA-17.rate": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 12
+   },
+   "DATA-17.source": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 12
+   },
+   "DENS-1.first": {
+    "n": 12,
+    "confirmed": 3,
+    "absent": 0
+   },
+   "DENS-1.answers": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 0
+   },
+   "DENS-2.chunks": {
+    "n": 12,
+    "confirmed": 3,
+    "absent": 3
+   },
+   "DENS-2.tabs": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 6
+   },
+   "DENS-3.ink": {
+    "n": 12,
+    "confirmed": 5,
+    "absent": 0
+   },
+   "DENS-3.gutter": {
+    "n": 12,
+    "confirmed": 5,
+    "absent": 0
+   },
+   "DENS-4.merge": {
+    "n": 12,
+    "confirmed": 1,
+    "absent": 10
+   },
+   "DENS-5.status": {
+    "n": 12,
+    "confirmed": 2,
+    "absent": 1
+   },
+   "DENS-5.sink": {
+    "n": 12,
+    "confirmed": 1,
+    "absent": 0
+   },
+   "DENS-6.compete": {
+    "n": 12,
+    "confirmed": 5,
+    "absent": 0
+   },
+   "DENS-7.twice": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 9
+   },
+   "DENS-7.inside": {
+    "n": 12,
+    "confirmed": 2,
+    "absent": 0
+   },
+   "DENS-8.labels": {
+    "n": 12,
+    "confirmed": 6,
+    "absent": 1
+   },
+   "DENS-10.layers": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 0
+   },
+   "DENS-11.rest": {
+    "n": 12,
+    "confirmed": 2,
+    "absent": 5
+   },
+   "DENS-11.dense": {
+    "n": 12,
+    "confirmed": 1,
+    "absent": 8
+   },
+   "DEPTH-1.light": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 6
+   },
+   "DEPTH-1.press": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 5
+   },
+   "DEPTH-2.scale": {
+    "n": 6,
+    "confirmed": 0,
+    "absent": 6
+   },
+   "DEPTH-2.soft": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 6
+   },
+   "DEPTH-3.edge": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 0
+   },
+   "DEPTH-3.one": {
+    "n": 12,
+    "confirmed": 1,
+    "absent": 0
+   },
+   "DEPTH-3.rings": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 12
+   },
+   "DEPTH-4.classes": {
+    "n": 12,
+    "confirmed": 5,
+    "absent": 0
+   },
+   "DEPTH-4.decor": {
+    "n": 12,
+    "confirmed": 1,
+    "absent": 0
+   },
+   "DEPTH-5.top": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 11
+   },
+   "DEPTH-5.dim": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 11
+   },
+   "DIAG-1.title": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 12
+   },
+   "DIAG-1.few": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 12
+   },
+   "DIAG-2.pass": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 12
+   },
+   "DIAG-2.own": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 12
+   },
+   "DIAG-3.usual": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 12
+   },
+   "DIAG-3.decide": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 12
+   },
+   "DIAG-4.words": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 12
+   },
+   "DIAG-4.key": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 12
+   },
+   "DIAG-4.few": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 12
+   },
+   "EMPTY-1.parts": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 12
+   },
+   "EMPTY-1.chrome": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 12
+   },
+   "EMPTY-1.kind": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 12
+   },
+   "EMPTY-2.inflow": {
+    "n": 12,
+    "confirmed": 1,
+    "absent": 7
+   },
+   "EMPTY-2.skip": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 12
+   },
+   "EMPTY-5.why": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 12
+   },
+   "ERR-1.last": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 11
+   },
+   "ERR-2.near": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 12
+   },
+   "ERR-2.edge": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 12
+   },
+   "ERR-2.count": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 12
+   },
+   "ERR-3.polite": {
+    "n": 12,
+    "confirmed": 1,
+    "absent": 11
+   },
+   "ERR-3.plain": {
+    "n": 12,
+    "confirmed": 1,
+    "absent": 11
+   },
+   "ERR-3.way": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 11
+   },
+   "ERR-4.ask": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 12
+   },
+   "ERR-5.names": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 12
+   },
+   "ERR-5.preview": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 12
+   },
+   "ERR-6.cancel": {
+    "n": 12,
+    "confirmed": 1,
+    "absent": 11
+   },
+   "ERR-8.two": {
+    "n": 12,
+    "confirmed": 1,
+    "absent": 9
+   },
+   "FEED-2.stage": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 11
+   },
+   "FEED-2.advance": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 11
+   },
+   "FEED-4.shape": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 12
+   },
+   "FEED-4.frame": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 12
+   },
+   "FEED-6.care": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 12
+   },
+   "FEED-6.next": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 12
+   },
+   "FEED-9.alike": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 10
+   },
+   "FEED-9.columns": {
+    "n": 12,
+    "confirmed": 2,
+    "absent": 8
+   },
+   "FEED-9.some": {
+    "n": 12,
+    "confirmed": 4,
+    "absent": 7
+   },
+   "FEED-14.pause": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 12
+   },
+   "FORM-1.few": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 9
+   },
+   "FORM-2.free": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 10
+   },
+   "FORM-2.split": {
+    "n": 12,
+    "confirmed": 1,
+    "absent": 11
+   },
+   "FORM-3.form": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 12
+   },
+   "FORM-4.hint": {
+    "n": 12,
+    "confirmed": 3,
+    "absent": 9
+   },
+   "FORM-4.label": {
+    "n": 12,
+    "confirmed": 4,
+    "absent": 5
+   },
+   "FORM-5.consent": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 11
+   },
+   "FORM-6.live": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 12
+   },
+   "FORM-7.shape": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 10
+   },
+   "FORM-7.mark": {
+    "n": 12,
+    "confirmed": 1,
+    "absent": 11
+   },
+   "FORM-8.panel": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 11
+   },
+   "FORM-8.cards": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 12
+   },
+   "FORM-9.standard": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 1
+   },
+   "FORM-12.size": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 11
+   },
+   "FORM-12.column": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 11
+   },
+   "FORM-12.hit": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 11
+   },
+   "FORM-13.live": {
+    "n": 12,
+    "confirmed": 3,
+    "absent": 8
+   },
+   "FORM-14.view": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 12
+   },
+   "FORM-15.code": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 12
+   },
+   "FORM-15.way": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 12
+   },
+   "FORM-17.foot": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 10
+   },
+   "GEN-1.source": {
+    "n": 12,
+    "confirmed": 1,
+    "absent": 11
+   },
+   "GEN-1.said": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 11
+   },
+   "GEN-1.none": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 12
+   },
+   "GEN-3.whole": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 12
+   },
+   "GEN-3.button": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 12
+   },
+   "GEN-3.apart": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 12
+   },
+   "GEST-1.near": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 1
+   },
+   "GEST-1.gaps": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 0
+   },
+   "GEST-2.alike": {
+    "n": 12,
+    "confirmed": 8,
+    "absent": 0
+   },
+   "GEST-2.grey": {
+    "n": 12,
+    "confirmed": 2,
+    "absent": 2
+   },
+   "GEST-3.boxes": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 0
+   },
+   "GEST-3.joined": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 0
+   },
+   "GEST-4.line": {
+    "n": 12,
+    "confirmed": 4,
+    "absent": 0
+   },
+   "GEST-4.gaze": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 11
+   },
+   "GEST-5.light": {
+    "n": 12,
+    "confirmed": 3,
+    "absent": 0
+   },
+   "GEST-5.cards": {
+    "n": 12,
+    "confirmed": 6,
+    "absent": 0
+   },
+   "GEST-5.long": {
+    "n": 12,
+    "confirmed": 3,
+    "absent": 3
+   },
+   "GEST-6.groups": {
+    "n": 12,
+    "confirmed": 3,
+    "absent": 7
+   },
+   "GEST-7.straight": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 0
+   },
+   "HIER-1.first": {
+    "n": 12,
+    "confirmed": 5,
+    "absent": 0
+   },
+   "HIER-1.unequal": {
+    "n": 12,
+    "confirmed": 1,
+    "absent": 0
+   },
+   "HIER-2.levers": {
+    "n": 6,
+    "confirmed": 1,
+    "absent": 1
+   },
+   "HIER-3.soft": {
+    "n": 12,
+    "confirmed": 4,
+    "absent": 2
+   },
+   "HIER-4.labels": {
+    "n": 6,
+    "confirmed": 0,
+    "absent": 1
+   },
+   "HIER-5.opens": {
+    "n": 12,
+    "confirmed": 2,
+    "absent": 0
+   },
+   "HIER-6.icons": {
+    "n": 12,
+    "confirmed": 2,
+    "absent": 0
+   },
+   "HIER-7.answers": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 12
+   },
+   "HIER-7.buried": {
+    "n": 12,
+    "confirmed": 1,
+    "absent": 10
+   },
+   "HIER-8.budget": {
+    "n": 12,
+    "confirmed": 7,
+    "absent": 0
+   },
+   "HIER-8.stack": {
+    "n": 12,
+    "confirmed": 3,
+    "absent": 0
+   },
+   "HIER-9.pick": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 12
+   },
+   "HIER-11.order": {
+    "n": 12,
+    "confirmed": 4,
+    "absent": 0
+   },
+   "HIER-11.cta": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 3
+   },
+   "HIER-12.kicker": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 1
+   },
+   "HIER-13.scope": {
+    "n": 12,
+    "confirmed": 2,
+    "absent": 7
+   },
+   "LAY-1.weight": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 0
+   },
+   "LAY-1.tiles": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 8
+   },
+   "LAY-2.mirror": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 0
+   },
+   "LAY-2.centred": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 0
+   },
+   "LAY-3.thirds": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 4
+   },
+   "LAY-4.natural": {
+    "n": 12,
+    "confirmed": 1,
+    "absent": 0
+   },
+   "LAY-4.shell": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 0
+   },
+   "LAY-4.line": {
+    "n": 12,
+    "confirmed": 2,
+    "absent": 6
+   },
+   "LAY-5.edges": {
+    "n": 12,
+    "confirmed": 2,
+    "absent": 0
+   },
+   "LAY-5.labels": {
+    "n": 12,
+    "confirmed": 2,
+    "absent": 3
+   },
+   "LAY-5.tiles": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 9
+   },
+   "LAY-7.zones": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 0
+   },
+   "LAY-8.ground": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 0
+   },
+   "LAY-9.overlap": {
+    "n": 12,
+    "confirmed": 3,
+    "absent": 0
+   },
+   "LAY-10.home": {
+    "n": 12,
+    "confirmed": 2,
+    "absent": 0
+   },
+   "LAY-11.template": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 4
+   },
+   "LAY-11.reason": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 0
+   },
+   "LAY-12.hair": {
+    "n": 12,
+    "confirmed": 4,
+    "absent": 0
+   },
+   "LAY-13.safe": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 10
+   },
+   "LAY-14.whole": {
+    "n": 12,
+    "confirmed": 1,
+    "absent": 1
+   },
+   "LAY-15.tablet": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 12
+   },
+   "LAY-16.top": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 2
+   },
+   "LAY-17.last": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 10
+   },
+   "LAY-18.strip": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 10
+   },
+   "LAY-19.top": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 11
+   },
+   "CHOICE-2.usual": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 0
+   },
+   "CHOICE-3.redrawn": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 10
+   },
+   "CHOICE-4.columns": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 0
+   },
+   "CHOICE-5.menu": {
+    "n": 12,
+    "confirmed": 1,
+    "absent": 6
+   },
+   "CHOICE-5.foot": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 12
+   },
+   "CHOICE-6.views": {
+    "n": 12,
+    "confirmed": 1,
+    "absent": 0
+   },
+   "CHOICE-7.above": {
+    "n": 12,
+    "confirmed": 1,
+    "absent": 7
+   },
+   "CHOICE-8.object": {
+    "n": 12,
+    "confirmed": 3,
+    "absent": 3
+   },
+   "CHOICE-9.one": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 9
+   },
+   "CHOICE-9.phone": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 11
+   },
+   "LOC-1.formats": {
+    "n": 6,
+    "confirmed": 2,
+    "absent": 0
+   },
+   "LOC-1.abbr": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 6
+   },
+   "LOC-2.mirror": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 12
+   },
+   "LOC-2.signed": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 12
+   },
+   "LOC-3.marks": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 12
+   },
+   "LOC-3.breaks": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 12
+   },
+   "NAV-1.site": {
+    "n": 12,
+    "confirmed": 4,
+    "absent": 0
+   },
+   "NAV-1.page": {
+    "n": 12,
+    "confirmed": 3,
+    "absent": 0
+   },
+   "NAV-1.sections": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 2
+   },
+   "NAV-1.here": {
+    "n": 12,
+    "confirmed": 2,
+    "absent": 4
+   },
+   "NAV-1.search": {
+    "n": 12,
+    "confirmed": 4,
+    "absent": 2
+   },
+   "NAV-2.earn": {
+    "n": 12,
+    "confirmed": 2,
+    "absent": 4
+   },
+   "NAV-2.deep": {
+    "n": 12,
+    "confirmed": 1,
+    "absent": 11
+   },
+   "NAV-3.count": {
+    "n": 12,
+    "confirmed": 4,
+    "absent": 3
+   },
+   "NAV-3.one": {
+    "n": 12,
+    "confirmed": 2,
+    "absent": 3
+   },
+   "NAV-3.both": {
+    "n": 12,
+    "confirmed": 6,
+    "absent": 3
+   },
+   "NAV-3.short": {
+    "n": 12,
+    "confirmed": 1,
+    "absent": 5
+   },
+   "NAV-3.apart": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 5
+   },
+   "NAV-4.util": {
+    "n": 12,
+    "confirmed": 1,
+    "absent": 4
+   },
+   "NAV-5.loud": {
+    "n": 12,
+    "confirmed": 3,
+    "absent": 4
+   },
+   "NAV-5.fused": {
+    "n": 12,
+    "confirmed": 1,
+    "absent": 6
+   },
+   "NAV-7.same": {
+    "n": 12,
+    "confirmed": 1,
+    "absent": 8
+   },
+   "NAV-8.map": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 12
+   },
+   "NAV-8.back": {
+    "n": 6,
+    "confirmed": 0,
+    "absent": 6
+   },
+   "NAV-9.bearing": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 6
+   },
+   "NAV-12.top": {
+    "n": 12,
+    "confirmed": 1,
+    "absent": 3
+   },
+   "NAV-13.left": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 6
+   },
+   "NAV-14.foot": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 12
+   },
+   "NAV-15.top": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 10
+   },
+   "NAV-16.top": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 7
+   },
+   "NAV-17.logo": {
+    "n": 12,
+    "confirmed": 2,
+    "absent": 4
+   },
+   "DLG-1.inplace": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 11
+   },
+   "DLG-2.title": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 11
+   },
+   "DLG-2.one": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 11
+   },
+   "DLG-3.modal": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 11
+   },
+   "DLG-3.modeless": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 12
+   },
+   "DLG-4.law": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 11
+   },
+   "DLG-5.row": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 9
+   },
+   "DLG-6.one": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 11
+   },
+   "DLG-7.free": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 11
+   },
+   "DLG-7.whole": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 11
+   },
+   "DLG-8.exit": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 11
+   },
+   "DLG-8.cancel": {
+    "n": 12,
+    "confirmed": 1,
+    "absent": 11
+   },
+   "DLG-8.trail": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 12
+   },
+   "SHOW-1.start": {
+    "n": 12,
+    "confirmed": 1,
+    "absent": 0
+   },
+   "SHOW-1.one": {
+    "n": 6,
+    "confirmed": 0,
+    "absent": 2
+   },
+   "SHOW-1.acts": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 10
+   },
+   "SHOW-1.band": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 0
+   },
+   "SHOW-2.visual": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 10
+   },
+   "SHOW-2.centre": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 11
+   },
+   "SHOW-3.pace": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 11
+   },
+   "SHOW-3.proof": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 11
+   },
+   "SHOW-3.close": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 12
+   },
+   "SPACE-1.room": {
+    "n": 12,
+    "confirmed": 2,
+    "absent": 0
+   },
+   "SPACE-2.scale": {
+    "n": 6,
+    "confirmed": 1,
+    "absent": 0
+   },
+   "SPACE-3.same": {
+    "n": 12,
+    "confirmed": 3,
+    "absent": 0
+   },
+   "SPACE-3.steps": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 0
+   },
+   "SPACE-4.within": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 0
+   },
+   "SPACE-4.label": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 2
+   },
+   "SPACE-4.heading": {
+    "n": 12,
+    "confirmed": 1,
+    "absent": 2
+   },
+   "SPACE-5.nearest": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 1
+   },
+   "SPACE-6.size": {
+    "n": 12,
+    "confirmed": 4,
+    "absent": 0
+   },
+   "SPACE-6.apart": {
+    "n": 12,
+    "confirmed": 5,
+    "absent": 0
+   },
+   "SPACE-7.inset": {
+    "n": 6,
+    "confirmed": 1,
+    "absent": 0
+   },
+   "SPACE-7.margins": {
+    "n": 12,
+    "confirmed": 1,
+    "absent": 0
+   },
+   "TABLE-1.icons": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 5
+   },
+   "TABLE-1.whole": {
+    "n": 6,
+    "confirmed": 2,
+    "absent": 1
+   },
+   "TABLE-1.names": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 7
+   },
+   "TABLE-2.order": {
+    "n": 12,
+    "confirmed": 2,
+    "absent": 7
+   },
+   "TABLE-2.sort": {
+    "n": 12,
+    "confirmed": 2,
+    "absent": 8
+   },
+   "TABLE-3.ends": {
+    "n": 12,
+    "confirmed": 1,
+    "absent": 11
+   },
+   "TABLE-4.merge": {
+    "n": 12,
+    "confirmed": 1,
+    "absent": 7
+   },
+   "TABLE-5.right": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 6
+   },
+   "TABLE-5.same": {
+    "n": 6,
+    "confirmed": 0,
+    "absent": 2
+   },
+   "TABLE-5.plain": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 12
+   },
+   "TABLE-6.chrome": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 12
+   },
+   "TABLE-6.lone": {
+    "n": 12,
+    "confirmed": 1,
+    "absent": 7
+   },
+   "TABLE-7.cues": {
+    "n": 12,
+    "confirmed": 2,
+    "absent": 9
+   },
+   "TABLE-8.many": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 10
+   },
+   "TABLE-9.sides": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 7
+   },
+   "TYPE-1.scale": {
+    "n": 6,
+    "confirmed": 1,
+    "absent": 0
+   },
+   "TYPE-1.first": {
+    "n": 6,
+    "confirmed": 2,
+    "absent": 0
+   },
+   "TYPE-1.face": {
+    "n": 6,
+    "confirmed": 1,
+    "absent": 0
+   },
+   "TYPE-2.body": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 6
+   },
+   "TYPE-2.head": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 11
+   },
+   "TYPE-2.wide": {
+    "n": 12,
+    "confirmed": 1,
+    "absent": 11
+   },
+   "TYPE-3.centre": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 1
+   },
+   "TYPE-3.figures": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 6
+   },
+   "TYPE-3.base": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 2
+   },
+   "TYPE-3.label": {
+    "n": 12,
+    "confirmed": 0,
+    "absent": 0
+   },
+   "TYPE-3.ends": {
+    "n": 12,
+    "confirmed": 2,
+    "absent": 1
+   },
+   "TYPE-4.measure": {
+    "n": 12,
+    "confirmed": 2,
+    "absent": 7
+   },
+   "TYPE-5.size": {
+    "n": 12,
+    "confirmed": 2,
+    "absent": 0
+   },
+   "TYPE-5.contrast": {
+    "n": 12,
+    "confirmed": 9,
+    "absent": 0
+   },
+   "TYPE-5.ground": {
+    "n": 12,
+    "confirmed": 1,
+    "absent": 0
+   },
+   "TYPE-6.quiet": {
+    "n": 6,
+    "confirmed": 2,
+    "absent": 1
+   },
+   "TYPE-7.plain": {
+    "n": 12,
+    "confirmed": 2,
+    "absent": 0
+   },
+   "TYPE-8.roles": {
+    "n": 12,
+    "confirmed": 1,
+    "absent": 0
+   },
+   "TYPE-8.dress": {
+    "n": 6,
+    "confirmed": 1,
+    "absent": 0
+   },
+   "TYPE-9.pair": {
+    "n": 12,
+    "confirmed": 1,
+    "absent": 10
+   },
+   "PERF-1.own": {
+    "n": 6,
+    "confirmed": 0,
+    "absent": 6
+   },
+   "PERF-2.own": {
+    "n": 6,
+    "confirmed": 0,
+    "absent": 6
+   },
+   "PERF-3.own": {
+    "n": 6,
+    "confirmed": 0,
+    "absent": 6
+   },
+   "PERF-4.own": {
+    "n": 6,
+    "confirmed": 0,
+    "absent": 6
+   },
+   "PERF-5.own": {
+    "n": 6,
+    "confirmed": 0,
+    "absent": 6
+   },
+   "PERF-6.own": {
+    "n": 6,
+    "confirmed": 0,
+    "absent": 6
+   },
+   "PERF-7.own": {
+    "n": 6,
+    "confirmed": 0,
+    "absent": 6
+   },
+   "METH-1.own": {
+    "n": 6,
+    "confirmed": 0,
+    "absent": 6
+   },
+   "METH-2.own": {
+    "n": 6,
+    "confirmed": 0,
+    "absent": 6
+   },
+   "METH-3.own": {
+    "n": 6,
+    "confirmed": 0,
+    "absent": 6
+   },
+   "METH-4.own": {
+    "n": 6,
+    "confirmed": 0,
+    "absent": 6
+   },
+   "METH-5.own": {
+    "n": 6,
+    "confirmed": 0,
+    "absent": 6
+   },
+   "METH-6.own": {
+    "n": 6,
+    "confirmed": 0,
+    "absent": 6
+   },
+   "METH-7.own": {
+    "n": 6,
+    "confirmed": 0,
+    "absent": 6
+   },
+   "METH-8.own": {
+    "n": 6,
+    "confirmed": 0,
+    "absent": 6
+   },
+   "METH-9.own": {
+    "n": 6,
+    "confirmed": 0,
+    "absent": 6
+   },
+   "METH-10.own": {
+    "n": 6,
+    "confirmed": 0,
+    "absent": 6
+   },
+   "PERF-8.own": {
+    "n": 6,
+    "confirmed": 0,
+    "absent": 5
+   },
+   "PERF-9.own": {
+    "n": 6,
+    "confirmed": 0,
+    "absent": 6
+   },
+   "COPY-1.repeat": {
+    "n": 6,
+    "confirmed": 2,
+    "absent": 0
+   },
+   "COPY-1.echo": {
+    "n": 6,
+    "confirmed": 1,
+    "absent": 0
+   },
+   "COPY-1.blurb": {
+    "n": 6,
+    "confirmed": 1,
+    "absent": 0
+   },
+   "COPY-3.dots": {
+    "n": 6,
+    "confirmed": 0,
+    "absent": 6
+   },
+   "COPY-3.digits": {
+    "n": 6,
+    "confirmed": 0,
+    "absent": 1
+   },
+   "COPY-3.heads": {
+    "n": 6,
+    "confirmed": 1,
+    "absent": 1
+   },
+   "COPY-4.serious": {
+    "n": 6,
+    "confirmed": 0,
+    "absent": 1
+   },
+   "COPY-4.stop": {
+    "n": 6,
+    "confirmed": 0,
+    "absent": 0
+   },
+   "COPY-4.person": {
+    "n": 6,
+    "confirmed": 0,
+    "absent": 3
+   },
+   "COPY-4.blame": {
+    "n": 6,
+    "confirmed": 0,
+    "absent": 6
+   },
+   "COPY-7.words": {
+    "n": 6,
+    "confirmed": 0,
+    "absent": 0
+   },
+   "COPY-7.phrases": {
+    "n": 6,
+    "confirmed": 1,
+    "absent": 0
+   },
+   "COPY-7.dash": {
+    "n": 6,
+    "confirmed": 0,
+    "absent": 0
+   },
+   "CRAFT-9.shot": {
+    "n": 6,
+    "confirmed": 0,
+    "absent": 6
+   },
+   "CRAFT-9.edges": {
+    "n": 6,
+    "confirmed": 0,
+    "absent": 2
+   },
+   "CRAFT-11.read": {
+    "n": 6,
+    "confirmed": 5,
+    "absent": 0
+   },
+   "CRAFT-11.dash": {
+    "n": 6,
+    "confirmed": 0,
+    "absent": 0
+   },
+   "CRAFT-11.filler": {
+    "n": 6,
+    "confirmed": 2,
+    "absent": 0
+   },
+   "DATA-4.fresh": {
+    "n": 6,
+    "confirmed": 0,
+    "absent": 5
+   },
+   "DATA-7.result": {
+    "n": 6,
+    "confirmed": 0,
+    "absent": 6
+   },
+   "DATA-10.range": {
+    "n": 6,
+    "confirmed": 0,
+    "absent": 6
+   },
+   "DATA-10.size": {
+    "n": 6,
+    "confirmed": 0,
+    "absent": 6
+   },
+   "DATA-11.zero": {
+    "n": 6,
+    "confirmed": 0,
+    "absent": 6
+   },
+   "DATA-11.ticks": {
+    "n": 6,
+    "confirmed": 0,
+    "absent": 6
+   },
+   "DATA-17.ground": {
+    "n": 6,
+    "confirmed": 0,
+    "absent": 6
+   },
+   "DEPTH-2.grows": {
+    "n": 6,
+    "confirmed": 0,
+    "absent": 6
+   },
+   "DEPTH-5.alone": {
+    "n": 6,
+    "confirmed": 0,
+    "absent": 6
+   },
+   "FEED-6.sum": {
+    "n": 6,
+    "confirmed": 0,
+    "absent": 6
+   },
+   "GEST-2.hues": {
+    "n": 6,
+    "confirmed": 0,
+    "absent": 1
+   },
+   "GEST-5.edge": {
+    "n": 6,
+    "confirmed": 0,
+    "absent": 1
+   },
+   "HIER-2.size": {
+    "n": 6,
+    "confirmed": 0,
+    "absent": 1
+   },
+   "HIER-2.greys": {
+    "n": 6,
+    "confirmed": 0,
+    "absent": 1
+   },
+   "HIER-4.lines": {
+    "n": 6,
+    "confirmed": 0,
+    "absent": 2
+   },
+   "HIER-4.weigh": {
+    "n": 6,
+    "confirmed": 0,
+    "absent": 2
+   },
+   "LOC-1.numbers": {
+    "n": 6,
+    "confirmed": 0,
+    "absent": 2
+   },
+   "LOC-1.plurals": {
+    "n": 6,
+    "confirmed": 0,
+    "absent": 2
+   },
+   "LOC-1.dates": {
+    "n": 6,
+    "confirmed": 2,
+    "absent": 3
+   },
+   "NAV-8.done": {
+    "n": 6,
+    "confirmed": 0,
+    "absent": 6
+   },
+   "NAV-8.next": {
+    "n": 6,
+    "confirmed": 0,
+    "absent": 6
+   },
+   "DLG-3.mark": {
+    "n": 6,
+    "confirmed": 0,
+    "absent": 6
+   },
+   "SHOW-1.name": {
+    "n": 6,
+    "confirmed": 0,
+    "absent": 1
+   },
+   "SHOW-1.fact": {
+    "n": 6,
+    "confirmed": 2,
+    "absent": 1
+   },
+   "SHOW-1.bar": {
+    "n": 6,
+    "confirmed": 1,
+    "absent": 4
+   },
+   "SHOW-2.calm": {
+    "n": 6,
+    "confirmed": 0,
+    "absent": 5
+   },
+   "SPACE-1.sections": {
+    "n": 6,
+    "confirmed": 0,
+    "absent": 0
+   },
+   "SPACE-2.values": {
+    "n": 6,
+    "confirmed": 0,
+    "absent": 0
+   },
+   "SPACE-2.steps": {
+    "n": 6,
+    "confirmed": 0,
+    "absent": 0
+   },
+   "SPACE-3.boxes": {
+    "n": 6,
+    "confirmed": 1,
+    "absent": 0
+   },
+   "SPACE-3.radius": {
+    "n": 6,
+    "confirmed": 0,
+    "absent": 0
+   },
+   "SPACE-7.box": {
+    "n": 6,
+    "confirmed": 0,
+    "absent": 0
+   },
+   "SPACE-7.edge": {
+    "n": 6,
+    "confirmed": 0,
+    "absent": 0
+   },
+   "TABLE-1.height": {
+    "n": 6,
+    "confirmed": 0,
+    "absent": 4
+   },
+   "TABLE-1.cut": {
+    "n": 6,
+    "confirmed": 0,
+    "absent": 4
+   },
+   "TABLE-5.decimals": {
+    "n": 6,
+    "confirmed": 0,
+    "absent": 4
+   },
+   "TABLE-5.unit": {
+    "n": 6,
+    "confirmed": 0,
+    "absent": 4
+   },
+   "TYPE-1.count": {
+    "n": 6,
+    "confirmed": 1,
+    "absent": 0
+   },
+   "TYPE-1.twins": {
+    "n": 6,
+    "confirmed": 1,
+    "absent": 0
+   },
+   "TYPE-1.figure": {
+    "n": 6,
+    "confirmed": 0,
+    "absent": 2
+   },
+   "TYPE-1.weights": {
+    "n": 6,
+    "confirmed": 0,
+    "absent": 0
+   },
+   "TYPE-6.loud": {
+    "n": 6,
+    "confirmed": 1,
+    "absent": 4
+   },
+   "TYPE-8.gradient": {
+    "n": 6,
+    "confirmed": 0,
+    "absent": 0
+   },
+   "TYPE-8.title": {
+    "n": 6,
+    "confirmed": 0,
+    "absent": 0
+   }
+  },
+  "points_on_left_out_screens": {
+   "0.9": {
+    "called": 81,
+    "per_screen": 6.8,
+    "threshold": 0.8404,
+    "confirmed_one_or_both": 0.901,
+    "faults_found": 0.154
+   },
+   "0.8": {
+    "called": 180,
+    "per_screen": 15.0,
+    "threshold": 0.6928,
+    "confirmed_one_or_both": 0.8,
+    "faults_found": 0.304
+   },
+   "0.7": {
+    "called": 280,
+    "per_screen": 23.3,
+    "threshold": 0.5444,
+    "confirmed_one_or_both": 0.7,
+    "faults_found": 0.404
+   },
+   "0.6": {
+    "called": 473,
+    "per_screen": 39.4,
+    "threshold": 0.3496,
+    "confirmed_one_or_both": 0.6,
+    "faults_found": 0.57
+   }
+  },
+  "reliability": [
+   {
+    "p_from": 0,
+    "n": 3731,
+    "confirmed": 0.024
+   },
+   {
+    "p_from": 0.1,
+    "n": 491,
+    "confirmed": 0.155
+   },
+   {
+    "p_from": 0.2,
+    "n": 230,
+    "confirmed": 0.27
+   },
+   {
+    "p_from": 0.3,
+    "n": 160,
+    "confirmed": 0.344
+   },
+   {
+    "p_from": 0.4,
+    "n": 73,
+    "confirmed": 0.493
+   },
+   {
+    "p_from": 0.5,
+    "n": 95,
+    "confirmed": 0.495
+   },
+   {
+    "p_from": 0.6,
+    "n": 58,
+    "confirmed": 0.517
+   },
+   {
+    "p_from": 0.7,
+    "n": 63,
+    "confirmed": 0.746
+   },
+   {
+    "p_from": 0.8,
+    "n": 74,
+    "confirmed": 0.797
+   },
+   {
+    "p_from": 0.9,
+    "n": 35,
+    "confirmed": 0.971
+   }
+  ],
+  "screens": 12,
+  "questions_asked": 5010,
+  "second_look": {
+   "model": "newest Flash of the key, thinking low",
+   "per_call": 10,
+   "candidates": 150,
+   "unasked": "features 0.5 / 0.5"
+  },
+  "set_aside": [
+   "COPY-5.own",
+   "COPY-8.names",
+   "CRAFT-3.corners",
+   "DATA-11.neutral",
+   "GEST-5.light",
+   "HIER-13.scope",
+   "HIER-8.stack",
+   "NAV-12.top"
+  ],
+  "no_second": {
+   "weights": [
+    -0.2154,
+    0.62928,
+    -0.10465,
+    0.6683,
+    -0.1687
+   ],
+   "features": [
+    "intercept",
+    "logit P(broken) choice4",
+    "logit P(absent) choice4",
+    "logit prior confirmed",
+    "logit prior absent"
+   ],
+   "sure": 0.709,
+   "possible": 0.3007,
+   "points_on_left_out_screens": {
+    "0.9": {
+     "threshold": 0.7765,
+     "called": 70,
+     "per_screen": 5.8,
+     "faults_found": 0.133,
+     "confirmed": 0.9
+    },
+    "0.8": {
+     "threshold": 0.709,
+     "called": 112,
+     "per_screen": 9.3,
+     "faults_found": 0.192,
+     "confirmed": 0.804
+    },
+    "0.7": {
+     "threshold": 0.5521,
+     "called": 234,
+     "per_screen": 19.5,
+     "faults_found": 0.343,
+     "confirmed": 0.701
+    },
+    "0.6": {
+     "threshold": 0.4317,
+     "called": 370,
+     "per_screen": 30.8,
+     "faults_found": 0.449,
+     "confirmed": 0.6
+    },
+    "0.5": {
+     "threshold": 0.3007,
+     "called": 604,
+     "per_screen": 50.3,
+     "faults_found": 0.61,
+     "confirmed": 0.5
+    }
+   },
+   "reliability": [
+    {
+     "p_from": 0,
+     "n": 3661,
+     "confirmed": 0.022
+    },
+    {
+     "p_from": 0.1,
+     "n": 481,
+     "confirmed": 0.166
+    },
+    {
+     "p_from": 0.2,
+     "n": 262,
+     "confirmed": 0.275
+    },
+    {
+     "p_from": 0.3,
+     "n": 180,
+     "confirmed": 0.339
+    },
+    {
+     "p_from": 0.4,
+     "n": 146,
+     "confirmed": 0.404
+    },
+    {
+     "p_from": 0.5,
+     "n": 81,
+     "confirmed": 0.469
+    },
+    {
+     "p_from": 0.6,
+     "n": 81,
+     "confirmed": 0.642
+    },
+    {
+     "p_from": 0.7,
+     "n": 63,
+     "confirmed": 0.651
+    },
+    {
+     "p_from": 0.8,
+     "n": 32,
+     "confirmed": 0.875
+    },
+    {
+     "p_from": 0.9,
+     "n": 23,
+     "confirmed": 1.0
+    }
+   ],
+   "screens": 12
+  }
+ }
+}

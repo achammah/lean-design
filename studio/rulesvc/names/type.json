@@ -1,0 +1,962 @@
+{
+ "copyInstructionSentencesMax": {
+  "name": "Sentences in an instruction",
+  "says": "How many sentences a help text keeps after it is cut down"
+ },
+ "copyAuditWordReduction": {
+  "name": "Words cut from instructions",
+  "says": "How much shorter the instruction text gets after a first hard edit"
+ },
+ "copySentenceLabels": {
+  "name": "Labels written as sentences",
+  "says": "Labels, headings or statuses that read as a full sentence"
+ },
+ "copyRemovableSentences": {
+  "name": "Sentences nobody needs",
+  "says": "Sentences that can be deleted without losing anything the person needs"
+ },
+ "copyMaxCutRecovery": {
+  "name": "Words won back after cutting",
+  "says": "How many words a second, harder edit still removes"
+ },
+ "copyUnechoedSecondaryFacts": {
+  "name": "Facts hidden in plain text",
+  "says": "Useful facts with no heading, bold word or link to show them"
+ },
+ "copySpokenLabels": {
+  "name": "Labels that talk to you",
+  "says": "Labels and headings that address the reader where the voice does not call for it"
+ },
+ "copyInternalLeaks": {
+  "name": "System words on screen",
+  "says": "Internal names, codes or file names that show outside a debug screen"
+ },
+ "copyRegisterSwings": {
+  "name": "Changes of tone between screens",
+  "says": "Places where the wording jumps from formal to casual or back"
+ },
+ "copySampledScreens": {
+  "name": "Screens checked for tone",
+  "says": "How many screens are read to compare the tone of the wording"
+ },
+ "copyFaultTokens": {
+  "name": "Blaming words in errors",
+  "says": "Words in an error that put the fault on the person"
+ },
+ "copyTaglineWords": {
+  "name": "Length of a tagline",
+  "says": "Number of words in the line that says what the product is"
+ },
+ "copyTaglineWordsOuter": {
+  "name": "Outer length of a tagline",
+  "says": "The longest and shortest tagline that can pass without a written reason"
+ },
+ "copySalesWords": {
+  "name": "Sales words in the text",
+  "says": "Count of listed hype words found in the visible text"
+ },
+ "copySetPhrases": {
+  "name": "Stock phrases in the text",
+  "says": "Count of ready-made phrases found in the visible text"
+ },
+ "copyLongDashes": {
+  "name": "Long dashes between words",
+  "says": "Count of long dashes found between words in the visible text"
+ },
+ "depthCuesPerControl": {
+  "name": "Depth marks on a control",
+  "says": "Shadows or edges that tell a person a control can be pressed"
+ },
+ "depthShadowScaleSteps": {
+  "name": "Shadow sizes in the set",
+  "says": "How many shadow sizes the product defines, from small to large"
+ },
+ "depthShadowStepsMin": {
+  "name": "Different shadow sizes in use",
+  "says": "Shadow sizes that grow clearly in blur and offset"
+ },
+ "depthSolidShadowBlur": {
+  "name": "Blur of a hard shadow",
+  "says": "How soft the edge of a flat, hard-edged shadow is"
+ },
+ "depthCuesPerPanel": {
+  "name": "Depth marks on a panel",
+  "says": "Shadows, edges or colour steps that set a card or panel apart from the page"
+ },
+ "depthDistinguishingDimensions": {
+  "name": "Ways a control kind differs",
+  "says": "Fill, border, shadow, colour or weight that set one control kind apart from the rest"
+ },
+ "gestGroupGapRatioStrict": {
+  "name": "Group gap ratio, strict",
+  "says": "Space between groups compared with space inside a group, at the strict floor"
+ },
+ "gestGroupGapRatioPass": {
+  "name": "Group gap ratio, pass line",
+  "says": "Space between groups compared with space inside a group, at the pass line"
+ },
+ "gestHueCountMax": {
+  "name": "Most colours for one category",
+  "says": "The most colours that can mark one kind of category"
+ },
+ "gestHueCountPass": {
+  "name": "Colours for one category, pass",
+  "says": "How many colours can mark one category and still pass"
+ },
+ "gestHueCountTarget": {
+  "name": "Colours for one category, better",
+  "says": "How many colours mark one category on a better screen"
+ },
+ "gestChunkGroupMinItems": {
+  "name": "Items needing a grouping cue",
+  "says": "How many related items it takes before a heading or divider is needed"
+ },
+ "gestGroupingCueCountMin": {
+  "name": "Cues grouping a long list",
+  "says": "Headings, dividers or gaps that a large group of items carries"
+ },
+ "gestMemoryChunkCount": {
+  "name": "Parts of a remembered code",
+  "says": "How many parts a phone number or code is split into"
+ },
+ "gestMemoryChunkSize": {
+  "name": "Characters in one chunk",
+  "says": "How many characters stand in one part of a code to remember"
+ },
+ "gestNavGroupingMinItems": {
+  "name": "Menu length needing groups",
+  "says": "How many menu entries it takes before labelled groups are required"
+ },
+ "gestNavMythCutCount": {
+  "name": "Menu size cut by habit",
+  "says": "The number of menu entries that people trim to without a real reason"
+ },
+ "gestOrientationPopoutMin": {
+  "name": "Tilt that grabs the eye",
+  "says": "How far an element must tilt from the others to stand out at once"
+ },
+ "gestRadialSpacingMin": {
+  "name": "Angle between dial marks",
+  "says": "The smallest angle between two reference marks on a dial"
+ },
+ "gestRadialTickIncrement": {
+  "name": "Angle between added ticks",
+  "says": "The angle between the extra tick marks added to a dial"
+ },
+ "hierVisualRankDefectMin": {
+  "name": "Rank burying a key item",
+  "says": "How far down the visual order the most important element may not fall"
+ },
+ "hierEqualTreatmentCollisionsTarget": {
+  "name": "Unequal items that look equal",
+  "says": "Items of different importance that share one weight, size and colour"
+ },
+ "hierIdenticalDataPointsFail": {
+  "name": "Facts that look identical",
+  "says": "How many facts with the same look it takes to flatten a screen"
+ },
+ "hierSizeRatioLeverMin": {
+  "name": "Size jump between two levels",
+  "says": "How many times larger an element must be to read as more important"
+ },
+ "hierEqualLeversMin": {
+  "name": "Ways two levels must differ",
+  "says": "How many of size, contrast, grouping or place must set two levels apart"
+ },
+ "hierSecondaryElementsCount": {
+  "name": "Supporting items per peak",
+  "says": "How many second-level elements a screen with one main element carries"
+ },
+ "hierFontSizeRatioFlag": {
+  "name": "Largest against smallest text",
+  "says": "How many times larger the biggest text of a card is than its smallest"
+ },
+ "hierFontSizeRatioCompressed": {
+  "name": "Size range when weight leads",
+  "says": "The size range of a card when weight and colour carry the order"
+ },
+ "hierFontWeightsMax": {
+  "name": "Weights on one card",
+  "says": "How many text weights one card or block uses"
+ },
+ "hierGreyShadesMax": {
+  "name": "Grey shades on one card",
+  "says": "How many greys one card or block uses for its text"
+ },
+ "hierFontWeightsLeverMin": {
+  "name": "Weights that set text apart",
+  "says": "How many weights it takes for weight to do the work of size"
+ },
+ "hierGreyShadesLeverMin": {
+  "name": "Greys that set text apart",
+  "says": "How many text greys it takes for colour to do the work of size"
+ },
+ "hierFontWeightsPairTarget": {
+  "name": "Weights in a four-level set",
+  "says": "The weights an app screen uses for its four levels of text"
+ },
+ "hierContrastGapSiblingsFlag": {
+  "name": "Chosen item contrast gap",
+  "says": "How much stronger the chosen item must be than its neighbours"
+ },
+ "hierLabelValueFieldsMin": {
+  "name": "Label-value lines per card",
+  "says": "How many Label: value lines on one card call for a fix"
+ },
+ "hierUnresolvedLabelPairsTarget": {
+  "name": "Label-value lines left alone",
+  "says": "Label: value lines that stay at equal weight with no fix"
+ },
+ "hierBorderWiden": {
+  "name": "Border widening to gain weight",
+  "says": "How much a faint border grows to gain presence"
+ },
+ "hierBorderLightnessStepMax": {
+  "name": "Darkening of a border",
+  "says": "How much darker a border may go in a single change"
+ },
+ "hierChannelsDifferMin": {
+  "name": "Ways confirm buttons differ",
+  "says": "How many looks, such as fill or outline, must set the two answers apart"
+ },
+ "hierLongListItemsMin": {
+  "name": "Long list for position rule",
+  "says": "How many items a list needs before the position of the risky item matters"
+ },
+ "hierConsequentialItemPosition": {
+  "name": "Place of the risky item",
+  "says": "Where the most consequential item of a list stands"
+ },
+ "hierBuriedPositions": {
+  "name": "Buried places in a list",
+  "says": "The middle places of a list where a risky item gets lost"
+ },
+ "hierTopEmphasisElementsMax": {
+  "name": "Items shouting at once",
+  "says": "How many unrelated items may carry the strongest look on one screen"
+ },
+ "hierEmphasisShareDilutionBand": {
+  "name": "Share of items that dilute",
+  "says": "The share of highlighted items at which highlighting stops working"
+ },
+ "hierEmphasisShareMax": {
+  "name": "Share of highlighted items",
+  "says": "The most items that may be highlighted before a screen passes no more"
+ },
+ "hierEmphasisShareKrugMax": {
+  "name": "Share that signals over-styling",
+  "says": "The share of styled items at which a screen reads as over-formatted"
+ },
+ "hierPeerOptionsMin": {
+  "name": "Options needing a favourite",
+  "says": "How many equal options it takes before one must be marked as recommended"
+ },
+ "hierPriorityMarkersMin": {
+  "name": "Markers among equal options",
+  "says": "Visible marks such as Popular that single out one option"
+ },
+ "hierFocalPointsOutsidePathMax": {
+  "name": "Strong points off the path",
+  "says": "Eye-catching spots that lie away from the way the eye is meant to travel"
+ },
+ "spacePaddingProbe": {
+  "name": "Padding cut for a test",
+  "says": "How much padding is taken away to see if the spacing was generous"
+ },
+ "spaceBandSpacious": {
+  "name": "Gap range, roomy screen",
+  "says": "The smallest and largest gaps on a screen with plenty of room"
+ },
+ "spaceBandStandard": {
+  "name": "Gap range, normal screen",
+  "says": "The smallest and largest gaps on a screen with normal room"
+ },
+ "spaceBandDense": {
+  "name": "Gap range, tight screen",
+  "says": "The smallest and largest gaps on a screen packed on purpose"
+ },
+ "spaceSampledContainers": {
+  "name": "Boxes in the doubling test",
+  "says": "How many boxes get their padding doubled to test the spacing"
+ },
+ "spaceStepGrowth": {
+  "name": "Growth between spacing steps",
+  "says": "How much bigger each spacing step is than the one before"
+ },
+ "spaceSampledValues": {
+  "name": "Spacing values in the audit",
+  "says": "How many paddings and margins are read in a spacing audit"
+ },
+ "spaceDistinctSet": {
+  "name": "Different spacing values allowed",
+  "says": "How many different gap values one screen may use"
+ },
+ "spaceNearDupTol": {
+  "name": "Closeness of near-equal gaps",
+  "says": "How close two gap values must be to count as almost the same"
+ },
+ "spaceNearDupPairs": {
+  "name": "Pairs of almost equal gaps",
+  "says": "Pairs of gap values that differ a little but not at all on purpose"
+ },
+ "spaceIconPadDelta": {
+  "name": "Padding cut on icon side",
+  "says": "How much padding is taken off the icon side of a control"
+ },
+ "spaceGroupRatio": {
+  "name": "Group gap against inner gap",
+  "says": "Space between groups compared with space inside a group"
+ },
+ "spaceTouchFloor": {
+  "name": "Smallest touch target",
+  "says": "The smallest width and height of anything pressed with a finger"
+ },
+ "spacePointerFloor": {
+  "name": "Smallest mouse target",
+  "says": "The smallest width and height of a control used with a mouse on a desktop"
+ },
+ "spaceNeverUnder": {
+  "name": "Smallest target on any screen",
+  "says": "The size under which no control may ever fall"
+ },
+ "spaceAdjGap": {
+  "name": "Space between two buttons",
+  "says": "From the edge of one control to the edge of the next"
+ },
+ "spaceOppositeGap": {
+  "name": "Space between accept and deny",
+  "says": "From the edge of one answer to the edge of the opposite answer"
+ },
+ "spaceNearTouching": {
+  "name": "Controls that nearly touch",
+  "says": "Pairs of controls with almost no space between them"
+ },
+ "spaceBigTarget": {
+  "name": "Size of the main buttons",
+  "says": "The width and height of the main buttons on a better screen"
+ },
+ "tableListDiffMinItems": {
+  "name": "List length needing row marks",
+  "says": "How many rows a text list needs before each row needs a small visual"
+ },
+ "tableDiffPerRowMin": {
+  "name": "Visual marks on each row",
+  "says": "Icons, pictures or chips that help tell one row from another"
+ },
+ "tableSortMinRows": {
+  "name": "Table length needing a sort",
+  "says": "How many rows a table of numbers needs before it must be sortable"
+ },
+ "tablePositionMinItems": {
+  "name": "List length for key-item rule",
+  "says": "How many items a list needs before the position of its key item is checked"
+ },
+ "tableCritEndPosition": {
+  "name": "Place of the key item",
+  "says": "Where the most important item stands, first or last"
+ },
+ "tableMidPosFrom": {
+  "name": "First lost list place",
+  "says": "The first middle place where a key item gets lost"
+ },
+ "tableMidPosToOffset": {
+  "name": "Last lost place from end",
+  "says": "How many places from the end the lost middle stops"
+ },
+ "tableSelectedCuesMin": {
+  "name": "Marks on the chosen row",
+  "says": "How many different looks mark the chosen row from the others"
+ },
+ "typoTypefaces": {
+  "name": "Typefaces on one screen",
+  "says": "How many different type families one screen uses"
+ },
+ "typoSizeCountMax": {
+  "name": "Text sizes, busy screen",
+  "says": "The most text sizes a crowded screen may use"
+ },
+ "typoSizeCountApp": {
+  "name": "Text sizes, app screen",
+  "says": "How many different text sizes a working screen uses"
+ },
+ "typoFontWeightsApp": {
+  "name": "Weights allowed, app screen",
+  "says": "The text weights a working screen may use"
+ },
+ "typoFontWeightsNever": {
+  "name": "Weights banned, app screen",
+  "says": "The text weights a working screen never uses"
+ },
+ "typoLightWeightMinSize": {
+  "name": "Smallest size for light text",
+  "says": "The smallest size at which a thin weight may be used"
+ },
+ "typoBodyMinSize": {
+  "name": "Smallest body text",
+  "says": "The smallest size of the main reading text on an app screen"
+ },
+ "typoBodySizePt": {
+  "name": "Smallest body text in points",
+  "says": "The smallest size of body and data text, measured in print points"
+ },
+ "typoTextFloor": {
+  "name": "Smallest text of any kind",
+  "says": "The smallest size of any text, labels and notes included"
+ },
+ "typoTitleRatio": {
+  "name": "Card title against body text",
+  "says": "How many times larger a card or section title is than the body text"
+ },
+ "typoLabelRatio": {
+  "name": "Label size against body text",
+  "says": "How large a label or note is compared with the body text"
+ },
+ "typoPageTitleRatio": {
+  "name": "Page title against body text",
+  "says": "How many times larger the page title is than the body text"
+ },
+ "typoTileFigureRatio": {
+  "name": "Tile figure against body text",
+  "says": "How many times larger the number on a tile is than the body text"
+ },
+ "typoHeroFigureRatio": {
+  "name": "Hero figure against body text",
+  "says": "How many times larger the one big figure is than the body text"
+ },
+ "typoTopTextRatioMin": {
+  "name": "Biggest text against body text",
+  "says": "How many times larger the biggest text must be than the body text"
+ },
+ "typoStepMin": {
+  "name": "Step between text sizes",
+  "says": "The smallest jump in size from one text size to the next"
+ },
+ "typoStepMinApp": {
+  "name": "Size step, app screen",
+  "says": "The smallest jump from one text size to the next on a working screen"
+ },
+ "typoNearDupGap": {
+  "name": "Gap that makes sizes near-twins",
+  "says": "How close two different text sizes must be to look like a mistake"
+ },
+ "typoScaleStepsBest": {
+  "name": "Sizes in a full list",
+  "says": "How many sizes a full, hand-made size list holds"
+ },
+ "typoHeadlineLeading": {
+  "name": "Line spacing of large headlines",
+  "says": "How tight the lines of a large headline are set"
+ },
+ "typoHeadlineLeadingBand": {
+  "name": "Line spacing band of headlines",
+  "says": "The range of line spacing for headlines from a set size up"
+ },
+ "typoHeadlineLeadingMax": {
+  "name": "Loosest headline line spacing",
+  "says": "The most open line spacing a large headline may have"
+ },
+ "typoBodyLeading": {
+  "name": "Usual body line spacing",
+  "says": "The line spacing normally used for body text"
+ },
+ "typoWideLeadingMin": {
+  "name": "Line spacing of wide text",
+  "says": "The line spacing a block of long lines needs"
+ },
+ "typoWideMeasure": {
+  "name": "Line length counted wide",
+  "says": "The number of characters above which a line is called wide"
+ },
+ "typoHeadlineMinSize": {
+  "name": "Size where a headline starts",
+  "says": "The text size from which text counts as a headline for line spacing"
+ },
+ "typoLeadingOverSize": {
+  "name": "Line spacing over text size",
+  "says": "How much room is added to the text size to get the line spacing"
+ },
+ "typoCenteredLines": {
+  "name": "Lines in centred text",
+  "says": "How many lines a block of centred text may run to"
+ },
+ "typoLineLength": {
+  "name": "Characters in a line",
+  "says": "How many characters a paragraph line holds"
+ },
+ "typoReadingLineLength": {
+  "name": "Characters in a fast-read line",
+  "says": "How many characters a line holds when reading speed matters most"
+ },
+ "typoParagraphWidth": {
+  "name": "Paragraph width in letters",
+  "says": "The width of a paragraph, measured in the width of a letter"
+ },
+ "typoParagraphWidthTypical": {
+  "name": "Usual paragraph width",
+  "says": "The width most paragraphs are capped at, measured in letters"
+ },
+ "typoTableRowLength": {
+  "name": "Characters in a table row",
+  "says": "How many characters a table row may run to"
+ },
+ "typoReadingContrast": {
+  "name": "Contrast for long reading",
+  "says": "How strongly text stands out from its ground for long reading"
+ },
+ "typoLoudLinksMax": {
+  "name": "Bright links in one view",
+  "says": "How many links in the loud blue underline may stand in one view"
+ },
+ "typoLinkDenseMax": {
+  "name": "Links before link-heavy view",
+  "says": "How many links a view holds before it counts as link-heavy"
+ },
+ "typoSampleWords": {
+  "name": "Words in a reading test",
+  "says": "How many words are sampled to grade the reading level"
+ },
+ "typoGradeTolerance": {
+  "name": "Reading level tolerance",
+  "says": "How far the reading level may differ from the readers' level"
+ },
+ "typoActiveVoiceMin": {
+  "name": "Share of active sentences",
+  "says": "The share of sentences that name who does what"
+ },
+ "typoFontWeightCount": {
+  "name": "Weights each with a job",
+  "says": "How many text weights are used, each with its own role"
+ },
+ "typoFontWeightCountBest": {
+  "name": "Weights on a better screen",
+  "says": "How many text weights a well-built screen uses"
+ },
+ "tableSelectedTint": {
+  "name": "Tint of the chosen row",
+  "says": "How strong the colour tint behind the chosen row is"
+ },
+ "typoCapsSpacing": {
+  "name": "Spacing of small capitals",
+  "says": "The extra space between letters of small capital labels"
+ },
+ "typoTightHeadingMin": {
+  "name": "Size where headings may tighten",
+  "says": "The text size from which a heading may bring its letters closer"
+ },
+ "typoHeadingSpacing": {
+  "name": "Tightening of large headings",
+  "says": "How much closer the letters of a large heading are set"
+ },
+ "gestDividerStrength": {
+  "name": "Strength of a divider line",
+  "says": "How strong a divider or card line is, as a share of the text colour"
+ },
+ "tableRowStandard": {
+  "name": "Row height, normal table",
+  "says": "The height of one table row on a screen with normal room"
+ },
+ "tableRowDense": {
+  "name": "Row height, tight table",
+  "says": "The height of one table row on a screen packed on purpose"
+ },
+ "tableCellPadding": {
+  "name": "Padding inside a table cell",
+  "says": "The room between a cell edge and its text, up and down by side to side"
+ },
+ "spaceRadiusPaddingLimit": {
+  "name": "Padding limit for inner corners",
+  "says": "The padding up to which an inner box takes its corner from its container"
+ },
+ "spaceGridUnit": {
+  "name": "Base step of all gaps",
+  "says": "The base step of which every gap, padding and fixed height is a multiple"
+ },
+ "spaceScaleRequiredSteps": {
+  "name": "Required spacing steps",
+  "says": "The values the one spacing list has to contain"
+ },
+ "spaceNudgeMax": {
+  "name": "Nudge allowed inside a control",
+  "says": "How far an item inside a control may sit off the step"
+ },
+ "spaceNestedRadiusMin": {
+  "name": "Smallest inner box corner",
+  "says": "The smallest corner radius of a box inside a padded box"
+ },
+ "spaceTextInsetMin": {
+  "name": "Least room around text",
+  "says": "The smallest distance from text to the edge of its box"
+ },
+ "spaceTextInsetTarget": {
+  "name": "Good room around text",
+  "says": "The target distance from text to the edge of its box"
+ },
+ "spaceWindowEdgeMin": {
+  "name": "Text distance to window edge",
+  "says": "The smallest distance from body text to the edge of the window"
+ },
+ "spaceWindowEdgePhone": {
+  "name": "Text to window edge, phone",
+  "says": "The smallest distance from body text to the edge on a narrow window"
+ },
+ "spacePhoneWidthMax": {
+  "name": "Widest window counted as narrow",
+  "says": "The window width up to which the narrow window rule applies"
+ },
+ "spaceSideMarginDelta": {
+  "name": "Difference between side margins",
+  "says": "How much the left and right margins of a page may differ"
+ },
+ "spaceMarginCheckWidths": {
+  "name": "Window widths for margin checks",
+  "says": "The window widths at which the side margins are compared"
+ },
+ "spaceDensityPanelPad": {
+  "name": "Padding of a side panel",
+  "says": "The padding inside a side or compact panel on a normal screen"
+ },
+ "spaceDensityCardPad": {
+  "name": "Padding of a card",
+  "says": "The padding inside a card on a screen with normal room"
+ },
+ "spaceDensityPageEdge": {
+  "name": "Padding at the page edge",
+  "says": "The room between the page edge and its content on a normal screen"
+ },
+ "spaceDensitySectionGap": {
+  "name": "Space between sections",
+  "says": "The gap between two sections on a screen with normal room"
+ },
+ "spaceDensityNavRow": {
+  "name": "Height of a menu row",
+  "says": "The height of one row of the side menu on a normal screen"
+ },
+ "spaceDensityNavRowGap": {
+  "name": "Space between menu rows",
+  "says": "The gap between two rows of the side menu on a normal screen"
+ },
+ "spaceDensitySideBar": {
+  "name": "Width of the side bar",
+  "says": "The width of the side bar on a screen with normal room"
+ },
+ "spaceDensityTopBar": {
+  "name": "Height of the top bar",
+  "says": "The height of the top bar on a screen with normal room"
+ },
+ "spaceSpaciousSectionGap": {
+  "name": "Space between sections, roomy",
+  "says": "The gap between two sections on a roomy page"
+ },
+ "spaceSpaciousCardPad": {
+  "name": "Padding of a card, roomy",
+  "says": "The padding inside a card on a roomy page"
+ },
+ "spaceSpaciousCardPadPhone": {
+  "name": "Roomy card padding, phone",
+  "says": "The padding inside a card on a roomy page seen on a phone"
+ },
+ "spaceSpaciousHeadingGap": {
+  "name": "Space under a heading, roomy",
+  "says": "The gap from a heading to its content on a roomy page"
+ },
+ "spaceSpaciousHeadingGapPhone": {
+  "name": "Roomy heading gap, phone",
+  "says": "The gap from a heading to its content on a roomy page seen on a phone"
+ },
+ "spaceSpaciousHeroGap": {
+  "name": "Space above the hero headline",
+  "says": "The gap from the navigation to the hero headline on a roomy page"
+ },
+ "spaceSpaciousHeroGapPhone": {
+  "name": "Space above the hero, phone",
+  "says": "The gap from the navigation to the hero headline on a roomy phone page"
+ },
+ "typoTrackingFloor": {
+  "name": "Tightest letter spacing",
+  "says": "The closest any text may bring its letters together"
+ },
+ "typoNegTrackingMinSize": {
+  "name": "Size where tight letters start",
+  "says": "The smallest text size that may bring its letters closer"
+ },
+ "typoCjkHeadingWeight": {
+  "name": "Heading weight in Asian scripts",
+  "says": "The weight a heading may take on a Chinese, Japanese or Korean screen"
+ },
+ "typoCjkWeightCountMax": {
+  "name": "Weights in Asian scripts",
+  "says": "How many weights a Chinese, Japanese or Korean screen may use"
+ },
+ "typoWeightsLight": {
+  "name": "Weights of the light look",
+  "says": "The weights of the light weight range, with one extra for a single role"
+ },
+ "typoLightAccentRolesMax": {
+  "name": "Roles taking the extra weight",
+  "says": "How many roles per screen may take the third weight of the light look"
+ },
+ "typoCompactMetaFloor": {
+  "name": "Smallest phone note text",
+  "says": "The smallest note text on a phone in the compact text range"
+ },
+ "typoCompactMetaWeight": {
+  "name": "Weight of small phone notes",
+  "says": "The weight that note text below the usual floor must have"
+ },
+ "typoCompactBodyMin": {
+  "name": "Smallest phone body text",
+  "says": "The smallest body text on a phone in the compact text range"
+ },
+ "typoProseMinSize": {
+  "name": "Smallest reading-page text",
+  "says": "The smallest body size of running text on a reading or showcase page"
+ },
+ "typoDisplaySize": {
+  "name": "Size of display text",
+  "says": "The size of big display text on a showcase page"
+ },
+ "typoDisplayMinPhone": {
+  "name": "Smallest phone display text",
+  "says": "The smallest size of display text on a phone"
+ },
+ "typoHeroHeadline": {
+  "name": "Hero headline size on desktop",
+  "says": "The size of the big headline of a showcase page on desktop"
+ },
+ "typoHeroHeadlinePhone": {
+  "name": "Hero headline, phone size",
+  "says": "The size of the big headline of a showcase page on a phone"
+ },
+ "typoHeroLeading": {
+  "name": "Hero headline line spacing",
+  "says": "How tight the lines of the hero headline are set"
+ },
+ "typoHeadingLevelRatio": {
+  "name": "Size jump between heading levels",
+  "says": "How many times larger one heading level is than the next on a showcase page"
+ },
+ "typoWideLayoutFrom": {
+  "name": "Window width for wide jump",
+  "says": "The window width from which heading levels use the larger size jump"
+ },
+ "typoBodyLeadingFloor": {
+  "name": "Tightest body line spacing",
+  "says": "The lowest line spacing of body text of two lines or more"
+ },
+ "typoBodyLeadingBand": {
+  "name": "Body line spacing, normal width",
+  "says": "The line spacing of body text at a normal line length"
+ },
+ "typoArabicLeading": {
+  "name": "Line spacing of Arabic text",
+  "says": "The line spacing of Arabic body text, then of Arabic headings"
+ },
+ "typoHebrewLeading": {
+  "name": "Line spacing of Hebrew text",
+  "says": "The line spacing of Hebrew headings, body and body with vowel points"
+ },
+ "typoCjkBodyLeading": {
+  "name": "Asian body line spacing",
+  "says": "The line spacing of Chinese, Japanese or Korean body text"
+ },
+ "typoWrapCheckWidths": {
+  "name": "Window widths for wrap checks",
+  "says": "The window widths at which line breaks of headings and paragraphs are checked"
+ },
+ "typoCenteredHeadlineLines": {
+  "name": "Lines in a centred headline",
+  "says": "How many lines a centred headline may run to"
+ },
+ "typoPageTitleLines": {
+  "name": "Lines in the page title",
+  "says": "How many lines the page title may run to at any width"
+ },
+ "typoCenteredBlockShare": {
+  "name": "Centred block width share",
+  "says": "The width of a centred block as a share of the content width"
+ },
+ "typoLabelCentreOffset": {
+  "name": "Label off the control middle",
+  "says": "How far the middle of a label may sit from the middle of its control"
+ },
+ "copyRepeatedStringFail": {
+  "name": "Repeats of text per card",
+  "says": "How many times the same text stands in one card before it fails"
+ },
+ "copyAmpersandLabelMax": {
+  "name": "Label length allowing an ampersand",
+  "says": "The length under which a label may use an ampersand for and"
+ },
+ "copyHeadingWords": {
+  "name": "Words in a section heading",
+  "says": "How many words a section heading may hold"
+ },
+ "copyFaqQuestionChars": {
+  "name": "Length of a help question",
+  "says": "How many characters a question in a help list may hold"
+ },
+ "copyExclamationsGuarded": {
+  "name": "Exclamations on serious messages",
+  "says": "Exclamation marks on errors, money, forms and done messages"
+ },
+ "copyRebuttalSections": {
+  "name": "Sections ending on a rebuttal",
+  "says": "How many sections end on a short answer to an unasked doubt"
+ },
+ "copyFragmentHeadingsMax": {
+  "name": "Headings made of two fragments",
+  "says": "How many headings of two broken pieces one page may carry"
+ },
+ "copyContrastFramesMax": {
+  "name": "Not-this-but-that phrases",
+  "says": "How many set contrast phrases one screen may carry"
+ },
+ "copySameLengthRun": {
+  "name": "Run of equal-length sentences",
+  "says": "How many sentences in a row of one length make the text read as generated"
+ },
+ "copyCardBodySpread": {
+  "name": "Spread of card text lengths",
+  "says": "How close in length card texts are before they read as one length"
+ },
+ "tableVirtualiseRows": {
+  "name": "List length needing paging",
+  "says": "How many rows a list holds before it shows only what is visible or pages"
+ },
+ "tableVirtualiseTestRows": {
+  "name": "Rows in the long-list test",
+  "says": "How many rows are loaded to test a long list"
+ },
+ "tableDomRowNodesMax": {
+  "name": "Row elements on the page",
+  "says": "How many row elements may sit in the page when a long list is loaded"
+ },
+ "tableRankedListMax": {
+  "name": "Rows before Show more",
+  "says": "How many rows a ranked list shows before a Show more button"
+ },
+ "tableSelectedRing": {
+  "name": "Chosen row ring width",
+  "says": "How thick the outline around the chosen row or tile is"
+ },
+ "tableSelectedRingAlpha": {
+  "name": "Chosen row ring strength",
+  "says": "How strong the accent colour of the ring around the chosen row is"
+ },
+ "depthSoftShadowAlphaMax": {
+  "name": "Darkest soft shadow layer",
+  "says": "The darkest allowed layer of a soft shadow on a light ground"
+ },
+ "depthSoftShadowAlpha": {
+  "name": "Soft shadow layer strength",
+  "says": "How dark one layer of a soft shadow on a light ground is"
+ },
+ "depthModalDim": {
+  "name": "Dim behind a dialog",
+  "says": "How dark the flat layer behind a modal dialog is"
+ },
+ "settingFieldBlobCount": {
+  "name": "Blobs in a colour field",
+  "says": "How many blurred colour blobs a chosen colour field holds"
+ },
+ "settingFieldBlobBlur": {
+  "name": "Blur of colour blobs",
+  "says": "How soft the blobs of a chosen colour field are"
+ },
+ "settingFieldReach": {
+  "name": "Height covered by colour",
+  "says": "How far down the screen a chosen colour field reaches"
+ },
+ "settingGlassFill": {
+  "name": "Frosted card fill, light",
+  "says": "How white the fill of a frosted card is in a light look"
+ },
+ "settingGlassFillDark": {
+  "name": "Frosted card fill, dark",
+  "says": "How strong the fill of a frosted card is in a dark look"
+ },
+ "settingGlassBlur": {
+  "name": "Blur behind a frosted card",
+  "says": "How much the picture behind a frosted card is blurred"
+ },
+ "settingPhotoBarOpacity": {
+  "name": "Photo bar darkness",
+  "says": "How dark the frosted bar is that carries text on a photo"
+ },
+ "settingGradientHueSpan": {
+  "name": "Colour distance in a gradient",
+  "says": "How far apart in hue the ends of a chosen gradient are"
+ },
+ "settingShowcaseGradientStops": {
+  "name": "Stops in a showcase gradient",
+  "says": "How many colour stops a chosen round showcase gradient has"
+ },
+ "settingShowcaseGrain": {
+  "name": "Grain over a dark gradient",
+  "says": "How strong the still grain over a dark showcase gradient is"
+ },
+ "settingAreaFill": {
+  "name": "Area chart fill strength",
+  "says": "How strong the flat fill under the line of an area chart is"
+ },
+ "settingRadiusTagMedium": {
+  "name": "Tag corner, medium look",
+  "says": "The corner radius of a tag in the medium corner set"
+ },
+ "settingRadiusControlMedium": {
+  "name": "Control corner, medium look",
+  "says": "The corner radius of a button or field in the medium corner set"
+ },
+ "settingRadiusCardMedium": {
+  "name": "Card corner, medium look",
+  "says": "The corner radius of a card in the medium corner set"
+ },
+ "settingRadiusPanelMedium": {
+  "name": "Panel corner, medium look",
+  "says": "The corner radius of a panel in the medium corner set"
+ },
+ "settingRadiusControlSmall": {
+  "name": "Control corner, small look",
+  "says": "The corner radius of a button or field in the small corner set"
+ },
+ "settingRadiusCardSmall": {
+  "name": "Card corner, small look",
+  "says": "The corner radius of a card in the small corner set"
+ },
+ "settingRadiusCardLarge": {
+  "name": "Card corner, large look",
+  "says": "The corner radius of a card in the large corner set"
+ },
+ "settingIconSizes": {
+  "name": "Icon sizes in a set",
+  "says": "The drawn sizes of icons when the product names an icon set"
+ },
+ "typoWeightsHeavy": {
+  "name": "Weights of the heavy look",
+  "says": "The weights of the heavy weight range, two for text and one for headings"
+ },
+ "settingIconStroke": {
+  "name": "Line width of icons",
+  "says": "The one stroke width every icon of the product is drawn with"
+ },
+ "typoOpticalShift": {
+  "name": "Shift of a pointed symbol",
+  "says": "How far a symbol such as a play triangle moves toward its point to look centred"
+ },
+ "copySentenceLabelsMax": {
+  "name": "Sentence labels allowed",
+  "says": "How many labels on a working screen may read as a sentence"
+ },
+ "copyLabelWordsMax": {
+  "name": "Words in a label",
+  "says": "How many words a label may hold, its figure left out"
+ },
+ "tableSameNameSetMin": {
+  "name": "Set size needing unique names",
+  "says": "How many like items it takes before no two may share a name"
+ },
+ "tableSameNameMax": {
+  "name": "Items sharing one name",
+  "says": "How many items of one set may carry the same name"
+ }
+}

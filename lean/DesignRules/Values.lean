@@ -114,6 +114,7 @@ inductive Quantity where
   | motionDistanceTokens | smallContainerCrossfadeShift | popoverStartScale | modalStartScale | overlayEnterDuration | overlayExitDuration | motionReplaySpeed
   | motionFramesPerReview | motionCaptureRate | opticalGlyphShift | virtualisedListItems | longListTestRows | pagesSharingDocumentTitle | tabletColumns
   | unneededOrientationLocks | criticalFontsWithoutPreload | springBounce | springResponse | springStiffness | springDamping | sentenceLabelsPerScreen | wordsPerLabel
+  | likeItemsInNamedSet | likeItemsSharingOneName | emptyAreaShareOfWindow | strongestPiecesPerComponent | actsWrittenOutPerBlock | textLinesPerListItem
   deriving DecidableEq
 
 inductive ValueId where
@@ -223,7 +224,8 @@ inductive ValueId where
   | feedChunkBlur | feedChunkDuration | feedTokenDurations | feedTokenDistances | feedSmallContainerShift | feedPopoverStartScale | feedModalStartScale
   | feedOverlayEnterDuration | feedOverlayExitDuration | methSlowReplaySpeed | methMotionFrames | methCaptureFps | typoOpticalShift | perfListVirtualiseFrom
   | perfListTestRows | navPagesSharingTitle | layoutTabletColumns | layoutOrientationLocks | perfCriticalFontsUnloaded | feedSpringBounce | feedSpringResponse
-  | feedSpringStiffness | feedSpringDamping | copySentenceLabelsMax | copyLabelWordsMax
+  | feedSpringStiffness | feedSpringDamping | copySentenceLabelsMax | copyLabelWordsMax | tableSameNameSetMin | tableSameNameMax | craftEmptyAreaShareMax
+  | compStrongestPieces | compActsWritten | compItemTextLines
   deriving DecidableEq
 
 structure Value where
@@ -940,6 +942,12 @@ def ValueId.get : ValueId → Value
   | .feedSpringDamping => { q := .springDamping, scope := .any, rel := .about, forms := [[30]], unit := "", what := "damping of a spring that settles cleanly" }
   | .copySentenceLabelsMax => { q := .sentenceLabelsPerScreen, scope := .appScreen, rel := .atMost, forms := [[0]], unit := "labels", what := "labels on an app screen that read as a sentence" }
   | .copyLabelWordsMax => { q := .wordsPerLabel, scope := .appScreen, rel := .atMost, forms := [[3]], unit := "words", what := "words in a label, its figure not counted" }
+  | .tableSameNameSetMin => { q := .likeItemsInNamedSet, scope := .any, rel := .atLeast, forms := [[3]], unit := "items", what := "size of a set of like items from which no two may share a name" }
+  | .tableSameNameMax => { q := .likeItemsSharingOneName, scope := .any, rel := .atMost, forms := [[1]], unit := "", what := "items of one set of like items that carry the same name" }
+  | .craftEmptyAreaShareMax => { q := .emptyAreaShareOfWindow, scope := .appScreen, rel := .under, forms := [[26]], unit := "%", what := "share of the window, by area, that one empty region or the empty end of the content may take on an app screen" }
+  | .compStrongestPieces => { q := .strongestPiecesPerComponent, scope := .any, rel := .exactly, forms := [[1]], unit := "", what := "pieces of one component that are the strongest" }
+  | .compActsWritten => { q := .actsWrittenOutPerBlock, scope := .any, rel := .atMost, forms := [[2]], unit := "", what := "acts of a block that are written out on its first line; the rest go behind one sign" }
+  | .compItemTextLines => { q := .textLinesPerListItem, scope := .any, rel := .atMost, forms := [[2]], unit := "", what := "lines of words in one item of a list; a third line makes the item a card" }
 
 def ValueId.all : List ValueId := [
   .affordTopCompetitors, .affordStagedReleaseCycles, .affordNonHoverDifferentiators, .affordStyleDimensionsDiffer, .affordStyleDimensionsDifferTarget, .affordStateChannelsTarget,
@@ -1331,7 +1339,13 @@ def ValueId.all : List ValueId := [
   .feedSpringStiffness,
   .feedSpringDamping,
   .copySentenceLabelsMax,
-  .copyLabelWordsMax
+  .copyLabelWordsMax,
+  .tableSameNameSetMin,
+  .tableSameNameMax,
+  .craftEmptyAreaShareMax,
+  .compStrongestPieces,
+  .compActsWritten,
+  .compItemTextLines
 ]
 
 end DesignRules

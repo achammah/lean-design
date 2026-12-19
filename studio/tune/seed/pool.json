@@ -1,0 +1,386 @@
+{
+ "designs": [
+  {
+   "id": "ld-dashboard-clean",
+   "picture": "ld-dashboard-clean.jpg",
+   "set": "Lean Design · Dashboard",
+   "source": "Lean Design",
+   "product": "",
+   "shape": "wide",
+   "size": [
+    1700,
+    1063
+   ],
+   "faults": []
+  },
+  {
+   "id": "ld-dashboard-a",
+   "picture": "ld-dashboard-a.jpg",
+   "set": "Lean Design · Dashboard",
+   "source": "Lean Design",
+   "product": "",
+   "shape": "wide",
+   "size": [
+    1700,
+    1063
+   ],
+   "faults": [
+    "TYPE-5"
+   ]
+  },
+  {
+   "id": "ld-dashboard-b",
+   "picture": "ld-dashboard-b.jpg",
+   "set": "Lean Design · Dashboard",
+   "source": "Lean Design",
+   "product": "",
+   "shape": "wide",
+   "size": [
+    1700,
+    1063
+   ],
+   "faults": [
+    "COLOR-3"
+   ]
+  },
+  {
+   "id": "ld-dashboard-c",
+   "picture": "ld-dashboard-c.jpg",
+   "set": "Lean Design · Dashboard",
+   "source": "Lean Design",
+   "product": "",
+   "shape": "wide",
+   "size": [
+    1700,
+    1063
+   ],
+   "faults": [
+    "COMP-7"
+   ]
+  },
+  {
+   "id": "ld-dashboard-ab",
+   "picture": "ld-dashboard-ab.jpg",
+   "set": "Lean Design · Dashboard",
+   "source": "Lean Design",
+   "product": "",
+   "shape": "wide",
+   "size": [
+    1700,
+    1063
+   ],
+   "faults": [
+    "TYPE-5",
+    "COLOR-3"
+   ]
+  },
+  {
+   "id": "ld-dashboard-bc",
+   "picture": "ld-dashboard-bc.jpg",
+   "set": "Lean Design · Dashboard",
+   "source": "Lean Design",
+   "product": "",
+   "shape": "wide",
+   "size": [
+    1700,
+    1063
+   ],
+   "faults": [
+    "COLOR-3",
+    "COMP-7"
+   ]
+  },
+  {
+   "id": "ld-list-clean",
+   "picture": "ld-list-clean.jpg",
+   "set": "Lean Design · Table of records",
+   "source": "Lean Design",
+   "product": "",
+   "shape": "wide",
+   "size": [
+    1700,
+    1063
+   ],
+   "faults": []
+  },
+  {
+   "id": "ld-list-a",
+   "picture": "ld-list-a.jpg",
+   "set": "Lean Design · Table of records",
+   "source": "Lean Design",
+   "product": "",
+   "shape": "wide",
+   "size": [
+    1700,
+    1063
+   ],
+   "faults": [
+    "COLOR-6"
+   ]
+  },
+  {
+   "id": "ld-list-b",
+   "picture": "ld-list-b.jpg",
+   "set": "Lean Design · Table of records",
+   "source": "Lean Design",
+   "product": "",
+   "shape": "wide",
+   "size": [
+    1700,
+    1063
+   ],
+   "faults": [
+    "AFFORD-10"
+   ]
+  },
+  {
+   "id": "ld-list-c",
+   "picture": "ld-list-c.jpg",
+   "set": "Lean Design · Table of records",
+   "source": "Lean Design",
+   "product": "",
+   "shape": "wide",
+   "size": [
+    1700,
+    1063
+   ],
+   "faults": [
+    "DATA-8"
+   ]
+  },
+  {
+   "id": "ld-list-ab",
+   "picture": "ld-list-ab.jpg",
+   "set": "Lean Design · Table of records",
+   "source": "Lean Design",
+   "product": "",
+   "shape": "wide",
+   "size": [
+    1700,
+    1063
+   ],
+   "faults": [
+    "COLOR-6",
+    "AFFORD-10"
+   ]
+  },
+  {
+   "id": "ld-list-bc",
+   "picture": "ld-list-bc.jpg",
+   "set": "Lean Design · Table of records",
+   "source": "Lean Design",
+   "product": "",
+   "shape": "wide",
+   "size": [
+    1700,
+    1063
+   ],
+   "faults": [
+    "AFFORD-10",
+    "DATA-8"
+   ]
+  },
+  {
+   "id": "ld-form-clean",
+   "picture": "ld-form-clean.jpg",
+   "set": "Lean Design · Form",
+   "source": "Lean Design",
+   "product": "",
+   "shape": "wide",
+   "size": [
+    1700,
+    1063
+   ],
+   "faults": []
+  },
+  {
+   "id": "ld-form-a",
+   "picture": "ld-form-a.jpg",
+   "set": "Lean Design · Form",
+   "source": "Lean Design",
+   "product": "",
+   "shape": "wide",
+   "size": [
+    1700,
+    1063
+   ],
+   "faults": [
+    "FORM-4"
+   ]
+  },
+  {
+   "id": "ld-form-b",
+   "picture": "ld-form-b.jpg",
+   "set": "Lean Design · Form",
+   "source": "Lean Design",
+   "product": "",
+   "shape": "wide",
+   "size": [
+    1700,
+    1063
+   ],
+   "faults": [
+    "TYPE-1"
+   ]
+  },
+  {
+   "id": "ld-form-c",
+   "picture": "ld-form-c.jpg",
+   "set": "Lean Design · Form",
+   "source": "Lean Design",
+   "product": "",
+   "shape": "wide",
+   "size": [
+    1700,
+    1063
+   ],
+   "faults": [
+    "AFFORD-15"
+   ]
+  },
+  {
+   "id": "ld-form-ab",
+   "picture": "ld-form-ab.jpg",
+   "set": "Lean Design · Form",
+   "source": "Lean Design",
+   "product": "",
+   "shape": "wide",
+   "size": [
+    1700,
+    1063
+   ],
+   "faults": [
+    "FORM-4",
+    "TYPE-1"
+   ]
+  },
+  {
+   "id": "ld-form-bc",
+   "picture": "ld-form-bc.jpg",
+   "set": "Lean Design · Form",
+   "source": "Lean Design",
+   "product": "",
+   "shape": "wide",
+   "size": [
+    1700,
+    1063
+   ],
+   "faults": [
+    "TYPE-1",
+    "AFFORD-15"
+   ]
+  },
+  {
+   "id": "ld-pricing-clean",
+   "picture": "ld-pricing-clean.jpg",
+   "set": "Lean Design · Plans page",
+   "source": "Lean Design",
+   "product": "",
+   "shape": "wide",
+   "size": [
+    1700,
+    1063
+   ],
+   "faults": []
+  },
+  {
+   "id": "ld-pricing-a",
+   "picture": "ld-pricing-a.jpg",
+   "set": "Lean Design · Plans page",
+   "source": "Lean Design",
+   "product": "",
+   "shape": "wide",
+   "size": [
+    1700,
+    1063
+   ],
+   "faults": [
+    "AFFORD-10"
+   ]
+  },
+  {
+   "id": "ld-pricing-b",
+   "picture": "ld-pricing-b.jpg",
+   "set": "Lean Design · Plans page",
+   "source": "Lean Design",
+   "product": "",
+   "shape": "wide",
+   "size": [
+    1700,
+    1063
+   ],
+   "faults": [
+    "HIER-1"
+   ]
+  },
+  {
+   "id": "ld-pricing-c",
+   "picture": "ld-pricing-c.jpg",
+   "set": "Lean Design · Plans page",
+   "source": "Lean Design",
+   "product": "",
+   "shape": "wide",
+   "size": [
+    1700,
+    1063
+   ],
+   "faults": [
+    "COLOR-3"
+   ]
+  },
+  {
+   "id": "ld-pricing-ab",
+   "picture": "ld-pricing-ab.jpg",
+   "set": "Lean Design · Plans page",
+   "source": "Lean Design",
+   "product": "",
+   "shape": "wide",
+   "size": [
+    1700,
+    1063
+   ],
+   "faults": [
+    "AFFORD-10",
+    "HIER-1"
+   ]
+  },
+  {
+   "id": "ld-pricing-bc",
+   "picture": "ld-pricing-bc.jpg",
+   "set": "Lean Design · Plans page",
+   "source": "Lean Design",
+   "product": "",
+   "shape": "wide",
+   "size": [
+    1700,
+    1063
+   ],
+   "faults": [
+    "HIER-1",
+    "COLOR-3"
+   ]
+  }
+ ],
+ "sets": [
+  {
+   "id": "Lean Design · Dashboard",
+   "name": "Lean Design · Dashboard",
+   "count": 6
+  },
+  {
+   "id": "Lean Design · Table of records",
+   "name": "Lean Design · Table of records",
+   "count": 6
+  },
+  {
+   "id": "Lean Design · Form",
+   "name": "Lean Design · Form",
+   "count": 6
+  },
+  {
+   "id": "Lean Design · Plans page",
+   "name": "Lean Design · Plans page",
+   "count": 6
+  }
+ ]
+}

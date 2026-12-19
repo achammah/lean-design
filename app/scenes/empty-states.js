@@ -1,4 +1,4 @@
-/* Scenes of the group Empty states (docs/SCENE-SPEC.md). Owned by the lane scenes-empty-states. */
+/* Scenes of the group Empty states. */
 Object.assign(window.SCENES = window.SCENES || {}, {
   "EMPTY-1": {"period": 3200, "sentence": "When a screen has nothing yet, show a small picture, one friendly line and one clear button for the next step. Never just \"No items\".", "html": "<div class=\"mini sc-empty1\"><div class=\"e1st\"><span class=\"e1ic\"></span><span class=\"e1tx\"><span class=\"e1w\">No contacts found.</span><span class=\"e1r\">Add a new contact and start messaging.</span></span><span class=\"e1cta\">+ Add contact</span></div></div>"},
   "EMPTY-2": {"period": 3200, "sentence": "Put help right where people act: a short hint with an example beside the control, not on a far-away help page.", "html": "<div class=\"mini sc-empty2\"><div class=\"e2hd\">Filters</div><div class=\"e2bar\"><span class=\"e2ph\">Add a filter</span></div><div class=\"e2tip\"><span class=\"e2t1\">Type a field, then a value</span><span class=\"e2t2\">Example: status is open</span></div><div class=\"e2hc\"><span class=\"e2h1\">Need help? See the Help Center</span></div></div>"},

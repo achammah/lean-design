@@ -196,7 +196,7 @@ Score = highest rung whose condition + all below hold. N/A if no instances on th
 ### NAV-11 — Document title
 **Rule.** Each page has its own descriptive document title that names the current context, so tabs, history entries and assistive tools tell pages apart.
 **Grounding.** Derived: no book states it; three outside sources state it (addyosmani/agent-skills, addyosmani/web-quality-skills, vercel-labs/agent-skills). `[derived]` Mechanism: the title is the first thing a screen reader speaks on arrival and the only label of a tab or history entry; a shared title makes pages indistinguishable there.
-**Objective test.** Read the title of every page of the flow: count the pages that share a title with another page, target 0. Each title names the page and, where it helps, the product or section; a title of the product name alone = flag.
+**Objective test.** Read the title of every page of the flow: count the pages that share a title with another page, target 0. Each title names the page and, where it helps, the product or section; a title of the product name alone = flag. Not measured on graded screens: each graded screen is one page, so no two titles can be compared.
 **✗ WRONG.** Every page titled with the product name; a tab strip of identical labels.
 **✓ RIGHT.** Titles such as Billing settings, then the product name; each tab reads differently.
 **Crop.** none.
@@ -206,3 +206,83 @@ Score = highest rung whose condition + all below hold. N/A if no instances on th
 - **10 — ✓** + each title names the page and its context, and it changes with the state that changes the page `[derived]`.
 Score = highest rung whose condition AND every rung below it hold. N/A if no instances on the surface.
 **Weight.** med (2): derived from outside sources; the title is the label of every tab and history entry.
+
+### NAV-12 — The top bar stands at the top of the screen
+**Rule.** A top bar stands at the top edge of the screen, above the page. It carries the place the person is in and the way to the rest of the product, and nothing else takes its position.
+**Grounding.** Measured, not derived from a book: a top bar stands at the top on 1071 of 1096 (98%) of the top bars read. *(source: the real screens read for this library, counted by kind of part and by job of the screen)* Per job of the screen:
+- overview 94 of 94; showcase 85 of 87; table 55 of 55; record 43 of 43; editor 42 of 42; gallery 41 of 41; conversation 39 of 39; steps 28 of 28; analysis 26 of 26; layers 26 of 26; feed 23 of 23; form 21 of 21
+**Objective test.** Find the top bar. It touches the top edge, with no band of content above it. Count the top bars that stand lower or at a side: there should be none.
+**✗ WRONG.** A top bar placed under the page title, or at the foot of the screen.
+**✓ RIGHT.** The top bar is the first band, at the top edge, on every job of the screen.
+**Crop.** none.
+**Score — grounded ladder (0→10).**
+- **0 — ✗:** the bar stands under other content or at the foot.
+- **5 — THRESHOLD:** the bar stands at the top edge.
+- **10 — ✓** + the same bar and the same place on every screen of the flow.
+**Weight.** low (1): measured on screens that mostly follow the habit; it states a common place, not a proven benefit.
+
+### NAV-13 — A side menu stands at the left edge
+**Rule.** A side menu stands at the left edge of the screen, full height beside the page.
+**Grounding.** Measured, not derived from a book: a side menu stands at the left on 467 of 512 (91%) of the side menus read. *(source: the real screens read for this library, counted by kind of part and by job of the screen)* Per job of the screen:
+- overview 86 of 88; table 33 of 34; editor 25 of 28; analysis 24 of 24
+**Objective test.** Find the side menu. It touches the left edge and spans the height of the page. Count the side menus that stand at the right or inside the page: there should be none.
+**✗ WRONG.** A side menu in the middle of the page, or at the right edge, with no reason.
+**✓ RIGHT.** The side menu at the left edge, full height.
+**Crop.** none.
+**Score — grounded ladder (0→10).**
+- **0 — ✗:** the menu stands inside the page or at the right.
+- **5 — THRESHOLD:** the menu stands at the left edge.
+- **10 — ✓** + the menu has the same width and place on every screen of the flow.
+**Weight.** low (1): measured on screens that mostly follow the habit; it states a common place, not a proven benefit.
+
+### NAV-14 — A bottom menu stands at the foot of the screen
+**Rule.** A bar of main places used on a phone stands at the foot of the screen, within reach of the thumb.
+**Grounding.** Measured, not derived from a book: a bottom menu stands at the foot on 112 of 124 (90%) of the bottom menus read. *(source: the real screens read for this library, counted by kind of part and by job of the screen)*
+**Objective test.** Find the bottom menu. It touches the bottom edge. Count the bottom menus that stand higher: there should be none.
+**✗ WRONG.** The main places of a phone app set in a bar at the top.
+**✓ RIGHT.** Three to five main places in a bar at the foot.
+**Crop.** none.
+**Score — grounded ladder (0→10).**
+- **0 — ✗:** the main places of a phone stand at the top or in the middle.
+- **5 — THRESHOLD:** the bar stands at the foot edge.
+- **10 — ✓** + it stays in place when the page scrolls.
+**Weight.** low (1): measured on screens that mostly follow the habit; it states a common place, not a proven benefit.
+
+### NAV-15 — The path to the place stands at the top
+**Rule.** A path of places (breadcrumb) stands near the top of the screen, above the page title.
+**Grounding.** Measured, not derived from a book: a path stands at the top on 43 of 47 (91%) of the paths read. *(source: the real screens read for this library, counted by kind of part and by job of the screen)*
+**Objective test.** Find the path. It stands in the top third of the screen and above the page title. Count the paths that stand lower: there should be none.
+**✗ WRONG.** A path set under the content.
+**✓ RIGHT.** The path above the page title.
+**Crop.** none.
+**Score — grounded ladder (0→10).**
+- **0 — ✗:** the path stands under the content.
+- **5 — THRESHOLD:** the path stands at the top.
+- **10 — ✓** + each place of the path leads back to it.
+**Weight.** low (1): measured on screens that mostly follow the habit; it states a common place, not a proven benefit.
+
+### NAV-16 — The search field stands at the top
+**Rule.** A search field stands in the top third of the screen, in the top bar or just under it.
+**Grounding.** Measured, not derived from a book: a search field stands at the top on 72 of 86 (84%) of the search fields read. *(source: the real screens read for this library, counted by kind of part and by job of the screen)*
+**Objective test.** Find the search field. It stands in the top third of the screen. Count the search fields that stand lower: there should be none.
+**✗ WRONG.** A search field at the foot of a long page.
+**✓ RIGHT.** A search field in the top bar.
+**Crop.** none.
+**Score — grounded ladder (0→10).**
+- **0 — ✗:** the search field stands low on the page.
+- **5 — THRESHOLD:** the search field stands at the top.
+- **10 — ✓** + the same place on every screen of the flow.
+**Weight.** low (1): measured on screens that mostly follow the habit; it states a common place, not a proven benefit.
+
+### NAV-17 — The logo stands at the left end of the top bar
+**Rule.** On a site, the logo stands at the left end of the top bar, before the links.
+**Grounding.** Measured, not derived from a book: the logo stands at the left end on 71 of 87 (82%) of the top bars of showcase pages read. *(source: the real screens read for this library, counted by kind of part and by job of the screen)*
+**Objective test.** On a showcase page read the top bar from the left. The logo is the first piece. Count the top bars with the logo elsewhere: there should be none.
+**✗ WRONG.** A logo in the middle with links at both sides, on a page with no reason for it.
+**✓ RIGHT.** Logo at the left, links in the middle, one act at the right.
+**Crop.** none.
+**Score — grounded ladder (0→10).**
+- **0 — ✗:** the logo stands in the middle or at the right with no reason.
+- **5 — THRESHOLD:** the logo is the first piece at the left.
+- **10 — ✓** + the logo leads to the home page.
+**Weight.** low (1): measured on screens that mostly follow the habit; it states a common place, not a proven benefit.

@@ -1,4 +1,4 @@
-/* Scenes of the group Typography (docs/SCENE-SPEC.md). Owned by the lane scenes-typography. */
+/* Scenes of the group Typography. */
 Object.assign(window.SCENES = window.SCENES || {}, {
   "TYPE-1": {"period": 3200, "sentence": "Use only a few text sizes, the same ones everywhere. Every extra size looks like a mistake.", "html": '<div class="mini sc-type1"><div class="a">Oak desk</div><div class="b">Solid wood, two drawers</div><div class="c">In stock</div><div class="d">$240</div><div class="e">Free delivery</div></div>'},
   "TYPE-2": {"period": 3200, "sentence": "Give very long lines of text more space between the lines, so the eye finds the next line easily.", "html": '<div class="mini sc-type2"><div class="h">Delivery notes</div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln l5"></div><div class="cn">About 120 characters a line</div></div>'},

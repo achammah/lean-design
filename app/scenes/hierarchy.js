@@ -1,4 +1,4 @@
-/* Scenes of the group Hierarchy (docs/SCENE-SPEC.md). Owned by the lane scenes-hierarchy. */
+/* Scenes of the group Hierarchy. */
 Object.assign(window.SCENES = window.SCENES || {}, {
  "HIER-1": {"period": 3200, "sentence": "Make the one fact people need now the biggest and darkest. Shrink and grey everything else.", "html": "<div class=\"mini sc-hier1\"><span class=\"l\">Amount due</span><span class=\"a\">$1,240.00</span><span class=\"r\">Ref 48213-A</span><span class=\"o\">Overdue by 3 days</span></div>"},
   "HIER-2": {"period": 3000, "sentence": "Show what matters with weight and grey first. Do not rely on bigger and smaller text.", "html": "<div class=\"mini sc-hier2\"><span class=\"t\">Kyoto by night</span><span class=\"p\">84 EUR per person</span><span class=\"s\">Free cancellation up to 24 hours before the tour starts.</span></div>"},

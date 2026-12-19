@@ -1,0 +1,179 @@
+{
+ "groups": [
+  {
+   "name": "Get started",
+   "pages": [
+    {
+     "id": "start",
+     "title": "Lean Design docs",
+     "line": "What the studio does and the three ways to use it."
+    },
+    {
+     "id": "quickstart",
+     "title": "Quickstart",
+     "line": "Install, start the studio and get a first assessment in two minutes."
+    },
+    {
+     "id": "connect",
+     "title": "Connect an agent",
+     "line": "Add the studio to Claude Code, Cursor or any MCP client."
+    },
+    {
+     "id": "key",
+     "title": "Your Gemini key",
+     "line": "Use your own key for readings, and how it is kept."
+    },
+    {
+     "id": "access",
+     "title": "Access",
+     "line": "Local use, the token, the session cookie and what is never logged."
+    },
+    {
+     "id": "public",
+     "title": "The public studio",
+     "line": "What a visitor can do, what is read-only, the 10 free readings and the own key."
+    },
+    {
+     "id": "account",
+     "title": "Accounts",
+     "line": "Sign in to keep your own systems, layouts and rules."
+    },
+    {
+     "id": "teams",
+     "title": "Teams",
+     "line": "Share your rules and layouts with a team, and bring members in by a link."
+    },
+    {
+     "id": "credits",
+     "title": "Credits",
+     "line": "Buy credits at cost with Stripe and spend them on readings after the free ones."
+    }
+   ]
+  },
+  {
+   "name": "Assess",
+   "pages": [
+    {
+     "id": "assess",
+     "title": "Send a screen",
+     "line": "Give the studio a screenshot as a file, as base64 or as a path."
+    },
+    {
+     "id": "site",
+     "title": "Score a site",
+     "line": "Type the address of a public site and get the reading of its whole page."
+    },
+    {
+     "id": "stream",
+     "title": "Live events",
+     "line": "Watch a reading happen, line by line."
+    },
+    {
+     "id": "judged",
+     "title": "How a screen is judged",
+     "line": "What the decision model decides and what code measures."
+    },
+    {
+     "id": "result",
+     "title": "The result",
+     "line": "Every field of an assessment, with a real example."
+    },
+    {
+     "id": "follow",
+     "title": "Follow and set aside",
+     "line": "Compare with the last assessment and set a change aside."
+    },
+    {
+     "id": "correct",
+     "title": "Correct a reading",
+     "line": "Mark faults on the picture, mark a change right or wrong, and type the score a design should get."
+    },
+    {
+     "id": "fix-loop",
+     "title": "The fix loop",
+     "line": "An agent that assesses, changes the code and assesses again."
+    }
+   ]
+  },
+  {
+   "name": "Rules",
+   "pages": [
+    {
+     "id": "rules",
+     "title": "Read the rules",
+     "line": "List the rules and read one in full."
+    },
+    {
+     "id": "prove",
+     "title": "Check and save a rule",
+     "line": "Run a draft rule through the Lean proof, then save it."
+    },
+    {
+     "id": "examples",
+     "title": "Examples of a rule",
+     "line": "Real screens that keep a rule and real screens that break it."
+    },
+    {
+     "id": "live-check",
+     "title": "Check a rule while you write it",
+     "line": "The limits, the near rules and the Lean proof of a sentence, line by line."
+    },
+    {
+     "id": "tune",
+     "title": "Tune the weights",
+     "line": "Pick the better of two designs, and let the scores follow your taste."
+    }
+   ]
+  },
+  {
+   "name": "Layouts",
+   "pages": [
+    {
+     "id": "systems",
+     "title": "Systems",
+     "line": "Atomic systems: the built-in one and your own."
+    },
+    {
+     "id": "types",
+     "title": "Types",
+     "line": "List, add, change and remove the types of a system."
+    },
+    {
+     "id": "line",
+     "title": "The layout line",
+     "line": "The small language that describes how a part is laid out."
+    },
+    {
+     "id": "read",
+     "title": "Read a line from a picture",
+     "line": "Let the studio propose the line of a new type."
+    }
+   ]
+  },
+  {
+   "name": "Reference",
+   "pages": [
+    {
+     "id": "api",
+     "title": "HTTP API",
+     "line": "Every route with its parameters, its answer and a curl."
+    },
+    {
+     "id": "mcp",
+     "title": "MCP tools",
+     "line": "Every tool with its inputs, its answer and a call."
+    },
+    {
+     "id": "errors",
+     "title": "Errors",
+     "line": "What each error status means and what to do."
+    },
+    {
+     "id": "limits",
+     "title": "Limits",
+     "line": "Sizes, time and cost of a reading."
+    }
+   ]
+  }
+ ]
+}

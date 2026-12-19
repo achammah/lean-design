@@ -1,4 +1,4 @@
-// Round 2: after a failed save, the notes held on screen stay (and copy) through the next changes.
+// After a failed save, the notes held on screen stay (and copy) through the next changes.
 import { start } from './lib.mjs';
 const t = await start('f8-storage-full-keeps'); const { page: p, check } = t;
 await t.open(p, 'index.html'); await p.evaluate(() => localStorage.clear()); await t.open(p, 'index.html');

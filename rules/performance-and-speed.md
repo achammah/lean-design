@@ -144,8 +144,8 @@ Score = highest rung whose condition AND every rung below it hold. N/A if no ins
 
 ### PERF-8 — Long lists
 **Rule.** A long list is virtualised, or its rows are drawn only near the screen, and a large set is paged or virtualised, never loaded whole. The list is tested with a set far longer than real data.
-**Grounding.** Derived: no book states it; four outside sources state it (nextlevelbuilder/ui-ux-pro-max-skill, pbakaus/impeccable, referodesign/refero-skill, vercel-labs/agent-skills). `[derived]` Mechanism: the cost of a list grows with the rows on the page, so a list that draws all of them slows scroll and first paint as data grows.
-**Objective test.** (a) A list of 50 items or more is virtualised, or its off-screen rows are skipped by a content-visibility rule. (b) A large set is paged or virtualised and is never fetched whole. (c) Load the list with 1000 rows or more: scrolling and first paint stay within the budget of PERF-7.
+**Grounding.** Derived: no book states it; four outside sources state it (nextlevelbuilder/ui-ux-pro-max-skill, pbakaus/impeccable, referodesign/refero_skill, vercel-labs/agent-skills). `[derived]` Mechanism: the cost of a list grows with the rows on the page, so a list that draws all of them slows scroll and first paint as data grows.
+**Objective test.** (a) A list of 50 items or more is virtualised, or its off-screen rows are skipped by a content-visibility rule. (b) A large set is paged or virtualised and is never fetched whole. (c) Load the list with 1000 rows or more: scrolling and first paint stay within the budget of PERF-7. Not measured on graded screens: no graded screen holds a list long enough for this rule.
 **✗ WRONG.** A table that renders every one of its rows into the page.
 **✓ RIGHT.** A table that draws the visible rows and a small margin, and scrolls smoothly at a long length.
 **Crop.** none.
@@ -158,8 +158,8 @@ Score = highest rung whose condition AND every rung below it hold. N/A if no ins
 
 ### PERF-9 — Font delivery
 **Rule.** Fonts are delivered in the order of need: critical fonts are preloaded, each font is cut to the scripts in use, asset hosts get an early connection, and the modern format is served first.
-**Grounding.** Derived: no book states it; three outside sources state it (jakubkrehel/skills, referodesign/refero-skill, vercel-labs/agent-skills). `[derived]` Mechanism: text waits for its font, so every step that brings the font earlier or makes it smaller shortens the blank or swapped first paint.
-**Objective test.** (a) Count the critical fonts that are not preloaded: target 0. (b) Each font file holds only the scripts the product uses. (c) The asset host of the fonts has an early connection hint. (d) The format woff2 comes first; the older web format only for old browsers, and a raw desktop font file only when nothing else exists.
+**Grounding.** Derived: no book states it; three outside sources state it (jakubkrehel/skills, referodesign/refero_skill, vercel-labs/agent-skills). `[derived]` Mechanism: text waits for its font, so every step that brings the font earlier or makes it smaller shortens the blank or swapped first paint.
+**Objective test.** (a) Count the critical fonts that are not preloaded: target 0. (b) Each font file holds only the scripts the product uses. (c) The asset host of the fonts has an early connection hint. (d) The format woff2 comes first; the older web format only for old browsers, and a raw desktop font file only when nothing else exists. Measured on the five versions of one screen, graded from 1.8 to 3: no version preloads its font, at every grade, so the rule does not separate the grades.
 **✗ WRONG.** A full font file of every script loaded late from a host connected only when the font is requested.
 **✓ RIGHT.** A subset of the used scripts, preloaded, in the modern format, from a pre-connected host.
 **Crop.** none.

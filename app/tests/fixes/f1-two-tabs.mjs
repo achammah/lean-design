@@ -1,4 +1,4 @@
-// Functionality defect 1: two tabs must never overwrite each other's notes.
+// Two tabs must never overwrite each other's notes.
 import { start } from './lib.mjs';
 const t = await start('f1-two-tabs');
 const { page: a, check } = t; const b = await t.newPage();

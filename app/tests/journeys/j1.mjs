@@ -1,10 +1,11 @@
 // J1: Go through the rules and note one.  PW=<playwright-core index.js> node tests/journeys/j1.mjs
 import { start, txt, idAt } from './lib.mjs';
+import { TOTAL, GROUPS } from '../expect.mjs';
 const { page, check, open, finish } = await start('J1');
 await open('index.html');
-// J1.1 the page loads and he moves the pointer on a rule
+// J1.1 the page loads and the person moves the pointer on a rule
 const nItems = await page.locator('.item').count();
-check('J1.1 the rules are listed with 22 groups', nItems === 198 && (await page.locator('.list > .gh').count()) === 22 && (await page.locator('.nav').count()) === 22, `${nItems} rules`);
+check(`J1.1 the rules are listed with ${GROUPS} groups`, nItems === TOTAL && (await page.locator('.list > .gh').count()) === GROUPS && (await page.locator('.nav').count()) === GROUPS, `${nItems} rules`);
 check('J1.1 the notes column is there and empty', (await page.locator('.rail').count()) === 1 && (await txt(page, '.rail .head .mark')) === '0', await txt(page, '.rail .head'));
 const before = await txt(page, '.seenline');
 const staged = page.locator('.item:has(.stage[data-stage])').first();

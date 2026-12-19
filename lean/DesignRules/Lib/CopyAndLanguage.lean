@@ -281,7 +281,7 @@ def COPY_8 : Rule := {
       .bullet [.text "On a staff schedule: a status line written as a sentence breaks the order of importance."],
       .plain [.text "Mechanism: a name is read at a glance and compared with its neighbours; a sentence must be read to its end, and its figure hides in the middle."]] },
     { kind := .test, label := "Objective test.",
-      head := [.text " List every label, status, heading and tab of the screen. A short text with a count inside words, or a short line that ends with a full stop, reads as a sentence. More than ", .val .copySentenceLabelsMax 0 [.num 0], .text " = fail. Running text in a body, a help panel or a message is exempt."] },
+      head := [.text " List every label, status, heading and tab of the screen. A short text with a count inside words, or a short line that ends with a full stop, reads as a sentence. More than ", .val .copySentenceLabelsMax 0 [.num 0], .text " = fail. Running text in a body, a help panel or a message is exempt. Measured on ", .num .source "29", .text " graded screens: the sentence check flags ", .num .source "6 of 7", .text " rejected screens and ", .num .source "14 of 22", .text " accepted ones, because durations and amounts read as sentences (for example a count of days late); the rule does not yet separate the grades, and the check needs those forms left out."] },
     { kind := .wrong, label := "✗ WRONG.",
       head := [.text " A status line on a schedule that says five people are missing, written as a sentence in large type above the table."] },
     { kind := .right, label := "✓ RIGHT.",

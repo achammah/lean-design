@@ -43,7 +43,7 @@ Score = highest rung whose condition AND every rung below it hold. N/A if no ins
 - **6** — + Grey scale reaches 8–10 distinct shades *(source: Refactoring UI p.144)*.
 - **7** — + Each primary (1–2 hues) has a defined 5–10-step scale *(source: Refactoring UI p.147)*.
 - **8** — + Success, warning, AND danger each present with their own 5–10-step scales (no flat single-value semantic colors) *(source: Refactoring UI p.147)*.
-- **9** — + Zero one-off computed shades in component code: every rendered color resolves to a predefined step *(source: Refactoring UI p.147)*. no step or slot lacks a named role, no step lacks a consumer, and the list of roles is complete *(source: jakubkrehel/skills, referodesign/refero-skill, shadcn-ui/ui)*.
+- **9** — + Zero one-off computed shades in component code: every rendered color resolves to a predefined step *(source: Refactoring UI p.147)*. no step or slot lacks a named role, no step lacks a consumer, and the list of roles is complete *(source: jakubkrehel/skills, referodesign/refero_skill, shadcn-ui/ui)*.
 - **10 — ✓** Every UI need (text, panel, border, hover, tint, badge, alert) draws an appropriately-toned predefined step; nothing forced onto a mismatched flat value *(source: Refactoring UI pp.142–147)*.
 Score = highest rung whose condition AND every rung below it hold. N/A if no instances on the surface.
 **Weight.** high (3) — foundational system governing every colored surface (Refactoring UI weight line).
@@ -263,8 +263,8 @@ Score = highest rung whose condition AND every rung below it hold. N/A if no ins
 
 ### COLOR-13 — Colour tokens named by role
 **Rule.** A colour token is named for the role it plays, never for its hue, in one grammar with one word per concept (text, bg, border, accent). A semantic name holds no hue, no component and no step number, and primary stands for one meaning only. A token serves only the role it is named for and is never borrowed because its value happens to match; a role with no token gets a new one, and a token is minted only when it carries a meaning.
-**Grounding.** Derived: no book states it; three outside sources state its parts (jakubkrehel/skills, pbakaus/impeccable, referodesign/refero-skill). `[derived]` Mechanism: a name that holds a hue breaks the day the hue changes, and a token borrowed for another role moves that role with it when its own role is restyled.
-**Objective test.** (a) List the semantic colour tokens: count the names that hold a hue or a step number, target 0. (b) One grammar: every name follows one pattern, and two words for one concept (bg and background) = flag. (c) Count the tokens used for a role other than their own, target 0. (d) A token that carries no meaning of its own and has a single use = flag; a role with no token of its own = flag.
+**Grounding.** Derived: no book states it; three outside sources state its parts (jakubkrehel/skills, pbakaus/impeccable, referodesign/refero_skill). `[derived]` Mechanism: a name that holds a hue breaks the day the hue changes, and a token borrowed for another role moves that role with it when its own role is restyled.
+**Objective test.** (a) List the semantic colour tokens: count the names that hold a hue or a step number, target 0. (b) One grammar: every name follows one pattern, and two words for one concept (bg and background) = flag. (c) Count the tokens used for a role other than their own, target 0. (d) A token that carries no meaning of its own and has a single use = flag; a role with no token of its own = flag. Measured on the five versions of one screen, graded from 1.8 to 3: no version names a semantic colour token by its hue, so the rule does not separate the grades.
 **✗ WRONG.** A token named light-blue used for a link and for a chart bar; a token named bg-2 beside background.
 **✓ RIGHT.** Tokens named text, surface, border, accent; a new token for the chart bar when the role has none.
 **Crop.** none.
@@ -278,7 +278,7 @@ Score = highest rung whose condition AND every rung below it hold. N/A if no ins
 ### COLOR-14 — Components take colour from tokens
 **Rule.** A component takes its colour only through a role token or a theme class, never a literal hex value, a colour code or a palette step. Colours in code carry role names (text, surface, border), so one theme file restyles every component.
 **Grounding.** Derived: no book states it; three outside sources state it (addyosmani/agent-skills, google-labs-code/stitch-skills, wshobson/agents). `[derived]` Mechanism: a literal colour inside a component is a second palette that no theme switch reaches.
-**Objective test.** Search the component code for a hex value, an rgb or hsl call, a named colour and a palette step (blue with a number): count the hits outside the token file and the theme, target 0. Each colour in a component is a role name or a theme class.
+**Objective test.** Search the component code for a hex value, an rgb or hsl call, a named colour and a palette step (blue with a number): count the hits outside the token file and the theme, target 0. Each colour in a component is a role name or a theme class. Measured on the five versions of one screen, graded from 1.8 to 3: literal colours outside the token block rise from 9 to 76 as the grade rises, so the rule does not predict the grade; it is kept for maintenance, never as a measure of the look.
 **✗ WRONG.** A card that sets its border to a hex value and its text to a palette step.
 **✓ RIGHT.** The same card with border-default and text-primary, both defined in the theme.
 **Crop.** none.
@@ -292,7 +292,7 @@ Score = highest rung whose condition AND every rung below it hold. N/A if no ins
 ### COLOR-15 — Colour names in tiers
 **Rule.** Colour names come in tiers: raw primitives named by hue and step, then semantic tokens named by purpose, and a component tier only for a true exception. Components read the semantic tier only, never a primitive.
 **Grounding.** Derived: no book states it; three outside sources state it (jakubkrehel/skills, nextlevelbuilder/ui-ux-pro-max-skill, wshobson/agents). `[derived]` Mechanism: a semantic tier is the one place that maps a purpose to a value, so a rebrand or a theme edits the mapping and no component.
-**Objective test.** Read the token file. (a) Primitives and semantic tokens stand in separate tiers, and a semantic token points at a primitive. (b) Count the components that read a primitive directly, target 0. (c) A component-tier token exists only for a case no semantic token covers.
+**Objective test.** Read the token file. (a) Primitives and semantic tokens stand in separate tiers, and a semantic token points at a primitive. (b) Count the components that read a primitive directly, target 0. (c) A component-tier token exists only for a case no semantic token covers. Measured on the five versions of one screen, graded from 1.8 to 3: no version holds two tiers of colour names, at every grade, so the rule does not separate the grades.
 **✗ WRONG.** A button that reads blue-500 straight from the palette.
 **✓ RIGHT.** The button reads accent; accent points at blue-500 in the token file.
 **Crop.** none.

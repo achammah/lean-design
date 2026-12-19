@@ -1,0 +1,15 @@
+/* The reading, drawn on the picture: a line of light travels over it, edges and words light up where it passes, a found part draws its own frame. */
+import { still } from './ui.js';
+export function scan(host, W, H) {
+  const cv = document.createElement('canvas'); cv.className = 'scan'; host.append(cv); const q = Math.min(1, 1400 / W), c = cv.getContext('2d'); cv.width = Math.round(W * q); cv.height = Math.round(H * q);
+  const w = cv.width, h = cv.height, edges = [], words = [], parts = [], PASS = 2200, ease = (t) => (t < .5 ? 2 * t * t : 1 - (2 - 2 * t) ** 2 / 2); let raf = 0, last = performance.now(), k = 0, dir = 1, y = 0, dark = 0, end = 0, done = null;
+  const box = (b, r) => { c.beginPath(); c.roundRect(b[0] * w, b[1] * h, (b[2] - b[0]) * w, (b[3] - b[1]) * h, Math.min(r, (b[2] - b[0]) * w / 2, (b[3] - b[1]) * h / 2)); }, cross = (a, b, p, r) => a <= Math.max(p, r) && b >= Math.min(p, r);
+  function frame(now) { const dt = Math.min(60, now - last); last = now; k += dt / PASS; if (k >= 1) { k -= 1; dir = -dir; } const was = y; y = dir > 0 ? ease(k) : 1 - ease(k); const out = end ? Math.min(1, (now - end) / 600) : 0, on = 1 - out; dark += ((end ? 0 : 1) - dark) * Math.min(1, dt / 260);
+    c.globalCompositeOperation = 'source-over'; c.clearRect(0, 0, w, h); c.fillStyle = `rgba(6,7,10,${(.72 * dark).toFixed(3)})`; c.fillRect(0, 0, w, h); const Y = y * h, r = Math.max(80, h * .2); c.globalCompositeOperation = 'destination-out'; const g = c.createLinearGradient(0, Y - r, 0, Y + r); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(.5, `rgba(0,0,0,${on})`); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(0, Y - r, w, 2 * r); c.globalCompositeOperation = 'source-over';
+    for (const e of words) { if (cross(e.b[1], e.b[3], was, y)) e.l = 1; e.l *= Math.exp(-dt / 700); if (e.l > .02) { c.fillStyle = `rgba(255,116,61,${(.5 * e.l * on).toFixed(3)})`; box(e.b, 4); c.fill(); } }
+    for (const e of edges) { if (cross(e.b[1], e.b[3], was, y)) e.l = 1; e.l = Math.max(e.l * Math.exp(-dt / 1100), .06); c.strokeStyle = `rgba(244,245,248,${(.85 * e.l * on).toFixed(3)})`; c.lineWidth = 1.5; box(e.b, 8); c.stroke(); }
+    for (const p of parts) { p.t += dt; const z = 1 - (1 - Math.min(1, p.t / 600)) ** 3, L = 2 * ((p.b[2] - p.b[0]) * w + (p.b[3] - p.b[1]) * h); c.save(); c.strokeStyle = `rgba(255,116,61,${on})`; c.lineWidth = 3; c.setLineDash([L * z, L]); box(p.b, 10); c.stroke(); c.restore(); }
+    c.fillStyle = `rgba(255,255,255,${(.95 * on).toFixed(3)})`; c.fillRect(0, Y - 1, w, 2); if (out < 1) raf = requestAnimationFrame(frame); else { cv.remove(); if (done) done(); } }
+  if (!still.matches) raf = requestAnimationFrame(frame); else cv.style.display = 'none';
+  return { edges: (L) => L.forEach((b) => edges.push({ b, l: 0 })), words: (L) => L.forEach((b) => words.push({ b, l: 0 })), part: (b) => parts.push({ b, t: 0 }), kill() { cancelAnimationFrame(raf); cv.remove(); }, end: () => new Promise((ok) => { if (still.matches) { cv.remove(); return ok(); } done = ok; end = performance.now(); }) };
+}

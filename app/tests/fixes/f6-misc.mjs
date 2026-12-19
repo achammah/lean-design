@@ -1,5 +1,6 @@
-// Functionality defects 6 to 9 and the cross notes: rules file missing, scroll place, storage full, quote in hash, copy text.
+// Rules file missing, scroll place, storage full, quote in hash, copy text.
 import { start, BASE } from './lib.mjs';
+import { TOTAL } from '../expect.mjs';
 const t = await start('f6-misc'); const { page: p, check, ctx } = t;
 await t.open(p, 'index.html'); await p.evaluate(() => localStorage.clear()); await t.open(p, 'index.html');
 // copy text: singular, and a note cannot fake a block
@@ -19,7 +20,7 @@ const pos = await p.evaluate((id) => { const l = document.querySelector('.list')
 check('after reload the list is back at the last place (' + last + ')', pos.scroll > 1000 && Math.abs(pos.top) < 200, pos);
 // quote in hash
 await t.open(p, 'index.html#open=a%22b'); await t.open(p, 'index.html#group=a%22b'); await p.goto(BASE + 'index.html#group=a%22c'); await p.waitForTimeout(300);
-check('a double quote in a hash link: no uncaught error', t.errs.length === 0 && (await p.locator('.item').count()) === 198, t.errs);
+check('a double quote in a hash link: no uncaught error', t.errs.length === 0 && (await p.locator('.item').count()) === TOTAL, t.errs);
 // storage full
 await t.open(p, 'index.html'); await p.evaluate(() => localStorage.clear()); await t.open(p, 'index.html');
 await p.evaluate(() => { Storage.prototype.setItem = function () { throw new Error('QuotaExceededError'); }; });

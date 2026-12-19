@@ -1,0 +1,55 @@
+{
+ "constants": {
+  "partly_cost": 0.5,
+  "unsure_cost": 0.7023,
+  "loss_half": 64.75,
+  "steepness": 2.32
+ },
+ "ceiling": {
+  "detector": true,
+  "at_limit": 79.0,
+  "at_double": 60.0
+ },
+ "candidates": {
+  "measured_only": {
+   "cost_rule": "measured_only",
+   "loss_half": 9.5,
+   "steepness": 3.1
+  },
+  "library_median_50": {
+   "loss_half": 15.793,
+   "steepness": 7.49
+  },
+  "targets_1_to_4": {
+   "loss_half": 62.0,
+   "steepness": 2.1
+  },
+  "earlier_scale": {
+   "loss_half": 58.855,
+   "steepness": 3.548
+  },
+  "library_targets": {
+   "loss_half": 35.5,
+   "steepness": 4.2
+  },
+  "unmeasured_free": {
+   "unmeasured_cost": 0.0,
+   "loss_half": 58.855,
+   "steepness": 3.548
+  }
+ },
+ "measured_losses": {
+  "crowding": {
+   "rule": "DENS-3",
+   "texts_calm": 87,
+   "texts_full": 300,
+   "max_loss": 18.0
+  },
+  "little": {
+   "rule": "CRAFT-7",
+   "layer_share": 0.15,
+   "texts_full": 6,
+   "floor_loss": 45.0
+  }
+ }
+}

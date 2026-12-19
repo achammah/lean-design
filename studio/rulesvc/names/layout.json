@@ -1,0 +1,522 @@
+{
+ "craftFirstImpressionMs": {
+  "name": "Time to a first impression",
+  "says": "How long a visitor needs to form a first opinion of a page"
+ },
+ "craftBeautyEaseCorrelation": {
+  "name": "Link of beauty to ease",
+  "says": "How closely people's rating of looks follows their rating of ease of use"
+ },
+ "craftSpacingSampleMin": {
+  "name": "Spacing values to sample",
+  "says": "How many gaps and paddings of one screen are read in a spacing check"
+ },
+ "craftSpacingScale": {
+  "name": "Steps of the spacing set",
+  "says": "The few gap sizes that padding and margins are meant to repeat"
+ },
+ "craftAxesConsistent": {
+  "name": "Matching personality axes",
+  "says": "How many of the four personality axes (type, colour, corners, words) agree"
+ },
+ "craftGradientHueSpan": {
+  "name": "Colour spread of a gradient",
+  "says": "How far apart in hue the two ends of a gradient lie"
+ },
+ "craftPropositionalDensity": {
+  "name": "Meaning depth of a mark",
+  "says": "How many deeper meanings a mark carries for each thing seen on its face"
+ },
+ "craftMeaningsPerElement": {
+  "name": "Meanings in one element",
+  "says": "How many separate meanings one visible element can carry"
+ },
+ "craftIconUpscaleChunky": {
+  "name": "Enlargement that blurs icons",
+  "says": "How much a small icon is stretched before it turns thick and chunky"
+ },
+ "craftIconUpscaleMax": {
+  "name": "Largest icon enlargement",
+  "says": "How much bigger an icon may be drawn than the size it was designed for"
+ },
+ "craftScreenshotTextMin": {
+  "name": "Smallest text in a screenshot",
+  "says": "The smallest size of text inside a shrunk screenshot that a person can still read"
+ },
+ "craftExtractedMovesMin": {
+  "name": "Moves taken from a reference",
+  "says": "How many named design moves are written down for each admired reference"
+ },
+ "craftIconStrokeRegular": {
+  "name": "Icon line beside normal text",
+  "says": "The line weight of an icon that stands next to regular text"
+ },
+ "craftIconStrokeMedium": {
+  "name": "Icon line beside medium text",
+  "says": "The line weight of an icon that stands next to medium weight text"
+ },
+ "xconTreatmentsPerRole": {
+  "name": "Looks for one role",
+  "says": "How many different looks one kind of element may have"
+ },
+ "xconDeviationCount": {
+  "name": "Count of odd ones out",
+  "says": "How many elements break the common look of their role"
+ },
+ "xconVisualWords": {
+  "name": "Recurring looks a reviewer names",
+  "says": "How many repeated visual traits a fresh reviewer can name for the product"
+ },
+ "xconScreensShown": {
+  "name": "Screens shown to a reviewer",
+  "says": "How many unrelated screens a reviewer sees before naming the product's look"
+ },
+ "xconPredictedScreen": {
+  "name": "Screen the reviewer predicts",
+  "says": "Which screen in the series the reviewer is asked to guess the look of"
+ },
+ "xconSampleValues": {
+  "name": "Values sampled per screen",
+  "says": "How many paddings or margins are read on each screen for the consistency check"
+ },
+ "xconStepDiffUnder": {
+  "name": "Smallest gap between steps",
+  "says": "How little two neighbouring sizes may differ before they look like a mistake"
+ },
+ "xconBlockEdges": {
+  "name": "Left edges of the blocks",
+  "says": "How many different edge positions the main blocks of a page start on"
+ },
+ "xconNearMiss": {
+  "name": "Near misses to the system",
+  "says": "How many small differences from the system make a component look almost right"
+ },
+ "xconTokenMatch": {
+  "name": "Match with the system",
+  "says": "How much of a new component's look equals the look of the system"
+ },
+ "xconLabelOverlapMin": {
+  "name": "Shared words, link and title",
+  "says": "How many words a menu link and the title of its page must have in common"
+ },
+ "xconUtilityItems": {
+  "name": "Always-visible tools in the menu",
+  "says": "How many tools stay in the main menu on every page"
+ },
+ "xconPagesSampled": {
+  "name": "Menu compared across pages",
+  "says": "How many different pages are laid side by side to check the main menu"
+ },
+ "xconFormatsPerDatum": {
+  "name": "Writings of one value",
+  "says": "How many ways the same date or amount may be written across the product"
+ },
+ "xconSiblingScreens": {
+  "name": "Neighbour screens read first",
+  "says": "How many existing screens are studied before a new one is drawn"
+ },
+ "xconLabelOverlapFlag": {
+  "name": "Too little shared wording",
+  "says": "The share of shared words below which a link and its page title are flagged"
+ },
+ "densRareUseFrequency": {
+  "name": "Rare use frequency",
+  "says": "How seldom a control is used before it counts as rare"
+ },
+ "densInitialOptionsMax": {
+  "name": "Choices on a first view",
+  "says": "How many equally weighted choices a first screen may show at once"
+ },
+ "densLaterStepStart": {
+  "name": "First step counted as late",
+  "says": "The step number from which a step counts as late in a task"
+ },
+ "densLaterStepControlsTarget": {
+  "name": "Late controls shown early",
+  "says": "How many controls of a late step are shown before that step is reached"
+ },
+ "densMoreRevealGroupsMin": {
+  "name": "Field groups a More opens",
+  "says": "How many groups of fields a More control adds in place when pressed"
+ },
+ "densLeakedLaterStepControlsMax": {
+  "name": "Late controls let through",
+  "says": "How many controls of a late step may still show on the first screen"
+ },
+ "densRareControlsFullWeightMax": {
+  "name": "Rare controls shown loud",
+  "says": "How many rarely used controls may look as strong as everyday ones"
+ },
+ "densTrimCountNever": {
+  "name": "List length cut by habit",
+  "says": "The item count that a list must never be cut to just out of habit"
+ },
+ "densDenseParentSiblingsMin": {
+  "name": "Items that need grouping",
+  "says": "How many items in one block call for a heading, line or space between groups"
+ },
+ "densGroupGapRatioMin": {
+  "name": "Group gap against item gap",
+  "says": "How much larger the space between groups is than the space inside a group"
+ },
+ "densGroupingCuesMin": {
+  "name": "Visible group markers",
+  "says": "How many headings, lines or gaps must show the groups of a crowded block"
+ },
+ "densMemoryChunkCount": {
+  "name": "Chunks in a long code",
+  "says": "How many groups a number or code to remember is split into"
+ },
+ "densMemoryChunkSize": {
+  "name": "Characters in each chunk",
+  "says": "How many digits or letters stand in each group of a long code"
+ },
+ "densMemoryChunkSpan": {
+  "name": "Chunks memory holds",
+  "says": "How many groups a person can keep in mind at once, give or take one"
+ },
+ "densRemovableTarget": {
+  "name": "Elements that could go",
+  "says": "How many elements of a screen could be removed with no loss"
+ },
+ "densRemovableMax": {
+  "name": "Removable elements let through",
+  "says": "How many elements that could go may remain at the pass line"
+ },
+ "densNoiseCategoriesPass": {
+  "name": "Noise kinds forcing a clean-up",
+  "says": "How many kinds of visual noise on a screen trigger a clean-up pass"
+ },
+ "densNoiseCategoriesMax": {
+  "name": "Noise kinds let through",
+  "says": "How many kinds of visual noise may remain at the pass line"
+ },
+ "densFlaggedPairsTarget": {
+  "name": "Touching control pairs",
+  "says": "How many pairs of neighbouring controls nearly touch each other"
+ },
+ "densPdRedesignMax": {
+  "name": "Meaning depth to redo",
+  "says": "The meaning depth at or under which a main mark needs a redesign"
+ },
+ "densGlanceSecondsMax": {
+  "name": "Seconds to read the status",
+  "says": "How long a person may need to read the status from the screen alone"
+ },
+ "densCompetingCtasMin": {
+  "name": "Rival buttons that clutter",
+  "says": "How many calls to action of equal weight make a screen cluttered"
+ },
+ "densCompetingMax": {
+  "name": "Rival elements let through",
+  "says": "How many equally weighted rivals may remain at the pass line"
+ },
+ "densAccretionPeriodsMin": {
+  "name": "Periods of added clutter",
+  "says": "Over how many time periods additions pile up before it counts as drift"
+ },
+ "densAccretionOwnersMin": {
+  "name": "Owners adding to a screen",
+  "says": "How many different owners add things before it counts as drift"
+ },
+ "densAvoidableExciseTarget": {
+  "name": "Avoidable chores on screen",
+  "says": "How many steps or elements serve the system and not the person's goal"
+ },
+ "densInternalLeaksTarget": {
+  "name": "System words in the copy",
+  "says": "How many internal words, codes or file names show in the text a person reads"
+ },
+ "densFrequentTapsMax": {
+  "name": "Taps to a frequent control",
+  "says": "How many taps from the start view a often used control may need"
+ },
+ "densRareTapsMin": {
+  "name": "Depth of a rare control",
+  "says": "How many taps deep a rarely used control may sit"
+ },
+ "densAuditedTopTasks": {
+  "name": "Main tasks counted in taps",
+  "says": "How many of the most common tasks are measured in taps to finish"
+ },
+ "layRegionWeightRatioMax": {
+  "name": "Weight gap between two areas",
+  "says": "How many times heavier one area may be than a similar sized area beside it"
+ },
+ "layFocalPointsMax": {
+  "name": "Competing focal points",
+  "says": "How many strong eye-catchers may stand outside the reading path"
+ },
+ "layThirdsIntersections": {
+  "name": "Crossing points of thirds",
+  "says": "The number of points where the lines of a thirds layout cross"
+ },
+ "layNaturalWidth": {
+  "name": "Natural width of a component",
+  "says": "The width at which a form, summary or card reads best"
+ },
+ "layStretchViewport": {
+  "name": "Window width that stretches",
+  "says": "The window width from which a component left unchecked looks stretched"
+ },
+ "layLineLength": {
+  "name": "Characters per text line",
+  "says": "How many characters one line of running text holds"
+ },
+ "layGridEdgeValues": {
+  "name": "Left edges on a page",
+  "says": "How many different edge positions blocks may start on in an orderly page"
+ },
+ "layHeadlineRatioDesktop": {
+  "name": "Desktop headline to body size",
+  "says": "How many times larger the headline is than the body text on a desktop"
+ },
+ "layHeadlineRatioMobile": {
+  "name": "Phone headline to body size",
+  "says": "How many times larger the headline is than the body text on a phone"
+ },
+ "layHeadlineRatioMobilePass": {
+  "name": "Accepted phone headline ratio",
+  "says": "The headline to body ratio that a shrunk phone layout may keep"
+ },
+ "layPercentileBand": {
+  "name": "Cases a layout must cover",
+  "says": "The span between rare short and rare long cases that test data must cover"
+ },
+ "layTextExpansion": {
+  "name": "Text growth to survive",
+  "says": "How much longer a text may become, for example when translated, before the layout breaks"
+ },
+ "layFigureGroundCues": {
+  "name": "Front-from-back cues",
+  "says": "How many cues exist for telling the main content from its background"
+ },
+ "layFigureGroundCuesMin": {
+  "name": "Cues the main content needs",
+  "says": "How many of the cues the main content must show to stand out"
+ },
+ "layLateControlsMax": {
+  "name": "Late-step controls on first view",
+  "says": "How many controls of a late step may sit on the first screen"
+ },
+ "layLateStepFrom": {
+  "name": "Step counted as late",
+  "says": "The step number from which a control belongs to a late step"
+ },
+ "layPeerCardGridMin": {
+  "name": "Cards that form a set",
+  "says": "How many equal cards in a group before the card-set rule applies"
+ },
+ "craftMutedSaturationBand": {
+  "name": "Strength of a muted colour",
+  "says": "How much of full colour strength a muted colour keeps"
+ },
+ "showFirstScreenSize": {
+  "name": "Window of the first screen",
+  "says": "The window size in which the first screen of a showcase page is judged"
+ },
+ "showEmptyBandShare": {
+  "name": "First screen empty band",
+  "says": "How much of the first screen's height the largest empty band may take"
+ },
+ "showHeroCentreOffset": {
+  "name": "Hero text off centre",
+  "says": "How far the text block's middle may sit from the picture's middle, against the hero height"
+ },
+ "layShellWidth": {
+  "name": "Width the app frame fills",
+  "says": "The window width up to which the app frame fills the window"
+ },
+ "layWideCheckViewports": {
+  "name": "Wide windows checked",
+  "says": "The wide window widths at which the app frame is checked"
+ },
+ "layFormPageCap": {
+  "name": "Form page width cap",
+  "says": "The width at which a settings or form page stops growing"
+ },
+ "layLabelEdgeRows": {
+  "name": "Rows read for label edge",
+  "says": "How many rows of a list or menu are read to find the edge of the labels"
+ },
+ "layLabelEdgeSpread": {
+  "name": "Drift of the label edge",
+  "says": "How far the starts of the labels in a list or menu may drift apart"
+ },
+ "layTilesPerRow": {
+  "name": "Tiles in one row",
+  "says": "How many tiles stand in one row on a desktop"
+ },
+ "layTileHeightSpread": {
+  "name": "Tile row height drift",
+  "says": "How much taller one tile of a row may be than another"
+ },
+ "layTileFillMin": {
+  "name": "Fullness of the emptiest tile",
+  "says": "How much content the emptiest tile holds compared with the fullest tile of its row"
+ },
+ "layTileColumnSteps": {
+  "name": "Tile columns on small windows",
+  "says": "How many tile columns a row uses on phone and tablet before the full count"
+ },
+ "layTileStepWidths": {
+  "name": "Widths where tile columns change",
+  "says": "The window widths at which a row of tiles gains a column"
+ },
+ "layPhoneScaleMin": {
+  "name": "Shrink factor on a phone",
+  "says": "How far content may be shrunk on a phone before it counts as shrunk, not redrawn"
+ },
+ "layNarrowViewports": {
+  "name": "Narrow windows checked",
+  "says": "The narrow window widths at which overlaps are looked for"
+ },
+ "layOverlapMax": {
+  "name": "Overlaps and overflows",
+  "says": "How many things may lie on top of each other or run past the screen edge"
+ },
+ "layEdgeBleedMin": {
+  "name": "Room kept around a picture",
+  "says": "How much ground a framed picture keeps, or how deep it is cut, so it reads as intended"
+ },
+ "layFoldCutMin": {
+  "name": "Cut depth at the fold",
+  "says": "How deep a box cut by the bottom of the first screen must run to read as a bleed"
+ },
+ "layTabletViewports": {
+  "name": "Tablet windows checked",
+  "says": "The tablet window sizes at which the first screen is checked for cut boxes"
+ },
+ "layFadeClearMin": {
+  "name": "Distance from a fade end",
+  "says": "How far the main subject stays from the faded end of a picture"
+ },
+ "xconComponentVariantsMax": {
+  "name": "Looks of one component",
+  "says": "How many looks one component may have before a new one needs its own job"
+ },
+ "craftSideBarWidth": {
+  "name": "Coloured side bar width",
+  "says": "How wide a bar down one side of a box must be to count as a side-bar mark"
+ },
+ "craftDiagramNodesMax": {
+  "name": "Boxes in a diagram",
+  "says": "How many boxes an explaining diagram may hold"
+ },
+ "craftDiagramSpokesMax": {
+  "name": "Lines from one diagram box",
+  "says": "How many lines may leave one box of an explaining diagram"
+ },
+ "craftDiagramLabelWords": {
+  "name": "Words in a diagram label",
+  "says": "How many words one label of an explaining diagram may use"
+ },
+ "craftImageEdgeDelta": {
+  "name": "Colour step at picture edge",
+  "says": "How much a picture's edge colour may differ from the page colour behind it"
+ },
+ "craftCutoutClipPoints": {
+  "name": "Points of a cut-out shape",
+  "says": "How many points the outline that cuts out a picture may have"
+ },
+ "craftSvgScenePrimitives": {
+  "name": "Shapes in a drawn scene",
+  "says": "How many simple shapes make up a drawn clip-art scene"
+ },
+ "craftSvgSceneSize": {
+  "name": "Size of a drawn scene",
+  "says": "The drawn width from which a vector scene counts as clip art"
+ },
+ "craftImageWashAlpha": {
+  "name": "Picture wash strength",
+  "says": "How strong a colour layer laid over a picture may be"
+ },
+ "craftImageOpacityMin": {
+  "name": "Faintest allowed picture",
+  "says": "How faint a picture may be shown on a page"
+ },
+ "craftPhoneCropSafe": {
+  "name": "Phone photo safe middle",
+  "says": "The middle part of a phone screen that must hold the subject of a photo with words"
+ },
+ "craftGradientSurfaces": {
+  "name": "Gradients on one screen",
+  "says": "How many gradient fills, rings or glows one app screen may carry"
+ },
+ "choicePhoneColumns": {
+  "name": "Content columns on a phone",
+  "says": "How many columns of content a phone screen holds"
+ },
+ "choiceTabletColumns": {
+  "name": "Content columns on a tablet",
+  "says": "How many columns of content a tablet screen holds at most"
+ },
+ "choiceDesktopColumns": {
+  "name": "Content columns on a desktop",
+  "says": "How many columns of content a desktop screen holds beside its menu"
+ },
+ "choiceMenuShare": {
+  "name": "Menu share of the window",
+  "says": "How much of the window width a side menu of words takes"
+ },
+ "choiceFootPlaces": {
+  "name": "Places in the foot bar",
+  "says": "How many places a bar at the foot of a phone holds"
+ },
+ "choiceViewsSmall": {
+  "name": "Set views on small screens",
+  "says": "How many ways one phone or tablet screen draws its sets"
+ },
+ "choiceViewsDesktop": {
+  "name": "Set views on desktop",
+  "says": "How many ways one desktop screen draws its sets"
+ },
+ "choiceOpenLayers": {
+  "name": "Layers open at once",
+  "says": "How many boxes may be open over a page at the same time"
+ },
+ "craftIconStrokeBold": {
+  "name": "Icon line beside bold text",
+  "says": "The line weight of an icon that stands next to bold text"
+ },
+ "craftIconSizeToText": {
+  "name": "Icon size against its text",
+  "says": "How large an inline icon is compared with the text beside it"
+ },
+ "craftIconSizeBodyText": {
+  "name": "Icon size beside body text",
+  "says": "How large an icon is drawn next to ordinary body text"
+ },
+ "craftIconSizeSubheadText": {
+  "name": "Icon size beside a subhead",
+  "says": "How large an icon is drawn next to a subhead"
+ },
+ "craftIconSizeHeadingText": {
+  "name": "Icon size beside a heading",
+  "says": "How large an icon is drawn next to a heading"
+ },
+ "craftIconNativeGrids": {
+  "name": "Native icon sizes",
+  "says": "The sizes that each icon of a set is drawn at, never stretched from another"
+ },
+ "craftLockTraits": {
+  "name": "Traits a look must keep",
+  "says": "How many traits of the reference a design must keep to stay true to it"
+ },
+ "craftLockBorrowed": {
+  "name": "Details borrowed from a reference",
+  "says": "How many single details a design may take over from its reference"
+ },
+ "layoutTabletColumns": {
+  "name": "Columns of a tablet layout",
+  "says": "How many columns a tablet layout holds at least"
+ },
+ "layoutOrientationLocks": {
+  "name": "Needless orientation locks",
+  "says": "How many screens are locked to one orientation with no task needing it"
+ },
+ "craftEmptyAreaShareMax": {
+  "name": "Empty share of the window",
+  "says": "How much of the window one empty region, or the empty end of the content, may take"
+ }
+}

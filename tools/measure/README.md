@@ -14,6 +14,8 @@ Needs `playwright-core` with WebKit installed. It is imported by the name `playw
 
 Without `--config` it reads `page.design.json` next to the page, if present.
 
+`"pictures": [".mockup"]` in the config names the drawn examples inside a page (a picture of an interface, also a wrong one on purpose). Their inside is left out, and the output says how many. `LEAN_PAGE_BASE=http://127.0.0.1:8000/` opens the page from its own server.
+
 ## What it measures
 
 Every visible element. Each check in `measures.json` has `id`, `what`, `values`, `pass`, `failed` (short selectors).
@@ -29,6 +31,12 @@ Every visible element. Each check in `measures.json` has `id`, `what`, `values`,
 | tap-targets | buttons, inputs, links (not links inside running text) | under 24 by 24 |
 | emoji | emoji in visible text | any |
 | title-style | h1 to h3 colours and italic or upright | more than one colour, or italic mixed with upright |
+| cream-ground | the fill of html, body and every block at least a third of the window wide and 200 px high | a light warm tint: hue 15 to 75, saturation 4 to 70 percent, lightness 82 percent or more (COLOR-10). Only the person's quoted words allow one, as an exception |
+| hues | chromatic hues of fills, text and SVG chart marks, as OKLCH hue; greys (chroma under 0.05) apart; one hue at other lightness counts once, and hues within 20 degrees are one | above the limit (4: the accent and the state hues, COLOR-3). A design record that picks more hues sets `limits.hues` |
+| filled-labels | text whose solid fill is saturated (chroma 0.1 or more) with an OKLCH lightness of 60 to 85 percent | any: a filled action sits on the ink or a deep accent (COLOR-6) |
+| gradient-surfaces | gradient fills, gradient rings and coloured glows (a shadow with a blur of 8px or more in a colour); one gradient repeated on many elements counts once | above the limit (1, CRAFT-5). A picked Gradient fills or Glow setting sets `limits.gradientSurfaces` |
+| initials | discs of one to three capitals on a round fill, and whether their row or card names the person in text | a disc with no name beside it (TABLE-1) |
+| proportion | marks that carry `data-value`, grouped by the nearest `data-chart` (or the parent); width, or height with `data-axis="y"` on the chart | a mark whose size per unit strays more than 3 percent (or 1px) from its chart's median. A page with no `data-value` is not failed |
 | gradients, shadows, blur | count of each | only when the config sets it to `"off"` |
 
 ## Config file
@@ -37,7 +45,9 @@ Every visible element. Each check in `measures.json` has `id`, `what`, `values`,
 {
   "scale": [4, 8, 12, 16, 24, 32, 48, 64],
   "limits": { "sizes": 6, "weights": 3, "families": 2, "leftEdges": 2, "lineLength": 80,
-              "tapTarget": 24, "contrastSmall": 4.5, "contrastLarge": 3, "largeTextPx": 24 },
+              "tapTarget": 24, "contrastSmall": 4.5, "contrastLarge": 3, "largeTextPx": 24,
+              "hues": 4, "hueMerge": 20, "hueChroma": 0.05, "midTone": [60, 85], "fillChroma": 0.1,
+              "gradientSurfaces": 1, "proportionTolerance": 3 },
   "effects": { "gradients": "off", "shadows": "off", "blur": "off" },
   "exceptions": { "emoji": "Owner: the rocket stays, it is the launch page" }
 }
@@ -51,4 +61,4 @@ It measures facts about one page at one width. It does not judge hierarchy, word
 
 ## Test
 
-`bash tools/measure/test.sh` runs both fixtures (`fixtures/before.html` fails spacing, emoji and title-style; `fixtures/after.html` passes) and the hook. Logs and work files are in `evidence/`.
+`bash tools/measure/test.sh` runs both fixtures (`fixtures/before.html` fails spacing, emoji, title-style and hues; `fixtures/after.html` passes), a bad and a good page for each of hues, filled-labels, initials, gradient-surfaces and proportion, and the hook. Logs and work files are in `evidence/`.

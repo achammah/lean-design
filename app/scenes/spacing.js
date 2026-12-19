@@ -1,4 +1,4 @@
-/* Scenes of the group Spacing (docs/SCENE-SPEC.md). Owned by the lane scenes-spacing. */
+/* Scenes of the group Spacing. */
 Object.assign(window.SCENES = window.SCENES || {}, {
   "SPACE-1": {"period": 3200, "sentence": "Give a card more padding and gap than feels needed, then trim. The extra room makes it calmer without changing a word.", "html": "<div class=\"mini sc-space1\"><div class=\"s1h\">50 customer reviews</div><div class=\"s1b\"><i style=\"width:80%\"></i></div><div class=\"s1b\"><i style=\"width:55%\"></i></div><div class=\"s1b\"><i style=\"width:30%\"></i></div><div class=\"s1c\">Write a review</div></div>"},
   "SPACE-2": {"period": 3200, "sentence": "Pick spacing sizes from a short list where each step is clearly bigger than the last. Nearly equal sizes add noise, not meaning.", "html": "<div class=\"mini sc-space2\"><div class=\"s2r\"><b class=\"s2a\"></b></div><div class=\"s2r\"><b class=\"s2b\"></b></div><div class=\"s2r\"><b class=\"s2c\"></b></div><div class=\"s2r\"><b class=\"s2d\"></b></div><div class=\"s2r\"><b class=\"s2e\"></b></div></div>"},
